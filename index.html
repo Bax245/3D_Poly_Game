@@ -63,6 +63,9 @@
   .lvl .num { font-size: 18px; }
   .lvl.w2 .num { background: linear-gradient(135deg, #7a3cff, #00c8ff); box-shadow: 0 0 14px rgba(140,80,255,.55); }
   .lvl.w3 .num { background: linear-gradient(135deg, #d6200e, #ffb020); box-shadow: 0 0 14px rgba(255,90,20,.55); }
+  .lvl.w4 .num { background: linear-gradient(135deg, #1f8a3a, #c8b03a); box-shadow: 0 0 14px rgba(60,160,70,.5); }
+  /* rote Gefahren-Vignette (Felskugel im Nacken) */
+  #danger { position: fixed; inset: 0; z-index: 8; pointer-events: none; opacity: 0; box-shadow: inset 0 0 170px 50px rgba(215, 30, 10, .8); }
   .world-h {
     margin: 16px 0 2px; text-align: left; font-weight: 900; font-size: 13px; letter-spacing: 1.5px;
     text-transform: uppercase; color: var(--muted);
@@ -202,7 +205,8 @@
   }
   .tab:hover { background: #eef0f6; }
   .tab.on { background: linear-gradient(135deg, #ff9a4a, #ff5f6d); color: #fff; box-shadow: 0 4px 14px rgba(255,95,109,.35); }
-  @media (max-width: 760px) { .brand { display: none; } .tab { padding: 9px 10px; font-size: 14px; } .tabs { justify-content: flex-start; } }
+  @media (max-width: 960px) { .brand { display: none; } }
+  @media (max-width: 760px) { .tab { padding: 9px 10px; font-size: 14px; } .tabs { justify-content: flex-start; } }
   .page {
     position: absolute; left: 0; right: 0; bottom: 0; top: calc(env(safe-area-inset-top) + 68px);
     display: flex; align-items: center; justify-content: center; padding: 16px; pointer-events: none;
@@ -228,20 +232,42 @@
   }
   .opanel { align-self: flex-start; }
   .opanel h3 { margin: 0; font-size: 22px; font-weight: 900; }
-  .slot-tabs { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; flex: none; padding-bottom: 2px; }
+  /* Kategorien: dunkle Reiterleiste (2 Reihen à 4), klar getrennt von den Teilen darunter */
+  .slot-tabs {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; flex: none;
+    background: #262b45; border-radius: 16px; padding: 5px;
+  }
   .slot {
-    flex: none; border: 0; border-radius: 12px; padding: 8px 10px; font: inherit; font-weight: 900; font-size: 13px; cursor: pointer;
-    background: #eef0f6; color: var(--ink); display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 64px; touch-action: manipulation;
+    border: 0; border-radius: 11px; padding: 6px 4px; font: inherit; font-weight: 800; font-size: 12px; cursor: pointer; min-width: 0;
+    background: transparent; color: #b9bfd6; display: flex; align-items: center; justify-content: center; gap: 5px;
+    touch-action: manipulation; white-space: nowrap;
   }
-  .slot span { font-size: 20px; }
-  .slot.on { background: linear-gradient(135deg, #ff9a4a, #ff5f6d); color: #fff; }
-  .item-grid { flex: 1; min-height: 120px; overflow-y: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(88px, 1fr)); gap: 8px; align-content: start; padding: 2px; }
+  .slot span { font-size: 16px; }
+  .slot:hover { background: rgba(255,255,255,.08); color: #fff; }
+  .slot.on { background: #fff; color: var(--ink); box-shadow: 0 2px 8px rgba(0,0,0,.25); }
+  /* Überschrift der gewählten Kategorie */
+  .slot-head { display: flex; align-items: baseline; gap: 8px; flex: none; padding: 2px 4px 0; }
+  .slot-head b { font-size: 18px; font-weight: 900; }
+  .slot-head small { color: var(--muted); font-weight: 800; font-size: 12px; }
+  .slot-head .cur { margin-left: auto; font-size: 12px; font-weight: 800; color: #ff5f6d; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  /* Teile: weiße Karten auf leicht getöntem Feld */
+  .item-grid {
+    flex: 1; min-height: 120px; overflow-y: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(88px, 1fr)); gap: 8px;
+    align-content: start; padding: 8px; background: #eceef5; border-radius: 16px;
+  }
   .item {
-    border: 0; border-radius: 14px; background: #f2f3f8; padding: 10px 4px 8px; font: inherit; font-weight: 800; font-size: 12px; color: var(--ink);
-    display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; touch-action: manipulation; line-height: 1.15;
+    position: relative; border: 0; border-radius: 14px; background: #fff; padding: 10px 4px 8px; font: inherit; font-weight: 800; font-size: 12px;
+    color: var(--ink); display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; touch-action: manipulation; line-height: 1.15;
+    box-shadow: 0 1px 0 #dfe2ec, 0 3px 8px rgba(30,40,80,.06); transition: transform .1s;
   }
+  .item:hover { transform: translateY(-2px); }
   .item .ic { font-size: 28px; line-height: 1; }
-  .item.on { background: #fff; box-shadow: inset 0 0 0 3px #ff5f6d; }
+  .item.on { box-shadow: inset 0 0 0 3px #ff5f6d, 0 4px 12px rgba(255,95,109,.25); }
+  .item.on::after {
+    content: '✓'; position: absolute; top: -5px; right: -5px; width: 20px; height: 20px; border-radius: 50%;
+    background: #ff5f6d; color: #fff; font-size: 12px; font-weight: 900; display: grid; place-items: center;
+    box-shadow: 0 2px 6px rgba(255,95,109,.4);
+  }
   .swatch-row { display: flex; align-items: center; gap: 10px; flex: none; }
   .swatches { display: flex; gap: 8px; flex-wrap: wrap; }
   .sw { width: 30px; height: 30px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.3); cursor: pointer; padding: 0; touch-action: manipulation; }
@@ -339,6 +365,7 @@
   </div>
 </div>
 <div id="toast"></div>
+<div id="danger"></div>
 <div id="fade"></div>
 
 <div id="touchUI" hidden>
@@ -363,7 +390,7 @@
   <section class="page" id="page-start">
     <div class="panel start-panel">
       <h1>Poly Parkour</h1>
-      <p class="sub">Parkour über Wolken, Neon-Dächer und Vulkane</p>
+      <p class="sub">Parkour über Wolken, Neon-Dächer, Vulkane und durch den Dschungel</p>
       <div class="start-actions">
         <button class="btn primary big" id="btnPlay">▶ Spielen</button>
         <button class="btn big" id="btnQuickEndless">∞ Endlos-Modus</button>
@@ -385,6 +412,7 @@
   <section class="page side" id="page-custom" hidden>
     <div class="cpanel">
       <div class="slot-tabs" id="slotTabs"></div>
+      <div class="slot-head" id="slotHead"></div>
       <div class="item-grid" id="itemGrid"></div>
       <div class="swatch-row" id="swatchRow"><span class="slabel">Farbe</span><div class="swatches" id="swatches"></div></div>
       <div class="crow">
@@ -677,10 +705,89 @@ const LEVELS = [
     goal: [7, 15.5, -87],
     finale: 'eruption',
     route: ['i0', 'i1', 'k0', 'k1', 'i2', 'i3', 'i4', 'i5', 'i6', 'k2', 'k3', 'i7', 'i8', 'i9', 'i10', 'i11']
+  },
+
+  // ------------------------------------------------------------------
+  //  Welt 4: Dschungel-Tempel  (Pfad durch den Wald statt Plattform-Hüpfen)
+  //  ground:  [x, y(Oberseite), z, breite, tiefe]   Waldpfad-Abschnitte, seitlich dichter Dschungel
+  //  logs:    [x, y, z, länge]                        umgestürzte Baumstämme quer zum Weg
+  //  lianas:  [x, ankerY, z, länge]                   Lianen zum Schwingen (Physik-Seil)
+  //  spikes:  [x, y, z, breite, tiefe, periode, an, phase]   Stachelfallen (periode 0 = immer oben)
+  //  shrooms: [x, y, z, hutHöhe, radius, kraft]       Pilz-Trampoline
+  //  stones:  [x, y, z, periode, phase, fallhöhe]     fallende Steine (periode 0 = ausgelöst)
+  //  falls:   [x, z, obenY]                           Wasserfälle (Deko)
+  // ------------------------------------------------------------------
+  {
+    world: 3,
+    name: 'Dschungelpfad',
+    hint: 'Spring an die Liane – Leertaste lässt los!',
+    start: [0, 0, 1.5],
+    waterY: -4.5,
+    ground: [[0, 0, -6, 8, 34], [0, 0, -38, 8, 20], [1, 4, -60, 8, 24], [1, 4, -95, 8, 26], [0, 4, -125, 10, 24]],
+    logs: [[0, 0, -33, 8]],
+    lianas: [[1, 15, -75.5, 9]],
+    spikes: [[0, 0, -15, 8, 4, 3.0, 1.2, 0], [1, 4, -90, 8, 3, 2.4, 1.0, 0], [1, 4, -96, 8, 3, 2.4, 1.0, 0.33], [1, 4, -102, 8, 3, 2.4, 1.0, 0.66]],
+    shrooms: [[0, 0, -45, 1.2, 1.4, 16.5]],
+    stones: [[0, 4, -57], [2, 4, -64]],
+    falls: [[24, -77, 13]],
+    checkpoints: [[1, 4, -52], [1, 4, -86]],
+    goal: [0, 4, -131]
+  },
+  {
+    world: 3,
+    name: 'Verlorene Ruinen',
+    hint: 'Zwei Lianen hintereinander – und Vorsicht, Steinschlag!',
+    start: [0, 0, 1.5],
+    waterY: -4.5,
+    ground: [[0, 0, -4, 8, 30], [3, 0, -47, 8, 20], [3, 4, -66, 8, 18], [0, 4, -98, 8, 24], [0, 8.5, -122, 8, 24], [0, 8.5, -157, 10, 24]],
+    logs: [[3, 0, -41.5, 8], [0, 8.5, -129, 8]],
+    lianas: [[0, 12, -22.5, 10], [0, 12.5, -30.5, 10], [3, 16, -78.5, 10], [0, 20.5, -137.5, 10]],
+    spikes: [
+      [0, 0, -12, 8, 5, 2.6, 1.1, 0], [3, 4, -62, 8, 4, 2.2, 1.0, 0], [3, 4, -69, 8, 4, 2.2, 1.0, 0.5],
+      [0, 4, -95, 8, 5, 2.8, 1.2, 0], [0, 8.5, -117, 8, 3.5, 2.0, 0.9, 0], [0, 8.5, -123, 8, 3.5, 2.0, 0.9, 0.5]
+    ],
+    shrooms: [[3, 0, -54.5, 1.2, 1.4, 16.5], [0, 4, -107.5, 1.2, 1.4, 17.2]],
+    stones: [[2, 0, -45], [4, 0, -50], [-1.5, 4, -102], [1.5, 4, -105]],
+    falls: [[-24, -28, 9], [24, -139.5, 17]],
+    checkpoints: [[3, 0, -40], [0, 4, -89], [0, 8.5, -113]],
+    goal: [0, 8.5, -164]
+  },
+  {
+    world: 3,
+    name: 'Tempel des Jaguars',
+    hint: 'Hol dir den goldenen Jaguar – und dann LAUF!',
+    start: [0, 0, 1.5],
+    waterY: -4.5,
+    ground: [[0, 0, -4, 8, 30], [0, 0, -42, 8, 24], [0, 4, -70, 16, 32], [0, 4, -222, 8, 20]],
+    lianas: [[0, 12, -22.5, 10], [0, 16, -127.5, 10]],
+    spikes: [
+      [0, 0, -12, 8, 5, 2.2, 1.0, 0], [0, 0, -48, 8, 2.5, 2.0, 0.9, 0.5],
+      [-4, 4, -68, 4, 4, 2.4, 1.0, 0], [4, 4, -76, 4, 4, 2.4, 1.0, 0.5],
+      [0, 4, -105, 6, 3, 2.0, 0.9, 0], [0, 4, -110, 6, 3, 2.0, 0.9, 0.4], [0, 4, -115, 6, 3, 2.0, 0.9, 0.8],
+      [0, 4, -145, 6, 3.5, 2.4, 1.1, 0], [0, 4, -176, 5.6, 1.6, 0, 0, 0]
+    ],
+    shrooms: [[0, 0, -52, 1.2, 1.4, 16.5]],
+    stones: [[-1.5, 0, -36], [1.5, 0, -40], [0, 0, -44], [-1, 4, -92, 0, 0, 4.3], [1, 4, -96, 0, 0, 4.3]],
+    falls: [[-24, -24.5, 9]],
+    checkpoints: [[0, 0, -33], [0, 4, -58], [0, 4, -139.5], [0, 4, -152]],
+    goal: [0, 4, -226],
+    finale: 'boulder',
+    // Maya-Tempel: Räume hintereinander (z0 → z1), Breite w, Höhe h
+    temple: {
+      y: 4, pyramid: { z0: -86, z1: -122, w: 40 },
+      rooms: [
+        { z0: -86, z1: -122, w: 6, h: 6, holes: [[-99.5, -101]] },
+        { z0: -122, z1: -137, w: 12, h: 13, pit: [-124, -135], pitY: -3, openTop: [-123.5, -135.5] },
+        { z0: -137, z1: -150, w: 6, h: 6, holes: [[-141.5, -142.7]] },
+        { z0: -150, z1: -163, w: 11, h: 8 },
+        { z0: -163, z1: -212, w: 5.6, h: 6.5, holes: [[-181, -182.2], [-199, -200.2]], pit: [-189, -191.6], pitY: 1 }
+      ],
+      idolZ: -158, gateZ: -163, gateW: 5.6, gateH: 6.5, boulderZ: -146, exitZ: -212, exitDoor: [3, 4.2]
+    }
   }
 ];
 const worldOf = i => LEVELS[i].world || 0;
-const WORLD_LABELS = ['Inseln', 'Neon City', 'Vulkan'];
+const WORLD_LABELS = ['Inseln', 'Neon City', 'Vulkan', 'Dschungel'];
 // Nummer des Levels innerhalb seiner Welt (1, 2, 3 …)
 function levelNum(i) {
   const w = worldOf(i);
@@ -698,7 +805,7 @@ function levelLabel(i) { return `${WORLD_LABELS[worldOf(i)]} - ${levelNum(i)}`; 
 // =====================================================================
 // [Zeit für ★★★, Zeit für ★★] in Sekunden, Reihenfolge wie LEVELS
 // ★★★ = nur knapp über einem sehr guten Lauf (Inseln - 1 geht in ca. 8 s)
-const STAR_TIMES = [[9, 13], [11, 16], [13, 18], [12, 16], [25, 32], [31, 38], [11, 15], [13, 17], [16, 22]];
+const STAR_TIMES = [[9, 13], [11, 16], [13, 18], [12, 16], [25, 32], [31, 38], [11, 15], [13, 17], [16, 22], [26, 34], [30, 40], [42, 55]];
 function starsFor(i, t) { const [t3, t2] = STAR_TIMES[i]; return t <= t3 ? 3 : t <= t2 ? 2 : 1; }
 const wallet = (() => {
   let w = null;
@@ -869,6 +976,15 @@ const WORLDS = [
     cpIdle: 0x8a7a70, cpRing: 0xff7a2a, cpActive: 0xffd23f, cpEmissive: 0xff8a1a,
     portal: { ring: 0xff6a1a, emissive: 0xff4a00, ei: 2.6, inner: 0xffd08a, base: 0x2a2422 }, spark: 0xff9a3a,
     chev: [1.0, 0.42, 0.08]
+  },
+  {
+    name: 'Dschungel-Tempel', noEndless: true,
+    sky: [0xf4fbdc, 0xbde08e, 0x3d5a32, 3], fog: [0x6c8a58, 8, 74], clear: 0x6c8a58,
+    hemi: [0xe2f4bc, 0x3a2d1a, 1.3], sun: [0xfff0c4, 1.8], disc: 0xffffe8, glow: [0xfff0b0, 0.25],
+    stars: false, bloom: true, exposure: 1.0, dust: 0x6b5a3e, sunDir: [0.22, 1, 0.18],
+    cpIdle: 0x8a8070, cpRing: 0xd8c27a, cpActive: 0x3fe08a, cpEmissive: 0x1f8a52,
+    portal: { ring: 0xffc94a, emissive: 0xffa020, ei: 1.6, inner: 0xfff0b0, base: 0x6a675a }, spark: 0xffd76a,
+    chev: [0.3, 1.0, 0.5]
   }
 ];
 let WORLD = WORLDS[0], currentWorld = -1;
@@ -886,6 +1002,10 @@ function applyWorld(w) {
   stars.visible = E.stars;
   useBloom = E.bloom;
   renderer.toneMappingExposure = E.exposure;
+  // Sonnenrichtung je Welt (Dschungel: fast senkrecht, damit Licht durch Dachlücken fällt)
+  SUN_DIR.set(...(E.sunDir || [0.55, 0.62, -0.56])).normalize();
+  sunDisc.position.copy(SUN_DIR).multiplyScalar(380);
+  sunGlow.position.copy(SUN_DIR).multiplyScalar(390);
   const city = w === 1, volcano = w === 2;
   if (city) {
     rimA.color.set(0xc04dff); rimA.position.set(-1, 0.45, 0.7); rimA.intensity = 1.1;
@@ -1392,9 +1512,9 @@ function updateFountains(dt, t) {
     }
   }
 }
-function hitHazard() {
+function hitHazard(color = 0xff7a1a) {
   _tmp.set(P.pos.x, P.pos.y + 0.9, P.pos.z);
-  burst(_tmp, 0xff7a1a, 28, 7, 0.8, 0.17, 6);
+  burst(_tmp, color, 28, 7, 0.8, 0.17, 6);
   if (endless) endRun(); else respawn();
 }
 
@@ -1781,6 +1901,7 @@ function fxMat(kind, color, k, opacity) {
     if (kind === 'beam') Object.assign(p, { alphaMap: beamTex, fog: false });
     else if (kind === 'beamFog') p.alphaMap = beamTex;
     else if (kind === 'radial') p.map = radialTex;
+    else if (kind === 'shaft') p.alphaMap = getShaftTex();
     else if (kind === 'spill') Object.assign(p, { map: spillTex, polygonOffset: true, polygonOffsetFactor: -1 });
     const m = new THREE.MeshBasicMaterial(p);
     m.userData.shared = true;
@@ -2388,6 +2509,7 @@ function buildPlayer() {
 }
 
 const PL = buildPlayer();
+PL.root.rotation.order = 'YXZ'; // erst drehen (Blickrichtung), dann neigen (Liane)
 scene.add(PL.root);
 const PL_SCALE = 0.88;
 const poseKeys = ['lean', 'hipL', 'hipR', 'kneeL', 'kneeR', 'footL', 'footR', 'shL', 'shR', 'shZ', 'elL', 'elR', 'bob', 'nod', 'twist', 'hipTwist', 'roll'];
@@ -3647,6 +3769,7 @@ function startEndless(world, diffKey) {
   colliders = []; checkpoints = []; clouds = []; movers = []; traffic = null; holoRings = []; searchlights = [];
   fountains = []; crumbles = []; vents = []; lavaSea = null; eruption = null; shake = 0;
   lavaTiers = []; lavaFalls = [];
+  resetJungleState();
   goal = null;
   cloudRange = [-1e9, 1e9];
   worldT = 0;
@@ -3769,6 +3892,24 @@ function buildGoal(x, y, z, centers) {
   }));
   inner.position.y = 1.65;
   g.add(inner);
+  if (currentWorld === 3) {
+    // Dschungel: goldenes Sonnentor in einem steinernen Torbogen
+    g.rotation.y = 0;
+    base.visible = false;
+    const sm = getStoneMat();
+    for (const s of [-1, 1]) {
+      const p = new THREE.Mesh(texBox(0.8, 3.6, 0.8, 2), sm);
+      p.position.set(s * 1.85, 1.8, 0);
+      p.castShadow = p.receiveShadow = true;
+      g.add(p);
+    }
+    const lin = new THREE.Mesh(texBox(4.6, 0.8, 1.0, 2), sm);
+    lin.position.set(0, 3.9, 0);
+    lin.castShadow = true;
+    const band = new THREE.Mesh(bandBox(4.64, 0.5, 1.04), getGlyphMat());
+    band.position.set(0, 3.9, 0);
+    g.add(lin, band);
+  }
   if (level.finale === 'eruption') {
     // Krater statt Portal: brodelnder Lava-Schlot, umringt von Felszacken
     ring.visible = inner.visible = base.visible = false;
@@ -3796,6 +3937,1208 @@ function buildGoal(x, y, z, centers) {
   return { ring, inner, pos: new V3(x, y + 1.65, z) };
 }
 
+// =====================================================================
+//  Welt 4: Dschungel-Tempel
+// =====================================================================
+const JG = {
+  bark: [0x4e3b2a, 0x5a4532, 0x43331f], leaf: [0x2f6b2a, 0x3a7d30, 0x2a5e2a, 0x4a8a34, 0x356f3a, 0x5a9a3a],
+  canopy: [0x24501f, 0x2d5d25, 0x1f4720, 0x36662b, 0x2a5a2a],
+  moss: 0x58742f, mossDark: 0x3f5a26, earth: 0x4a3322, earthDark: 0x3a281a, trail: 0x6e5636,
+  vine: 0x3d6b2a, rock: 0x6b6858, jade: 0x2fd08a,
+  flower: [0xff3d3d, 0xff8a1f, 0xffd23f, 0xff5fb0, 0xffffff, 0xb05bff]
+};
+let lianas = [], spikeTraps = [], shrooms = [], stoneTraps = [], birds = [], butterflies = [];
+let torches = [], torchLights = [], camBoxes = [], jFalls = [], jShafts = [];
+let boulder = null, idol = null, gate = null, boulderDelay = 0;
+let birdTimer = 3, jungleDark = 0, chaseIntro = 0;
+const _fogDark = new THREE.Color(0x1d1a12), _jc = new THREE.Color();
+function resetJungleState() {
+  lianas = []; spikeTraps = []; shrooms = []; stoneTraps = []; birds = []; butterflies = [];
+  torches = []; torchLights = []; camBoxes = []; jFalls = []; jShafts = [];
+  boulder = null; idol = null; gate = null; boulderDelay = 0;
+  birdTimer = 3; jungleDark = 0; chaseIntro = 0;
+  $('danger').style.opacity = 0;
+  P.swing = null;
+}
+
+// ---------- Texturen ----------
+function canvasTex(w, h, draw, srgb = true) {
+  const cv = document.createElement('canvas');
+  cv.width = w; cv.height = h;
+  draw(cv.getContext('2d'), w, h);
+  const t = new THREE.CanvasTexture(cv);
+  if (srgb) t.colorSpace = THREE.SRGBColorSpace;
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.anisotropy = 8;
+  return t;
+}
+let shaftTex = null;
+function getShaftTex() {
+  // Lichtschacht: oben im Laub unsichtbar, dann hell, zum Boden hin ausklingend
+  if (!shaftTex) shaftTex = gradTex((g, w, h) => {
+    const gr = g.createLinearGradient(0, 0, 0, h);
+    gr.addColorStop(0, '#000'); gr.addColorStop(0.12, '#fff'); gr.addColorStop(0.7, '#b0b0b0'); gr.addColorStop(1, '#202020');
+    g.fillStyle = gr; g.fillRect(0, 0, w, h);
+  }, 4, 128);
+  return shaftTex;
+}
+// Verwitterte, bemooste Tempelsteine (Kachel = 3 m)
+let stoneMatJ = null;
+function getStoneMat() {
+  if (stoneMatJ) return stoneMatJ;
+  const tex = canvasTex(256, 256, (g, N) => {
+    const r = mulberry32(919);
+    g.fillStyle = '#4c493b'; g.fillRect(0, 0, N, N);
+    const rows = 8, bh = N / rows;
+    for (let row = 0; row < rows; row++) {
+      const bw = 64, off = (row % 2) * 32;
+      for (let x = -bw; x < N + bw; x += bw) {
+        const v = 0.8 + r() * 0.32, t = r();
+        g.fillStyle = `rgb(${(140 * v + t * 12) | 0},${(136 * v) | 0},${(110 * v - t * 8) | 0})`;
+        g.fillRect(x + off + 2, row * bh + 2, bw - 4, bh - 4);
+        g.fillStyle = 'rgba(255,255,235,0.09)'; g.fillRect(x + off + 2, row * bh + 2, bw - 4, 3);
+        g.fillStyle = 'rgba(0,0,0,0.14)'; g.fillRect(x + off + 2, row * bh + bh - 6, bw - 4, 4);
+      }
+    }
+    for (let k = 0; k < 50; k++) {
+      g.fillStyle = `rgba(${(55 + r() * 30) | 0},${(95 + r() * 45) | 0},${(35 + r() * 20) | 0},${0.25 + r() * 0.4})`;
+      g.beginPath(); g.ellipse(r() * N, r() * N, 5 + r() * 24, 3 + r() * 12, r() * 3, 0, Math.PI * 2); g.fill();
+    }
+    g.strokeStyle = 'rgba(28,26,18,0.55)'; g.lineWidth = 1.5;
+    for (let k = 0; k < 12; k++) {
+      let x = r() * N, y = r() * N;
+      g.beginPath(); g.moveTo(x, y);
+      for (let s = 0; s < 5; s++) { x += (r() - 0.5) * 22; y += r() * 14; g.lineTo(x, y); }
+      g.stroke();
+    }
+  });
+  stoneMatJ = new THREE.MeshStandardMaterial({ map: tex, roughness: 0.92 });
+  stoneMatJ.userData.shared = true;
+  return stoneMatJ;
+}
+// Fries mit Maya-Glyphen, Jade-Einlagen leuchten leicht
+let glyphMatJ = null;
+function getGlyphMat() {
+  if (glyphMatJ) return glyphMatJ;
+  const rr = (g, x, y, w, h, r) => {
+    g.beginPath(); g.moveTo(x + r, y); g.lineTo(x + w - r, y); g.quadraticCurveTo(x + w, y, x + w, y + r);
+    g.lineTo(x + w, y + h - r); g.quadraticCurveTo(x + w, y + h, x + w - r, y + h); g.lineTo(x + r, y + h);
+    g.quadraticCurveTo(x, y + h, x, y + h - r); g.lineTo(x, y + r); g.quadraticCurveTo(x, y, x + r, y); g.closePath();
+  };
+  const draw = (g, W, H, emis) => {
+    g.fillStyle = emis ? '#000' : '#8c8770'; g.fillRect(0, 0, W, H);
+    if (!emis) { g.fillStyle = '#5e5a48'; g.fillRect(0, 0, W, 10); g.fillRect(0, H - 10, W, 10); }
+    for (let k = 0; k < 4; k++) {
+      const x0 = k * 128 + 14, y0 = 20, s = 88, cx = x0 + s / 2, cy = y0 + s / 2;
+      if (!emis) {
+        g.fillStyle = '#a09a7e'; rr(g, x0, y0, s, s, 16); g.fill();
+        g.strokeStyle = '#4a4738'; g.lineWidth = 5; rr(g, x0, y0, s, s, 16); g.stroke();
+        g.lineWidth = 6; g.lineCap = 'round';
+        if (k === 0) {        // Gesicht
+          g.beginPath(); g.arc(cx - 18, cy - 10, 9, 0, Math.PI * 2); g.stroke();
+          g.beginPath(); g.arc(cx + 18, cy - 10, 9, 0, Math.PI * 2); g.stroke();
+          g.beginPath(); g.moveTo(cx, cy - 4); g.lineTo(cx, cy + 10); g.stroke();
+          g.strokeRect(cx - 20, cy + 18, 40, 10);
+        } else if (k === 1) { // Spirale
+          g.beginPath(); for (let a = 0; a < 14; a += 0.2) { const rad = 3 + a * 2.6; g.lineTo(cx + Math.cos(a) * rad, cy + Math.sin(a) * rad); } g.stroke();
+        } else if (k === 2) { // Stufenmäander
+          g.beginPath(); g.moveTo(x0 + 14, cy + 26); g.lineTo(x0 + 14, cy - 6); g.lineTo(cx - 6, cy - 6); g.lineTo(cx - 6, cy - 26);
+          g.lineTo(cx + 26, cy - 26); g.lineTo(cx + 26, cy + 8); g.lineTo(cx + 6, cy + 8); g.lineTo(cx + 6, cy + 26); g.stroke();
+        } else {              // Sonne
+          g.beginPath(); g.arc(cx, cy, 16, 0, Math.PI * 2); g.stroke();
+          for (let a = 0; a < 8; a++) { const an = a * Math.PI / 4; g.beginPath(); g.moveTo(cx + Math.cos(an) * 24, cy + Math.sin(an) * 24); g.lineTo(cx + Math.cos(an) * 36, cy + Math.sin(an) * 36); g.stroke(); }
+        }
+      }
+      g.fillStyle = '#35e09a';
+      g.beginPath(); g.arc(x0 + s - 14, y0 + 14, 6, 0, Math.PI * 2); g.fill();
+    }
+  };
+  const map = canvasTex(512, 128, (g, W, H) => draw(g, W, H, false));
+  const em = canvasTex(512, 128, (g, W, H) => draw(g, W, H, true));
+  glyphMatJ = new THREE.MeshStandardMaterial({ map, emissiveMap: em, emissive: 0xffffff, emissiveIntensity: 1.6, roughness: 0.85 });
+  glyphMatJ.userData.shared = true;
+  return glyphMatJ;
+}
+let riverTex = null, fallTexJ = null;
+function getRiverTex() {
+  if (!riverTex) riverTex = canvasTex(256, 256, (g, N) => {
+    const r = mulberry32(55);
+    g.fillStyle = '#2a6a5e'; g.fillRect(0, 0, N, N);
+    for (let k = 0; k < 80; k++) {
+      g.strokeStyle = `rgba(175,235,215,${0.12 + r() * 0.35})`; g.lineWidth = 1 + r() * 2.5;
+      const y = r() * N, x = r() * N, len = 20 + r() * 60;
+      g.beginPath(); g.moveTo(x, y); g.bezierCurveTo(x + len * 0.3, y - 4, x + len * 0.6, y + 4, x + len, y); g.stroke();
+    }
+  });
+  return riverTex;
+}
+function getFallTexJ() {
+  if (!fallTexJ) fallTexJ = canvasTex(64, 256, (g, W, H) => {
+    const r = mulberry32(77);
+    g.fillStyle = '#86cfc8'; g.fillRect(0, 0, W, H);
+    for (let k = 0; k < 90; k++) {
+      g.fillStyle = `rgba(240,255,252,${0.15 + r() * 0.6})`;
+      const x = r() * W, y = r() * H, len = 30 + r() * 120;
+      g.fillRect(x, y, 1 + r() * 3, len); g.fillRect(x, y - H, 1 + r() * 3, len);
+    }
+  });
+  return fallTexJ;
+}
+
+// Box mit Textur-Koordinaten in Metern (Kachelgröße tile)
+function texBox(w, h, d, tile = 3) {
+  const g = new THREE.BoxGeometry(w, h, d), uv = g.attributes.uv;
+  const dims = [[d, h], [d, h], [w, d], [w, d], [w, h], [w, h]];
+  for (let f = 0; f < 6; f++) for (let i = f * 4; i < f * 4 + 4; i++) uv.setXY(i, uv.getX(i) * dims[f][0] / tile, uv.getY(i) * dims[f][1] / tile);
+  return g;
+}
+// Box für den Glyphenfries: Glyphen quadratisch, genau einmal in der Höhe
+function bandBox(w, h, d) {
+  const g = new THREE.BoxGeometry(w, h, d), uv = g.attributes.uv;
+  const len = [d, d, w, w, w, w];
+  for (let f = 0; f < 6; f++) for (let i = f * 4; i < f * 4 + 4; i++) uv.setXY(i, uv.getX(i) * len[f] / (h * 4), f === 2 || f === 3 ? 0.5 : uv.getY(i));
+  return g;
+}
+function stoneBox(ctx, x, y, z, w, h, d, opt = {}) {
+  const g = texBox(w, h, d, opt.tile || 3);
+  g.applyMatrix4(M(x, y, z, opt.rx || 0, opt.ry || 0, opt.rz || 0));
+  ctx.stone.push(g);
+  if (opt.solid !== false) colliders.push({ type: 'box', minX: x - w / 2, maxX: x + w / 2, minZ: z - d / 2, maxZ: z + d / 2, top: y + h / 2, bottom: y - h / 2 });
+  if (opt.cam) camBoxes.push({ minX: x - w / 2, maxX: x + w / 2, minY: y - h / 2, maxY: y + h / 2, minZ: z - d / 2, maxZ: z + d / 2 });
+}
+function glyphBand(ctx, x, y, z, w, h, d) {
+  const g = bandBox(w, h, d);
+  g.applyMatrix4(M(x, y, z));
+  ctx.glyph.push(g);
+}
+function stoneColumn(ctx, x, y, z, r, h, opt = {}) {
+  const g = new THREE.CylinderGeometry(r * 0.9, r, h, 10), uv = g.attributes.uv;
+  for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * Math.PI * 2 * r / 3, uv.getY(i) * h / 3);
+  g.applyMatrix4(M(x, y + h / 2, z, opt.rx || 0, opt.ry || 0, opt.rz || 0));
+  ctx.stone.push(g);
+  if (opt.solid) colliders.push({ type: 'cyl', x, z, r, top: y + h, bottom: y });
+}
+
+// ---------- Pflanzen ----------
+function jBush(b, x, y, z, s, rng) {
+  b.add(new THREE.IcosahedronGeometry(s, 0), pick(JG.leaf, rng), M(x, y + s * 0.45, z, rng() * 3, rng() * 3, 0, 1, 0.72, 1), false);
+  if (rng() < 0.6) b.add(new THREE.IcosahedronGeometry(s * 0.7, 0), pick(JG.leaf, rng), M(x + (rng() - 0.5) * s, y + s * 0.8, z + (rng() - 0.5) * s, rng() * 3, rng() * 3, 0, 1, 0.75, 1), false);
+}
+function jFern(b, x, y, z, s, rng) {
+  const n = 7 + Math.floor(rng() * 4), c = pick(JG.leaf, rng);
+  for (let k = 0; k < n; k++) {
+    const a = (k / n) * Math.PI * 2 + rng() * 0.4, tilt = 0.9 + rng() * 0.5;
+    b.add(new THREE.ConeGeometry(0.13 * s, 1.3 * s, 3), c, M(x + Math.sin(a) * 0.45 * s, y + 0.35 * s, z + Math.cos(a) * 0.45 * s, tilt, a, 0, 1, 1, 0.25), false);
+  }
+}
+function jLeaf(b, x, y, z, s, rng) {
+  // großes Tropenblatt (Elefantenohr) auf Stiel
+  const a = rng() * Math.PI * 2;
+  b.add(new THREE.CylinderGeometry(0.03, 0.04, 0.9 * s, 4), 0x3d6b2a, M(x, y + 0.45 * s, z, 0.3, a, 0), false);
+  b.add(new THREE.ConeGeometry(0.45 * s, 1.2 * s, 5), pick(JG.leaf, rng), M(x + Math.sin(a) * 0.55 * s, y + 0.85 * s, z + Math.cos(a) * 0.55 * s, 1.2 + rng() * 0.4, a, 0, 1, 1, 0.12), false);
+}
+function jFlower(b, x, y, z, rng) {
+  // Helikonie: wechselständige farbige Hochblätter
+  const c = pick(JG.flower, rng);
+  b.add(new THREE.CylinderGeometry(0.02, 0.025, 0.9, 4), 0x3d6b2a, M(x, y + 0.45, z), false);
+  for (let k = 0; k < 4; k++) b.add(new THREE.ConeGeometry(0.07, 0.24, 4), c, M(x + (k % 2 ? 0.06 : -0.06), y + 0.6 + k * 0.11, z, 0, 0, (k % 2 ? -1 : 1) * 1.2), false);
+}
+function jRock(b, x, y, z, s, rng) {
+  b.add(new THREE.DodecahedronGeometry(s, 0), JG.rock, M(x, y + s * 0.35, z, rng() * 3, rng() * 3, 0, 1, 0.7, 1), false);
+  b.add(new THREE.IcosahedronGeometry(s * 0.8, 0), JG.moss, M(x, y + s * 0.65, z, 0, rng() * 3, 0, 1, 0.3, 1), false);
+}
+function jVine(b, x, topY, z, len, rng) {
+  b.add(new THREE.CylinderGeometry(0.035, 0.05, len, 4), JG.vine, M(x, topY - len / 2, z, (rng() - 0.5) * 0.06, 0, (rng() - 0.5) * 0.06), false);
+  for (let k = 0; k < len / 1.6; k++) b.add(new THREE.IcosahedronGeometry(0.13 + rng() * 0.08, 0), pick(JG.leaf, rng), M(x + (rng() - 0.5) * 0.15, topY - rng() * len, z + (rng() - 0.5) * 0.15, rng() * 3, rng() * 3, 0, 1, 0.5, 1), false);
+}
+// Urwaldriese mit Brettwurzeln, Lianen am Stamm, Aufsitzerpflanzen; Krone gehört zum Blätterdach
+function jTree(b, bg, x, baseY, z, topY, rng, big = true) {
+  const r = big ? 0.6 + rng() * 0.8 : 0.25 + rng() * 0.2, h = topY - baseY, bark = pick(JG.bark, rng);
+  b.add(new THREE.CylinderGeometry(r * 0.7, r, h, 7), bark, M(x, baseY + h / 2, z, 0, rng() * 3, 0), big);
+  if (big) {
+    const n = 4 + Math.floor(rng() * 2);
+    for (let k = 0; k < n; k++) {
+      const a = (k / n) * Math.PI * 2 + rng() * 0.5, L = r * (1.0 + rng() * 0.6);
+      b.add(new THREE.BoxGeometry(0.14, L * 1.1, L), bark, M(x + Math.sin(a) * (r * 0.6 + L * 0.28), baseY + L * 0.2, z + Math.cos(a) * (r * 0.6 + L * 0.28), 0.7, a, 0), true);
+    }
+    for (let k = 0; k < 2; k++) {
+      const a = rng() * Math.PI * 2;
+      b.add(new THREE.BoxGeometry(0.08, h * 0.6, 0.08), JG.vine, M(x + Math.sin(a) * r * 0.85, baseY + h * 0.35, z + Math.cos(a) * r * 0.85, 0, 0, (rng() - 0.5) * 0.1), false);
+    }
+    if (rng() < 0.6) {
+      const yy = baseY + 3 + rng() * (h - 8), a = rng() * Math.PI * 2;
+      for (let k = 0; k < 5; k++) b.add(new THREE.ConeGeometry(0.09, 0.6, 3), rng() < 0.5 ? 0xd8323a : 0x5a9a3a, M(x + Math.sin(a) * r, yy, z + Math.cos(a) * r, (rng() - 0.5) * 1.2, rng() * 3, (rng() - 0.5) * 1.2), false);
+    }
+  }
+  const cr = big ? 4 + rng() * 3 : 2 + rng();
+  bg.add(new THREE.IcosahedronGeometry(cr, 1), pick(JG.canopy, rng), M(x, topY + cr * 0.3, z, rng() * 3, rng() * 3, 0, 1, 0.6, 1), false);
+}
+
+// ---------- Waldpfad-Abschnitt mit dichtem Dschungel links und rechts ----------
+function jungleSegment(ctx, seg, rng, wy, canopyY) {
+  const [x, top, z, w, d] = seg, minX = x - w / 2, maxX = x + w / 2, bot = wy - 1.5, hgt = top - bot;
+  colliders.push({ type: 'box', minX, maxX, minZ: z - d / 2, maxZ: z + d / 2, top, bottom: bot });
+  ctx.b.add(new THREE.BoxGeometry(w, hgt - 0.25, d), JG.earth, M(x, bot + (hgt - 0.25) / 2, z));
+  ctx.b.add(new THREE.BoxGeometry(w + 0.1, 0.25, d + 0.1), JG.moss, M(x, top - 0.125, z));
+  ctx.b.add(new THREE.BoxGeometry(w * 0.42, 0.02, d - 0.3), JG.trail, M(x + (rng() - 0.5) * 0.4, top + 0.008, z), false);
+  for (const s of [-1, 1]) {
+    const ex = s < 0 ? minX : maxX;
+    // unsichtbare Wand: der Dschungel ist zu dicht zum Durchlaufen
+    colliders.push({ type: 'box', minX: s < 0 ? ex - 1.2 : ex, maxX: s < 0 ? ex : ex + 1.2, minZ: z - d / 2, maxZ: z + d / 2, top: top + 14, bottom: top - 4 });
+    ctx.b.add(new THREE.BoxGeometry(44, hgt, d), JG.earthDark, M(ex + s * 22, bot + hgt / 2 - 0.01, z), false);
+    ctx.b.add(new THREE.BoxGeometry(44, 0.25, d), JG.mossDark, M(ex + s * 22, top - 0.13, z), false);
+  }
+  // Wurzeln hängen an den Abbruchkanten
+  for (const ez of [z + d / 2, z - d / 2]) for (let k = 0; k < 6; k++) {
+    const len = 0.8 + rng() * 2.5;
+    ctx.b.add(new THREE.CylinderGeometry(0.03, 0.06, len, 4), 0x5a4430, M(minX + 0.3 + rng() * (w - 0.6), top - 0.3 - len / 2, ez + Math.sign(ez - z) * 0.08, (rng() - 0.5) * 0.3, 0, (rng() - 0.5) * 0.3), false);
+  }
+  // dichte Pflanzenwand am Wegrand + Unterholz dahinter
+  for (let zz = z + d / 2 - 0.5; zz > z - d / 2 + 0.3; zz -= 0.9 + rng() * 0.7) {
+    for (const s of [-1, 1]) {
+      const ex = s < 0 ? minX : maxX, bs = 0.7 + rng() * 0.9;
+      jBush(ctx.b, ex + s * (bs * 0.55 + rng() * 0.5), top, zz, bs, rng);
+      if (rng() < 0.5) jFern(ctx.b, ex - s * (0.05 + rng() * 0.25), top, zz + (rng() - 0.5), 0.55 + rng() * 0.3, rng);
+      if (rng() < 0.35) jLeaf(ctx.b, ex + s * (0.8 + rng() * 2.5), top, zz, 1 + rng() * 0.8, rng);
+      if (rng() < 0.22) jFlower(ctx.b, ex + s * (0.3 + rng() * 1.5), top, zz, rng);
+      if (rng() < 0.55) jBush(ctx.b, ex + s * (2.5 + rng() * 7), top, zz, 1 + rng() * 1.6, rng);
+      if (rng() < 0.45) jFern(ctx.b, ex + s * (2 + rng() * 9), top, zz, 1 + rng() * 0.9, rng);
+      if (rng() < 0.08) jRock(ctx.b, ex + s * (1 + rng() * 4), top, zz, 0.4 + rng() * 0.6, rng);
+    }
+  }
+  // Urwaldriesen
+  for (let zz = z + d / 2 - 1; zz > z - d / 2; zz -= 3.5 + rng() * 4) for (const s of [-1, 1]) {
+    const ex = s < 0 ? minX : maxX;
+    jTree(ctx.b, ctx.bg, ex + s * (2.5 + rng() * 5), top, zz, canopyY + rng() * 4, rng, true);
+    if (rng() < 0.5) jTree(ctx.b, ctx.bg, ex + s * (9 + rng() * 12), top, zz + (rng() - 0.5) * 3, canopyY + rng() * 4, rng, rng() < 0.6);
+  }
+  // Ruinen am Wegrand: Säulenstümpfe, Stelen, Steinköpfe
+  if (rng() < 0.75) {
+    const s = rng() < 0.5 ? -1 : 1, ex = s < 0 ? minX : maxX, zz = z + (rng() - 0.5) * d * 0.7, kind = rng();
+    if (kind < 0.4) stoneColumn(ctx, ex + s * (1.6 + rng() * 2), top, zz, 0.5, 1 + rng() * 2.5, {});
+    else if (kind < 0.7) stoneHead(ctx, ex + s * (2.2 + rng() * 2), top, zz, 0.9 + rng() * 0.4, rng);
+    else stela(ctx, ex + s * (1.8 + rng() * 2), top, zz, rng);
+  }
+}
+// Kolossaler Steinkopf (Blick zum Weg)
+function stoneHead(ctx, x, y, z, s, rng) {
+  stoneBox(ctx, x, y + 0.95 * s, z, 1.6 * s, 1.9 * s, 1.5 * s, { solid: false, tile: 2 });
+  const fz = z + 0.76 * s;
+  for (const ex of [-0.35, 0.35]) ctx.b.add(new THREE.BoxGeometry(0.34 * s, 0.16 * s, 0.06), 0x24221a, M(x + ex * s, y + 1.25 * s, fz), false);
+  ctx.b.add(new THREE.BoxGeometry(0.3 * s, 0.4 * s, 0.22 * s), 0x8a8670, M(x, y + 0.95 * s, fz + 0.08 * s), false);
+  ctx.b.add(new THREE.BoxGeometry(0.7 * s, 0.14 * s, 0.12 * s), 0x6e6a58, M(x, y + 0.55 * s, fz + 0.04 * s), false);
+  glyphBand(ctx, x, y + 1.72 * s, z, 1.66 * s, 0.4 * s, 1.56 * s);
+  ctx.b.add(new THREE.IcosahedronGeometry(0.8 * s, 0), JG.moss, M(x, y + 1.95 * s, z - 0.2 * s, 0, rng() * 3, 0, 1, 0.3, 1), false);
+}
+function stela(ctx, x, y, z, rng) {
+  const tilt = (rng() - 0.5) * 0.15;
+  stoneBox(ctx, x, y + 1.6, z, 1.1, 3.2, 0.45, { solid: false, rz: tilt });
+  for (let k = 0; k < 3; k++) glyphBand(ctx, x - tilt * (0.7 + k * 0.7), y + 0.7 + k * 0.75, z + 0.06, 1.0, 0.6, 0.4);
+  ctx.b.add(new THREE.IcosahedronGeometry(0.6, 0), JG.moss, M(x, y + 3.2, z, 0, 0, 0, 1, 0.3, 0.8), false);
+}
+
+function buildLog(ctx, [x, gy, z, len], rng) {
+  const r = 0.45;
+  ctx.b.add(new THREE.CylinderGeometry(r, r * 1.05, len, 8), pick(JG.bark, rng), M(x, gy + r * 0.95, z, 0, 0, Math.PI / 2));
+  ctx.b.add(new THREE.BoxGeometry(len * 0.85, 0.14, r * 1.1), JG.moss, M(x, gy + r * 1.85, z), false);
+  for (let k = 0; k < 4; k++) {
+    const sx = x + (rng() - 0.5) * len * 0.8;
+    ctx.b.add(new THREE.CylinderGeometry(0.03, 0.04, 0.12, 5), 0xefe3c8, M(sx, gy + r * 1.9 + 0.06, z + r * 0.4), false);
+    ctx.b.add(new THREE.SphereGeometry(0.1, 8, 4, 0, Math.PI * 2, 0, Math.PI / 2), 0xd2683a, M(sx, gy + r * 1.9 + 0.12, z + r * 0.4), false);
+  }
+  colliders.push({ type: 'box', minX: x - len / 2, maxX: x + len / 2, minZ: z - r, maxZ: z + r, top: gy + r * 1.9, bottom: gy });
+}
+
+// ---------- Stachelfalle: Löcher im Boden, Stacheln schießen periodisch heraus ----------
+let spikeMatJ = null;
+function buildSpikes(ctx, [x, y, z, w, d, per, on, ph]) {
+  if (!spikeMatJ) {
+    spikeMatJ = new THREE.MeshStandardMaterial({ color: 0xbfb49a, metalness: 0.6, roughness: 0.35, flatShading: true, envMap: getStudioEnv() });
+    spikeMatJ.userData.shared = true;
+  }
+  ctx.b.add(new THREE.BoxGeometry(w, 0.05, d), 0x5c594a, M(x, y + 0.02, z), false);
+  const nx = Math.max(2, Math.round(w / 0.55)), nz = Math.max(2, Math.round(d / 0.55)), geos = [];
+  for (let i = 0; i < nx; i++) for (let j = 0; j < nz; j++) {
+    const px = x - w / 2 + (w / nx) * (i + 0.5), pz = z - d / 2 + (d / nz) * (j + 0.5);
+    ctx.b.add(new THREE.CircleGeometry(0.1, 6), 0x0d0a08, M(px, y + 0.05, pz, -Math.PI / 2), false);
+    const c = new THREE.ConeGeometry(0.08, 0.9, 4);
+    c.deleteAttribute('uv');
+    c.applyMatrix4(M(px - x, 0.45, pz - z, 0, Math.PI / 4, 0));
+    geos.push(c);
+  }
+  const mesh = new THREE.Mesh(mergeGeometries(geos), spikeMatJ);
+  geos.forEach(g => g.dispose());
+  mesh.castShadow = true;
+  const always = per <= 0;
+  mesh.position.set(x, y + (always ? 0 : -0.95), z);
+  ctx.group.add(mesh);
+  spikeTraps.push({ mesh, x, y, z, w, d, per, on, ph, h: always ? 0 : -0.95 });
+}
+function updateSpikes(dt, t) {
+  for (const s of spikeTraps) {
+    let target = 0, warn = false;
+    if (s.per > 0) {
+      const cyc = (((t / s.per + s.ph) % 1) + 1) % 1 * s.per;
+      warn = cyc >= s.per - 0.45;
+      target = cyc < s.on ? 0 : warn ? -0.78 : -0.95;
+    }
+    s.h = target > s.h ? Math.min(target, s.h + dt * 14) : Math.max(target, s.h - dt * 3);
+    // Vorwarnung: Spitzen lugen heraus und zittern
+    s.mesh.position.y = s.y + s.h + (warn ? (Math.random() - 0.5) * 0.03 : 0);
+    if (state === 'playing' && !P.swing && s.h > -0.55) {
+      const m = PR * 0.5;
+      if (P.pos.x > s.x - s.w / 2 - m && P.pos.x < s.x + s.w / 2 + m && P.pos.z > s.z - s.d / 2 - m && P.pos.z < s.z + s.d / 2 + m &&
+          P.pos.y < s.y + 0.9 + s.h - 0.15 && P.pos.y > s.y - 1) hitHazard(0xd8cfb8);
+    }
+  }
+}
+
+// ---------- Pilz-Trampolin ----------
+function buildShroom(ctx, [x, gy, z, capH = 1.2, r = 1.4, power = 16.5], rng) {
+  const blue = rng() < 0.45;
+  const capC = blue ? 0x3b5bff : 0xff4a2a, glowC = blue ? 0x5ff0ff : 0x7dffd8;
+  const g = new THREE.Group();
+  g.position.set(x, gy, z);
+  ctx.group.add(g);
+  const stem = new THREE.Mesh(new THREE.CylinderGeometry(r * 0.22, r * 0.32, capH, 10), mat(0xefe3c8));
+  stem.position.y = capH / 2;
+  stem.castShadow = true;
+  const capG = new THREE.Group();
+  capG.position.y = capH;
+  g.add(stem, capG);
+  const cap = new THREE.Mesh(new THREE.SphereGeometry(r, 14, 7, 0, Math.PI * 2, 0, Math.PI / 2), mat(capC));
+  cap.scale.y = 0.55;
+  cap.castShadow = true;
+  const gill = new THREE.Mesh(new THREE.CircleGeometry(r * 0.96, 18), neon(glowC, 2.2));
+  gill.rotation.x = Math.PI / 2;
+  gill.position.y = 0.01;
+  capG.add(cap, gill);
+  for (let k = 0; k < 8; k++) {
+    const a = rng() * Math.PI * 2, el = 0.3 + rng() * 0.9;
+    const sp = new THREE.Mesh(new THREE.IcosahedronGeometry(r * 0.12, 0), neon(blue ? 0xb8f8ff : 0xfff2d8, blue ? 1.8 : 1.0));
+    sp.position.set(Math.cos(el) * Math.sin(a) * r, Math.sin(el) * r * 0.55, Math.cos(el) * Math.cos(a) * r);
+    sp.scale.y = 0.4;
+    capG.add(sp);
+  }
+  // kleine Begleitpilze am Fuß
+  for (let k = 0; k < 3; k++) {
+    const a = rng() * Math.PI * 2, d = r * 0.5 + rng() * 0.5, s = 0.15 + rng() * 0.15;
+    ctx.b.add(new THREE.CylinderGeometry(s * 0.25, s * 0.3, s * 1.2, 5), 0xefe3c8, M(x + Math.sin(a) * d, gy + s * 0.6, z + Math.cos(a) * d), false);
+    ctx.b.add(new THREE.SphereGeometry(s, 8, 4, 0, Math.PI * 2, 0, Math.PI / 2), capC, M(x + Math.sin(a) * d, gy + s * 1.2, z + Math.cos(a) * d, 0, 0, 0, 1, 0.6, 1), false);
+  }
+  const top = gy + capH + r * 0.55;
+  const c = { type: 'cyl', x, z, r: r * 0.95, top, bottom: gy + capH - 0.15 };
+  const sh = { capG, gill, c, boing: 0, glowC };
+  // Landen auf dem Hut = hochschleudern (wird aus updatePlayer direkt nach der Kollision aufgerufen)
+  c.bounce = () => {
+    P.vel.y = power;
+    P.grounded = false; P.coyote = 0; P.jumping = false; P.jumpBuf = 0; P.ground = null; P.airDash = true;
+    P.squash = -0.9;
+    P.pos.y += 0.03;
+    sh.boing = 1;
+    _pp.set(x, top + 0.2, z);
+    burst(_pp, glowC, 18, 5, 0.8, 0.12, 3);
+  };
+  colliders.push(c);
+  colliders.push({ type: 'cyl', x, z, r: r * 0.3, top: gy + capH - 0.15, bottom: gy });
+  shrooms.push(sh);
+}
+function updateShrooms(dt, t) {
+  for (const s of shrooms) {
+    s.boing = Math.max(0, s.boing - dt * 2.2);
+    const w = Math.sin((1 - s.boing) * 20) * s.boing;
+    s.capG.scale.set(1 + w * 0.25, 1 - w * 0.4, 1 + w * 0.25);
+    const k = 1.8 + Math.sin(t * 2 + s.c.x) * 0.4 + s.boing * 2;
+    s.gill.material.color.set(s.glowC).multiplyScalar(k);
+  }
+}
+
+// ---------- Fallende Steine (Steinschlag aus dem Blätterdach / von der Tempeldecke) ----------
+function buildStoneTrap(ctx, [x, y, z, per = 0, ph = 0, fallH = 0], rng, canopyY) {
+  const R = 0.85, inside = fallH > 0, H = inside ? fallH : canopyY - y - 3;
+  const mesh = new THREE.Mesh(jitter(new THREE.DodecahedronGeometry(R, 1), 0.16, rng), mat(0x7d7a68));
+  mesh.castShadow = true;
+  const moss = new THREE.Mesh(new THREE.IcosahedronGeometry(R * 0.75, 0), mat(JG.moss));
+  moss.scale.set(1, 0.35, 1);
+  moss.position.y = R * 0.62;
+  mesh.add(moss);
+  mesh.position.set(x, y + R + H, z);
+  mesh.visible = inside;
+  ctx.group.add(mesh);
+  const shadow = new THREE.Mesh(new THREE.CircleGeometry(R * 1.35, 20), new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 }));
+  shadow.rotation.x = -Math.PI / 2;
+  shadow.position.set(x, y + 0.05, z);
+  ctx.group.add(shadow);
+  const c = { type: 'box', minX: x - R * 0.8, maxX: x + R * 0.8, minZ: z - R * 0.8, maxZ: z + R * 0.8, top: y + R * 1.6, bottom: y, off: true };
+  colliders.push(c);
+  stoneTraps.push({ mesh, shadow, c, x, y, z, R, sy: y + R + H, per, ph, inside, st: 'idle', t: 0, vy: 0, last: 0 });
+}
+function resetStone(s) {
+  s.st = 'idle'; s.t = 0; s.c.off = true;
+  s.mesh.scale.setScalar(1); s.mesh.rotation.set(0, 0, 0);
+  s.mesh.position.set(s.x, s.sy, s.z);
+  s.mesh.visible = s.inside;
+  s.shadow.material.opacity = 0;
+}
+function updateStones(dt, t) {
+  for (const s of stoneTraps) {
+    if (s.st === 'idle') {
+      let go = false;
+      if (s.per > 0) { const cyc = (((t / s.per + s.ph) % 1) + 1) % 1; go = cyc < s.last; s.last = cyc; }
+      else if (state === 'playing' && Math.hypot(P.pos.x - s.x, P.pos.z - s.z) < 4.2 && Math.abs(P.pos.y - s.y) < 3) go = true;
+      if (go) { s.st = 'warn'; s.t = 0; s.mesh.visible = true; }
+    } else if (s.st === 'warn') {
+      s.t += dt;
+      const k = Math.min(1, s.t / 0.55);
+      s.shadow.material.opacity = 0.5 * k;
+      s.shadow.scale.setScalar(0.4 + 0.6 * k);
+      s.mesh.position.x = s.x + (Math.random() - 0.5) * 0.1 * k;
+      if (Math.random() < dt * 30) {
+        _pp.set(s.x + (Math.random() - 0.5) * 1.6, s.sy - 0.6, s.z + (Math.random() - 0.5) * 1.6);
+        spawn(_pp, _pv.set(0, -2, 0), s.inside ? 0x9a9280 : 0x4a8a34, 0.9, 0.1, 8);
+      }
+      if (s.t >= 0.55) { s.st = 'fall'; s.vy = 0; s.mesh.position.x = s.x; }
+    } else if (s.st === 'fall') {
+      s.vy -= 45 * dt;
+      const yy = s.mesh.position.y + s.vy * dt;
+      s.mesh.position.y = yy;
+      s.mesh.rotation.x += dt * 3;
+      if (state === 'playing' && Math.hypot(P.pos.x - s.x, P.pos.z - s.z) < s.R + PR && yy - s.R < P.pos.y + PH && yy + s.R > P.pos.y) { hitHazard(0x9a9280); return; }
+      if (yy <= s.y + s.R) {
+        s.mesh.position.y = s.y + s.R;
+        s.st = 'rest'; s.t = 0; s.c.off = false;
+        s.shadow.material.opacity = 0;
+        _pp.set(s.x, s.y + 0.2, s.z);
+        burst(_pp, s.inside ? 0xa09880 : 0x7a6a4a, 22, 6, 0.8, 0.16, 6);
+        if (Math.hypot(P.pos.x - s.x, P.pos.z - s.z) < 14) shake = Math.max(shake, 0.35);
+      }
+    } else if (s.st === 'rest') {
+      s.t += dt;
+      if (s.t > 1.6) { s.st = 'sink'; s.t = 0; s.c.off = true; }
+    } else if (s.st === 'sink') {
+      s.t += dt;
+      s.mesh.position.y = s.y + s.R - s.t * 2.5;
+      s.mesh.scale.setScalar(Math.max(0.01, 1 - s.t * 2));
+      if (s.t > 0.5) resetStone(s);
+    }
+  }
+}
+
+// ---------- Lianen: Seil aus Knoten (Verlet-Physik), Spieler schwingt als Pendel ----------
+const ROPE_GEO = (() => { const g = new THREE.CylinderGeometry(0.06, 0.06, 1, 5); g.userData.shared = true; return g; })();
+const ROPE_LEAF = (() => { const g = new THREE.ConeGeometry(0.14, 0.34, 3); g.scale(1, 1, 0.3); g.userData.shared = true; return g; })();
+function buildLiana(ctx, [x, ay, z, len], rng, wy, canopyY) {
+  const n = 16, seg = len / (n - 1), pos = [], prev = [];
+  for (let i = 0; i < n; i++) { const p = new V3(x, ay - i * seg, z); pos.push(p); prev.push(p.clone()); }
+  const segs = [], leaves = [];
+  for (let i = 0; i < n - 1; i++) {
+    const m = new THREE.Mesh(ROPE_GEO, mat(0x55712e));
+    m.castShadow = true;
+    ctx.group.add(m);
+    segs.push(m);
+  }
+  for (let i = 2; i < n; i++) {
+    const lf = new THREE.Mesh(ROPE_LEAF, mat(pick(JG.leaf, rng)));
+    lf.rotation.set(rng() * 3, rng() * 3, rng() * 3);
+    lf.userData.off = new V3((rng() - 0.5) * 0.22, 0, (rng() - 0.5) * 0.22);
+    ctx.group.add(lf);
+    leaves.push([i, lf]);
+  }
+  const T = level.temple;
+  if (T && z < T.rooms[0].z0) {
+    // im Tempel: umgestürzter Baumstamm quer durch den eingestürzten Saal
+    ctx.b.add(new THREE.CylinderGeometry(0.5, 0.55, 16, 8), JG.bark[0], M(x, ay + 0.45, z, 0, 0, Math.PI / 2));
+    ctx.b.add(new THREE.BoxGeometry(13, 0.16, 0.7), JG.moss, M(x, ay + 0.95, z), false);
+  } else {
+    // Riesenbaum am Schluchtrand, ein dicker Ast ragt über die Schlucht
+    const side = rng() < 0.5 ? -1 : 1, tz = z + (rng() - 0.5) * 2;
+    ctx.b.add(new THREE.CylinderGeometry(0.9, 1.3, canopyY - wy + 4, 8), JG.bark[1], M(x + side * 5.5, (canopyY + wy) / 2 + 1, tz));
+    ctx.b.add(new THREE.CylinderGeometry(0.35, 0.5, 7.5, 7), JG.bark[0], M(x + side * 2.2, ay + 0.3, z, 0, 0, Math.PI / 2 + side * 0.12));
+    ctx.b.add(new THREE.BoxGeometry(6, 0.12, 0.5), JG.moss, M(x + side * 2.2, ay + 0.7, z, 0, 0, side * 0.12), false);
+    ctx.bg.add(new THREE.IcosahedronGeometry(1.6, 0), pick(JG.leaf, rng), M(x - side * 1.3, ay + 0.9, z, rng() * 3, rng() * 3, 0, 1, 0.6, 1), false);
+    for (let k = 0; k < 3; k++) jVine(ctx.bg, x + side * (0.5 + k * 1.4), ay + 0.2, z + (rng() - 0.5) * 0.8, 2 + rng() * 4, rng);
+  }
+  lianas.push({ anchor: new V3(x, ay, z), len, n, seg, pos, prev, segs, leaves, cd: 0, pinned: -1, phase: rng() * 6 });
+}
+const _UP = new V3(0, 1, 0), _ld = new V3();
+function updateLianas(dt, t) {
+  for (const L of lianas) {
+    L.cd -= dt;
+    const h = Math.min(dt, 1 / 30) / 2, g = 16 * h * h;
+    for (let sub = 0; sub < 2; sub++) {
+      const wind = Math.sin(t * 0.8 + L.phase) * 0.35 * h * h; // sanftes Pendeln (max. ~20 cm am Seilende)
+      for (let i = 1; i < L.n; i++) {
+        const p = L.pos[i], q = L.prev[i];
+        if (i === L.pinned && P.swing) { q.copy(p); p.copy(P.swing.H); continue; }
+        const vx = (p.x - q.x) * 0.985, vy = (p.y - q.y) * 0.985, vz = (p.z - q.z) * 0.985;
+        q.copy(p);
+        p.x += vx + wind; p.y += vy - g; p.z += vz + wind * 0.5;
+      }
+      for (let it = 0; it < 10; it++) {
+        L.pos[0].copy(L.anchor);
+        for (let i = 0; i < L.n - 1; i++) {
+          const a = L.pos[i], b = L.pos[i + 1];
+          const wa = (i === 0 || (i === L.pinned && P.swing)) ? 0 : 1, wb = (i + 1 === L.pinned && P.swing) ? 0 : 1;
+          if (wa + wb === 0) continue;
+          _ld.subVectors(b, a);
+          const d = _ld.length() || 1e-6, k = (d - L.seg) / d / (wa + wb);
+          if (wa) a.addScaledVector(_ld, k);
+          if (wb) b.addScaledVector(_ld, -k);
+        }
+      }
+    }
+    for (let i = 0; i < L.n - 1; i++) {
+      const a = L.pos[i], b = L.pos[i + 1], m = L.segs[i];
+      _ld.subVectors(b, a);
+      const d = _ld.length();
+      m.position.addVectors(a, b).multiplyScalar(0.5);
+      m.scale.set(1, d + 0.02, 1);
+      if (d > 1e-5) m.quaternion.setFromUnitVectors(_UP, _ld.divideScalar(d));
+    }
+    for (const [i, lf] of L.leaves) lf.position.copy(L.pos[i]).add(lf.userData.off);
+  }
+}
+// Schwingen: Hände (H) bewegen sich auf einer Kugel um den Ankerpunkt
+const SWING_G = 22, SWING_PUMP = 10, HANG = 1.85;
+const _sa = new V3(), _sw = new V3();
+function tryGrab() {
+  if (P.swing || P.grounded || !lianas.length) return;
+  const y0 = P.pos.y + 0.6, y1 = P.pos.y + 2.05;
+  let best = null, bi = -1, bd = 1.15;
+  for (const L of lianas) {
+    if (L.cd > 0) continue;
+    for (let i = 3; i < L.n; i++) {
+      const p = L.pos[i], dy = p.y - clamp(p.y, y0, y1);
+      const d = Math.hypot(p.x - P.pos.x, dy, p.z - P.pos.z);
+      if (d < bd) { bd = d; best = L; bi = i; }
+    }
+  }
+  if (!best) return;
+  const A = best.anchor, H = new V3(P.pos.x, P.pos.y + HANG, P.pos.z);
+  const len = clamp(H.distanceTo(A), 2.5, best.len);
+  H.sub(A).setLength(len).add(A);
+  const v = P.vel.clone().add(P.extVel);
+  _sa.subVectors(H, A).normalize();
+  v.addScaledVector(_sa, -v.dot(_sa));
+  P.swing = { L: best, H, v, len };
+  best.pinned = bi;
+  P.dashT = 0; P.extVel.set(0, 0, 0); P.airDash = true; P.jumping = false;
+  burst(H, 0x5a9a3a, 8, 2.5, 0.6, 0.1, 4);
+}
+function swingStep(dt, wishLen) {
+  const S = P.swing, A = S.L.anchor, H = S.H, v = S.v, steps = 3, h = dt / steps;
+  for (let s = 0; s < steps; s++) {
+    v.y -= SWING_G * h;
+    if (wishLen > 0.1) v.addScaledVector(_wish, SWING_PUMP * h); // Schwung holen
+    v.multiplyScalar(1 - 0.08 * h);
+    H.addScaledVector(v, h);
+    _sa.subVectors(H, A).setLength(S.len);
+    H.copy(A).add(_sa);
+    _sa.normalize();
+    v.addScaledVector(_sa, -v.dot(_sa));
+  }
+  if (v.length() > 15) v.setLength(15);
+  _sa.subVectors(H, A).normalize();
+  P.prev.copy(P.pos);
+  P.pos.copy(H).addScaledVector(_sa, HANG);
+  P.vel.copy(v);
+  if (Math.hypot(v.x, v.z) > 1.2) P.facing = dampAngle(P.facing, Math.atan2(v.x, v.z), 6, dt);
+  collide();
+  if (P.grounded) { P.vel.set(v.x * 0.7, 0, v.z * 0.7); endSwing(); }
+}
+function endSwing() {
+  const S = P.swing;
+  if (!S) return;
+  S.L.pinned = -1;
+  S.L.cd = 0.5;
+  P.swing = null;
+}
+function releaseSwing(jump) {
+  const v = P.swing.v;
+  let vx = v.x * 1.15, vz = v.z * 1.15, vy = v.y;
+  if (jump) {
+    vy = Math.max(vy, 0) + 6.5;
+    vx += Math.sin(P.facing) * 2.5; vz += Math.cos(P.facing) * 2.5;
+  }
+  // Überschuss-Tempo als Schwung (wird nicht von der Luftsteuerung abgebremst)
+  const hs = Math.hypot(vx, vz);
+  if (hs > RUN) { const k = RUN / hs; P.vel.set(vx * k, vy, vz * k); P.extVel.set(vx * (1 - k), 0, vz * (1 - k)); }
+  else { P.vel.set(vx, vy, vz); P.extVel.set(0, 0, 0); }
+  P.grounded = false; P.coyote = 0; P.jumping = false; P.jumpBuf = 0; P.airDash = true;
+  P.squash = -0.5;
+  input.jumpPressed = false;
+  endSwing();
+}
+
+// ---------- Wasser: Fluss in den Schluchten, Wasserfälle ----------
+function buildRiver(group, wy, z0, z1) {
+  const tex = getRiverTex(), L = z0 - z1;
+  tex.repeat.set(18, L / 14);
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(300, L), new THREE.MeshBasicMaterial({ map: tex, color: new THREE.Color(0.95, 1.08, 1.02) }));
+  m.rotation.x = -Math.PI / 2;
+  m.position.set(0, wy, (z0 + z1) / 2);
+  group.add(m);
+}
+function buildWaterfall(ctx, [x, z, top], wy, rng) {
+  const s = Math.sign(x) || 1, H = top - wy, W = 7;
+  ctx.b.add(jitter(new THREE.BoxGeometry(6, H + 5, W + 10, 2, 4, 3), 0.5, rng), 0x5c5a48, M(x + s * 3.2, wy + (H + 5) / 2 - 1, z), false);
+  ctx.b.add(new THREE.BoxGeometry(6.4, 0.4, W + 10.4), JG.moss, M(x + s * 3.2, top + 4, z), false);
+  const tex = getFallTexJ();
+  tex.repeat.set(2, 2);
+  const fall = new THREE.Mesh(new THREE.PlaneGeometry(W, H + 4), new THREE.MeshBasicMaterial({ map: tex, color: new THREE.Color(1.25, 1.35, 1.35) }));
+  fall.position.set(x + s * 0.1, wy + (H + 4) / 2, z);
+  fall.rotation.y = -s * Math.PI / 2;
+  ctx.group.add(fall);
+  const foam = new THREE.Mesh(new THREE.CircleGeometry(4.5, 24), fxMat('radial', 0xffffff, 1.2, 0.7));
+  foam.rotation.x = -Math.PI / 2;
+  foam.position.set(x - s * 1.6, wy + 0.05, z);
+  ctx.group.add(foam);
+  jFalls.push({ x: x - s * 1, z, wy });
+}
+
+// ---------- Lichtschacht durch eine Lücke im Blätterdach ----------
+function addShaft(group, x, gy, z, topY, k = 1) {
+  const H = topY - gy, tilt = 0.08;
+  // eigenes Material je Schacht: wird ausgeblendet, wenn die Kamera hindurchschaut
+  const mt = fxMat('shaft', 0xfff1c4, 1.0, 0.12).clone();
+  const m = new THREE.Mesh(new THREE.CylinderGeometry(0.75 * k, 1.35 * k, H, 16, 1, true), mt);
+  m.position.set(x, gy + H / 2, z);
+  m.rotation.z = tilt;
+  group.add(m);
+  const bx = x + Math.sin(tilt) * H / 2;
+  const spot = new THREE.Mesh(new THREE.CircleGeometry(1.9 * k, 24), fxMat('radial', 0xfff0b8, 1.0, 0.4));
+  spot.rotation.x = -Math.PI / 2;
+  spot.position.set(bx, gy + 0.03, z);
+  group.add(spot);
+  jShafts.push({ x: (x + bx) / 2, z, gy, H, mt, k });
+}
+
+// ---------- Tempel (Maya-Pyramide + Gänge) ----------
+const FLAME_GEO = (() => { const g = new THREE.ConeGeometry(0.13, 0.42, 6); g.translate(0, 0.21, 0); g.userData.shared = true; return g; })();
+function buildTorch(ctx, x, y, z, dir) {
+  ctx.b.add(new THREE.BoxGeometry(0.5, 0.1, 0.1), 0x2e241a, M(x + dir * 0.22, y - 0.12, z), false);
+  ctx.b.add(new THREE.CylinderGeometry(0.17, 0.1, 0.2, 7), 0x3a3028, M(x + dir * 0.45, y, z), false);
+  const g = new THREE.Group();
+  g.position.set(x + dir * 0.45, y + 0.08, z);
+  const outer = new THREE.Mesh(FLAME_GEO, neon(0xff7a1a, 3)), inner = new THREE.Mesh(FLAME_GEO, neon(0xffe08a, 3.5));
+  inner.scale.setScalar(0.55);
+  g.add(outer, inner);
+  ctx.group.add(g);
+  // warmer Lichtschein auf der Wand
+  const glow = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 3.2), fxMat('radial', 0xff8a30, 1.0, 0.38));
+  glow.position.set(x + dir * 0.02, y + 0.3, z);
+  glow.rotation.y = dir > 0 ? Math.PI / 2 : -Math.PI / 2;
+  ctx.group.add(glow);
+  torches.push({ g, outer, x: g.position.x, y: g.position.y + 0.2, z, ph: Math.random() * 6 });
+}
+function wallWithDoor(ctx, z, cx, y, W, H, dw, dh) {
+  const lw = (W - dw) / 2;
+  if (lw > 0.01) for (const s of [-1, 1]) stoneBox(ctx, cx + s * (dw / 2 + lw / 2), y + H / 2, z, lw, H, 1, { cam: true });
+  if (H - dh > 0.01) stoneBox(ctx, cx, y + dh + (H - dh) / 2, z, dw, H - dh, 1, { cam: true });
+  glyphBand(ctx, cx, y + dh + 0.45, z, dw + 0.6, 0.6, 1.1);
+}
+function buildTemple(ctx, rng) {
+  const T = level.temple, y = T.y, wy = level.waterY;
+  const zA = T.rooms[0].z0, zB = T.exitZ;
+  // Fundament unter dem ganzen Tempelbereich
+  ctx.b.add(new THREE.BoxGeometry(90, y - (wy - 1.5), zA - zB + 2), JG.earthDark, M(0, (y + wy - 1.5) / 2 - 0.3, (zA + zB) / 2), false);
+  for (const R of T.rooms) {
+    const d = R.z0 - R.z1, zc = (R.z0 + R.z1) / 2, hw = R.w / 2, pitBot = R.pit ? R.pitY : y;
+    // Boden (bei einer Grube in zwei Teilen, dick genug als Grubenwand)
+    const floorSeg = (za, zb) => {
+      if (za - zb < 0.01) return;
+      const fh = y - (pitBot - 1);
+      stoneBox(ctx, 0, y - fh / 2, (za + zb) / 2, R.w, fh, za - zb, { tile: 2.5 });
+    };
+    if (R.pit) {
+      floorSeg(R.z0, R.pit[0]);
+      floorSeg(R.pit[1], R.z1);
+      stoneBox(ctx, 0, pitBot - 0.5, (R.pit[0] + R.pit[1]) / 2, R.w, 1, R.pit[0] - R.pit[1], { tile: 2.5 });
+      buildSpikes(ctx, [0, pitBot, (R.pit[0] + R.pit[1]) / 2, R.w, R.pit[0] - R.pit[1], 0, 0, 0]);
+    } else floorSeg(R.z0, R.z1);
+    // Wände
+    const wallBot = pitBot - 1, wallTop = y + R.h + 1;
+    for (const s of [-1, 1]) stoneBox(ctx, s * (hw + 0.5), (wallBot + wallTop) / 2, zc, 1, wallTop - wallBot, d, { cam: true });
+    // Decke mit Löchern (Licht fällt herein)
+    const cuts = [...(R.holes || [])];
+    if (R.openTop) cuts.push(R.openTop);
+    cuts.sort((a, b) => b[0] - a[0]);
+    let cur = R.z0;
+    for (const [h0, h1] of cuts) {
+      if (cur - h0 > 0.01) stoneBox(ctx, 0, y + R.h + 0.5, (cur + h0) / 2, R.w + 2, 1, cur - h0, { cam: true });
+      cur = h1;
+    }
+    if (cur - R.z1 > 0.01) stoneBox(ctx, 0, y + R.h + 0.5, (cur + R.z1) / 2, R.w + 2, 1, cur - R.z1, { cam: true });
+    for (const [h0, h1] of R.holes || []) {
+      addShaft(levelGroup, 0, y, (h0 + h1) / 2, y + R.h + 6, 0.55);
+      for (let k = 0; k < 4; k++) ctx.b.add(new THREE.CylinderGeometry(0.03, 0.07, 1 + rng() * 2, 4), 0x5a4430, M((rng() - 0.5) * R.w * 0.8, y + R.h - 0.8, h0 - rng() * (h0 - h1), (rng() - 0.5) * 0.3, 0, 0), false);
+    }
+    if (R.openTop) addShaft(levelGroup, 0, y, (R.openTop[0] + R.openTop[1]) / 2, y + R.h + 12, 1.9);
+    // Glyphenfries an den Innenwänden
+    for (const s of [-1, 1]) glyphBand(ctx, s * (hw - 0.03), y + 2.9, zc, 0.08, 0.6, d - 0.4);
+    // Säulen (in schmalen Gängen nur flache Pilaster, damit die Felskugel durchpasst)
+    for (let zz = R.z0 - 3; zz > R.z1 + 2; zz -= 6) for (const s of [-1, 1]) {
+      if (R.pit && zz < R.pit[0] + 0.5 && zz > R.pit[1] - 0.5) continue; // keine Säulen über der Grube
+      if (R.w >= 7) stoneColumn(ctx, s * (hw - 0.45), y, zz, 0.45, R.h, { solid: true });
+      else stoneBox(ctx, s * (hw - 0.08), y + R.h / 2, zz, 0.16, R.h, 0.9, { solid: false });
+    }
+    // Fackeln abwechselnd links/rechts
+    let side = 1;
+    for (let zz = R.z0 - 4.5; zz > R.z1 + 1.5; zz -= 7) { buildTorch(ctx, side * hw, y + 3.0, zz, -side); side = -side; }
+    // Verfall: Wurzeln von der Decke, Ranken an den Wänden, Schutt am Boden
+    for (let k = 0; k < d / 2.5; k++) {
+      const s = rng() < 0.5 ? -1 : 1, zz = R.z0 - rng() * d, len = 0.6 + rng() * 2.2;
+      ctx.b.add(new THREE.CylinderGeometry(0.03, 0.08, len, 4), 0x5a4430, M(s * (hw - 0.3 - rng() * 0.9), y + R.h - len / 2, zz, (rng() - 0.5) * 0.3, 0, (rng() - 0.5) * 0.3), false);
+      ctx.b.add(new THREE.BoxGeometry(0.05, 1.5 + rng() * 3, 0.35), pick(JG.leaf, rng), M(s * (hw - 0.04), y + 1.2 + rng() * (R.h - 2), R.z0 - rng() * d), false);
+      if (!R.pit || zz > R.pit[0] || zz < R.pit[1]) jRock(ctx.b, s * (hw - 0.35), y, R.z0 - rng() * d, 0.2 + rng() * 0.25, rng);
+    }
+  }
+  // Durchgänge zwischen den Räumen
+  for (let k = 0; k < T.rooms.length - 1; k++) {
+    const A = T.rooms[k], B = T.rooms[k + 1];
+    wallWithDoor(ctx, A.z1, 0, y, Math.max(A.w, B.w) + 2, Math.max(A.h, B.h) + 1, Math.min(A.w, B.w), Math.min(A.h, B.h));
+  }
+  // Ausgang: Felswand mit schmalem Tor (zu eng für die Felskugel)
+  wallWithDoor(ctx, zB, 0, y, 60, 14, T.exitDoor[0], T.exitDoor[1]);
+}
+function buildPyramid(ctx, rng) {
+  const T = level.temple, Pm = T.pyramid, y = T.y, D = Pm.z0 - Pm.z1, zc = (Pm.z0 + Pm.z1) / 2, hw = Pm.w / 2, baseH = 7;
+  const inner = T.rooms[0].w / 2 + 1;
+  // Sockel links/rechts des Eingangs
+  for (const s of [-1, 1]) stoneBox(ctx, s * (inner + (hw - inner) / 2), y + baseH / 2, zc, hw - inner, baseH, D, { cam: true });
+  // Stufen-Terrassen
+  const tierH = 2.6;
+  for (let k = 1; k <= 4; k++) {
+    const i = 3 * k, yb = y + baseH + (k - 1) * tierH;
+    stoneBox(ctx, 0, yb + tierH / 2, zc, Pm.w - 2 * i, tierH, D - 2 * i, { solid: false, cam: true });
+    glyphBand(ctx, 0, yb + tierH - 0.35, zc, Pm.w - 2 * i + 0.06, 0.5, D - 2 * i + 0.06);
+    // Bewuchs auf den Terrassen
+    for (let n = 0; n < 6; n++) {
+      const a = rng() * Math.PI * 2, ex = Math.cos(a) * (hw - i - 1), ez = Math.sin(a) * (D / 2 - i - 1);
+      jBush(ctx.b, ex, yb + tierH, zc + ez, 0.8 + rng() * 1.2, rng);
+    }
+  }
+  // Freitreppe über dem Eingang hinauf zum Tempelhaus
+  const topY = y + baseH + 4 * tierH;
+  for (let k = 0; k < 21; k++) {
+    const dep = 13 - k * 0.57;
+    stoneBox(ctx, 0, y + baseH + k * 0.5 + 0.25, Pm.z0 - k * 0.57 - dep / 2, 7, 0.5, dep, { solid: false, tile: 2 });
+  }
+  for (const s of [-1, 1]) stoneBox(ctx, s * 3.9, y + baseH + 5.4, Pm.z0 - 6.2, 0.8, 1.2, 15.5, { solid: false, rx: 0.72 });
+  // Tempelhaus mit Dachkamm
+  const hz = Pm.z0 - 12 - 3;
+  stoneBox(ctx, 0, topY + 2, hz, 9, 4, 6, { solid: false });
+  ctx.b.add(new THREE.BoxGeometry(2, 2.8, 0.1), 0x0d0b08, M(0, topY + 1.4, hz + 3.01), false);
+  glyphBand(ctx, 0, topY + 3.4, hz, 9.06, 0.8, 6.06);
+  stoneBox(ctx, 0, topY + 5.75, hz, 7, 3.5, 0.7, { solid: false, tile: 2 });
+  glyphBand(ctx, 0, topY + 5.6, hz + 0.02, 6.6, 1.1, 0.76);
+  // Eingangsportal: Fries, Pfeiler, Jaguar-Wächter
+  glyphBand(ctx, 0, y + 6.55, Pm.z0 + 0.06, inner * 2 + 1.5, 0.9, 0.15);
+  for (const s of [-1, 1]) {
+    stoneBox(ctx, s * (inner + 0.4), y + 3, Pm.z0 + 0.25, 0.8, 6, 0.5, { solid: false, tile: 2 });
+    jaguarStatue(ctx, s * 6.2, y, Pm.z0 + 2.4, rng);
+  }
+  // Ranken hängen die Fassade herab
+  for (let k = 0; k < 14; k++) {
+    const x = (rng() - 0.5) * Pm.w, len = 2 + rng() * 6;
+    if (Math.abs(x) < inner + 0.6) continue;
+    ctx.b.add(new THREE.BoxGeometry(0.3, len, 0.06), pick(JG.leaf, rng), M(x, y + baseH - len / 2, Pm.z0 + 0.05), false);
+  }
+  // Schutt und zerbrochene Säulen auf dem Vorplatz
+  for (const [x, z, h, fallen] of [[-6, -62, 3.2, 0], [6, -64, 1.4, 0], [-5.5, -80, 2.2, 0], [5, -72, 0, 1]]) {
+    if (fallen) stoneColumn(ctx, x, y + 0.45 - 1.75, z, 0.45, 3.5, { rz: Math.PI / 2 });
+    else stoneColumn(ctx, x, y, z, 0.5, h, { solid: true });
+  }
+  stela(ctx, -6.6, y, -70, rng);
+  stoneHead(ctx, 6.3, y, -82, 1.0, rng);
+}
+function jaguarStatue(ctx, x, y, z, rng) {
+  stoneBox(ctx, x, y + 0.5, z, 1.6, 1, 2.2, { tile: 2 });
+  stoneBox(ctx, x, y + 1.45, z, 1.0, 0.9, 1.8, { solid: false, tile: 2 });
+  stoneBox(ctx, x, y + 2.25, z + 0.75, 0.9, 0.85, 0.85, { solid: false, tile: 2 });
+  for (const s of [-1, 1]) {
+    ctx.b.add(new THREE.BoxGeometry(0.22, 0.25, 0.15), 0x8a8670, M(x + s * 0.3, y + 2.8, z + 0.65), false);
+    ctx.b.add(new THREE.BoxGeometry(0.16, 0.08, 0.04), JG.jade, M(x + s * 0.2, y + 2.35, z + 1.18), false);
+    ctx.b.add(new THREE.BoxGeometry(0.28, 0.6, 0.3), 0x8a8670, M(x + s * 0.3, y + 1.3, z + 0.85), false);
+  }
+  ctx.b.add(new THREE.IcosahedronGeometry(0.5, 0), JG.moss, M(x, y + 1.95, z - 0.3, 0, rng() * 3, 0, 1, 0.3, 1.2), false);
+}
+// Altar mit goldenem Jaguar und das Tor zum Fluchtgang
+function buildIdolAndGate(ctx) {
+  const T = level.temple, y = T.y, iz = T.idolZ;
+  stoneBox(ctx, 0, y + 0.2, iz, 2.6, 0.4, 2.6, { tile: 2 });
+  glyphBand(ctx, 0, y + 0.2, iz, 2.62, 0.38, 2.62);
+  const g = new THREE.Group();
+  g.position.set(0, y + 0.45, iz);
+  ctx.group.add(g);
+  const gold = new THREE.MeshStandardMaterial({ color: 0xffc94a, metalness: 0.9, roughness: 0.22, envMap: getStudioEnv(), emissive: 0x7a5200, emissiveIntensity: 0.6, flatShading: true });
+  const part = (geo, m, x, yy, z) => { const me = new THREE.Mesh(geo, m); me.position.set(x, yy, z); me.castShadow = true; g.add(me); return me; };
+  part(new THREE.BoxGeometry(0.5, 0.22, 0.5), gold, 0, 0.11, 0);
+  part(new THREE.BoxGeometry(0.42, 0.42, 0.42), gold, 0, 0.45, 0);
+  part(new THREE.BoxGeometry(0.26, 0.2, 0.22), gold, 0, 0.38, 0.28);
+  for (const s of [-1, 1]) {
+    part(new THREE.BoxGeometry(0.11, 0.13, 0.08), gold, s * 0.15, 0.72, -0.02);
+    part(new THREE.BoxGeometry(0.09, 0.05, 0.02), neon(JG.jade, 3), s * 0.1, 0.54, 0.215);
+    part(new THREE.ConeGeometry(0.025, 0.09, 4), mat(0xffffff), s * 0.07, 0.25, 0.37).rotation.x = Math.PI;
+  }
+  const halo = new THREE.Mesh(HALO_GEO, fxMat('radial', 0xffd76a, 1.6, 0.8));
+  halo.position.set(0, y + 0.9, iz);
+  halo.scale.setScalar(1.4);
+  ctx.group.add(halo);
+  idol = { g, halo, z: iz, y: y + 0.45, taken: false };
+  // Steintor zwischen Altarraum und Fluchtgang (öffnet sich, sobald der Jaguar genommen wird)
+  const gm = new THREE.Mesh(texBox(T.gateW, T.gateH, 0.7, 2.5), getStoneMat());
+  gm.position.set(0, y + T.gateH / 2, T.gateZ);
+  gm.castShadow = gm.receiveShadow = true;
+  const em = new THREE.Mesh(bandBox(2.4, 0.6, 0.06), getGlyphMat());
+  em.position.set(0, T.gateH * 0.15, 0.36);
+  gm.add(em);
+  ctx.group.add(gm);
+  const c = { type: 'box', minX: -T.gateW / 2, maxX: T.gateW / 2, minZ: T.gateZ - 0.35, maxZ: T.gateZ + 0.35, top: y + T.gateH, bottom: y };
+  colliders.push(c);
+  gate = { mesh: gm, c, y, h: T.gateH, open: 0, opening: false };
+}
+function takeIdol() {
+  idol.taken = true;
+  idol.g.visible = false;
+  idol.halo.visible = false;
+  _pp.set(0, idol.y + 0.5, idol.z);
+  burst(_pp, 0xffd76a, 40, 7, 1.0, 0.14, 3);
+  toast('Der Tempel bebt!', 'LAUF!', 2200);
+  shake = Math.max(shake, 0.8);
+  gate.opening = true;
+  boulderDelay = 0.4;
+  chaseIntro = 2.3;
+}
+let boulderMat = null;
+function spawnBoulder() {
+  const T = level.temple, R = 2.3;
+  if (!boulderMat) {
+    boulderMat = new THREE.MeshStandardMaterial({ map: getStoneMat().map, roughness: 0.9, flatShading: true, transparent: true });
+    boulderMat.userData.shared = true;
+  }
+  const m = new THREE.Mesh(jitter(new THREE.IcosahedronGeometry(R, 1), 0.25, mulberry32(7)), boulderMat);
+  m.castShadow = true;
+  const band = new THREE.Mesh(new THREE.TorusGeometry(R * 0.97, 0.2, 6, 28), getGlyphMat());
+  band.rotation.y = Math.PI / 2;
+  m.add(band);
+  m.position.set(0, T.y + R, T.boulderZ);
+  levelGroup.add(m);
+  boulder = { mesh: m, R, z: T.boulderZ, v: 3, done: false, stopZ: T.exitZ + 0.5 + R };
+}
+function updateTempleFinale(dt) {
+  const T = level && level.temple;
+  if (!T) return;
+  if (idol && !idol.taken) {
+    idol.g.rotation.y += dt * 0.8;
+    idol.g.position.y = idol.y + 0.05 + Math.sin(worldT * 2) * 0.05;
+    idol.halo.quaternion.copy(camera.quaternion);
+    if (Math.random() < dt * 8) { _pp.set((Math.random() - 0.5) * 0.8, idol.y + 0.3 + Math.random() * 0.6, idol.z + (Math.random() - 0.5) * 0.8); spawn(_pp, _pv.set(0, 0.6, 0), 0xffe08a, 0.9, 0.07, -0.3); }
+    if (state === 'playing' && Math.hypot(P.pos.x, P.pos.z - idol.z) < 1.5 && Math.abs(P.pos.y - T.y) < 2) takeIdol();
+  }
+  if (gate && gate.opening && gate.open < 1) {
+    gate.open = Math.min(1, gate.open + dt / 0.9);
+    gate.mesh.position.y = gate.y + gate.h / 2 - gate.open * (gate.h + 0.2);
+    if (gate.open > 0.45) gate.c.off = true;
+    if (Math.random() < dt * 30) { _pp.set((Math.random() - 0.5) * T.gateW, T.y + 0.2, T.gateZ); spawn(_pp, _pv.set(0, 1.5, 0), 0x9a9280, 0.8, 0.15, 1); }
+  }
+  if (boulderDelay > 0) { boulderDelay -= dt; if (boulderDelay <= 0) spawnBoulder(); }
+  if (chaseIntro > 0) chaseIntro -= dt;
+  const B = boulder;
+  if (!B) return;
+  const dz = B.done ? 0 : B.v * dt;
+  if (!B.done) {
+    B.v = Math.min(8.5, B.v + dt * 3.0); // etwas schneller als der Spieler (7,5): wer zögert, wird eingeholt
+    B.z -= dz;
+    if (B.z <= B.stopZ) {
+      B.z = B.stopZ; B.done = true;
+      shake = Math.max(shake, 1.0);
+      _pp.set(0, T.y + 1.5, T.exitZ + 0.6);
+      burst(_pp, 0xa09880, 50, 9, 1.4, 0.22, 5);
+    }
+    B.mesh.position.z = B.z;
+    B.mesh.rotation.x -= dz / B.R;
+    if (Math.random() < dt * 40) { _pp.set((Math.random() - 0.5) * 4, T.y + 0.2, B.z + B.R * 0.6); spawn(_pp, _pv.set((Math.random() - 0.5) * 3, 1.5 + Math.random() * 2, 2), 0x9a9280, 0.7, 0.18, 4); }
+    if (Math.abs(P.pos.z - B.z) < 30) shake = Math.max(shake, 0.12);
+  }
+  // Kamera steckt im Felsen? -> durchsichtig machen
+  B.mesh.material.opacity = camera.position.distanceTo(B.mesh.position) < B.R + 0.9 ? 0.3 : 1;
+  const gap = (B.z - B.R) - P.pos.z;
+  if (state === 'playing' && !B.done) {
+    $('danger').style.opacity = clamp((14 - gap) / 11, 0, 1) * (0.75 + 0.25 * Math.sin(worldT * 12));
+    if (gap < 0.35 && Math.abs(P.pos.x) < B.R + 0.5 && P.pos.y < T.y + 2 * B.R) hitHazard(0x9a9280);
+  } else $('danger').style.opacity = 0;
+}
+// Nach einem Respawn: Seil loslassen, Fallen und das Finale zurücksetzen
+function jungleRespawn() {
+  if (P.swing) endSwing();
+  if (boulder) { levelGroup.remove(boulder.mesh); boulder.mesh.geometry.dispose(); boulder = null; }
+  boulderDelay = 0; chaseIntro = 0;
+  if (idol && idol.taken && P.respawn.z > idol.z) { idol.taken = false; idol.g.visible = true; idol.halo.visible = true; }
+  if (gate && idol && !idol.taken) { gate.opening = false; gate.open = 0; gate.c.off = false; gate.mesh.position.y = gate.y + gate.h / 2; }
+  for (const s of stoneTraps) resetStone(s);
+  $('danger').style.opacity = 0;
+}
+
+// ---------- Tiere: Vogelschwärme und blaue Morphofalter ----------
+const BIRD_GEO = (() => {
+  const o = { body: new THREE.BoxGeometry(0.22, 0.2, 0.5), head: new THREE.BoxGeometry(0.18, 0.18, 0.18), beak: new THREE.ConeGeometry(0.05, 0.18, 4),
+    bigBeak: new THREE.BoxGeometry(0.1, 0.12, 0.32), wing: new THREE.BoxGeometry(0.55, 0.025, 0.26), tail: new THREE.BoxGeometry(0.1, 0.03, 0.42) };
+  o.wing.translate(0.28, 0, 0);
+  o.beak.rotateX(Math.PI / 2);
+  for (const g of Object.values(o)) g.userData.shared = true;
+  return o;
+})();
+const BIRD_KINDS = [
+  { body: 0xd8262a, wing: 0x2f6fd6, tail: 0xffc93c, head: 0xd8262a, beak: 0xeeeeee },   // Ara
+  { body: 0x18181c, wing: 0x18181c, tail: 0x18181c, head: 0xfff3c0, beak: 0xff8a1a, big: true },  // Tukan
+  { body: 0x3fae4a, wing: 0x2a7f3a, tail: 0x3fae4a, head: 0x3fae4a, beak: 0xffd23f }    // Papagei
+];
+function makeBird(kind) {
+  const K = BIRD_KINDS[kind], g = new THREE.Group();
+  const add = (geo, c, x, y, z) => { const m = new THREE.Mesh(geo, mat(c)); m.position.set(x, y, z); g.add(m); return m; };
+  add(BIRD_GEO.body, K.body, 0, 0, 0);
+  add(BIRD_GEO.head, K.head, 0, 0.08, 0.3);
+  if (K.big) add(BIRD_GEO.bigBeak, K.beak, 0, 0.06, 0.52); else add(BIRD_GEO.beak, K.beak, 0, 0.05, 0.46);
+  add(BIRD_GEO.tail, K.tail, 0, -0.02, -0.42).rotation.x = -0.2;
+  const wL = new THREE.Group(), wR = new THREE.Group();
+  wL.position.set(0.1, 0.05, 0); wR.position.set(-0.1, 0.05, 0); wR.scale.x = -1;
+  wL.add(new THREE.Mesh(BIRD_GEO.wing, mat(K.wing))); wR.add(new THREE.Mesh(BIRD_GEO.wing, mat(K.wing)));
+  g.add(wL, wR);
+  return { g, wL, wR };
+}
+function spawnFlock() {
+  const kind = Math.floor(Math.random() * 3), n = kind === 1 ? 1 + Math.floor(Math.random() * 2) : 3 + Math.floor(Math.random() * 4);
+  const s = Math.random() < 0.5 ? -1 : 1, z0 = P.pos.z - 6 - Math.random() * 26, y0 = P.pos.y + 5 + Math.random() * 9;
+  const vel = new V3(s * (9 + Math.random() * 4), (Math.random() - 0.4) * 0.8, (Math.random() - 0.5) * 3);
+  for (let k = 0; k < n; k++) {
+    const b = makeBird(kind);
+    b.g.position.set(P.pos.x - s * (40 + k * 1.2 + Math.random() * 2), y0 + (Math.random() - 0.5) * 2.5, z0 + (Math.random() - 0.5) * 4);
+    b.vel = vel.clone();
+    b.life = 9;
+    b.ph = Math.random() * 6;
+    levelGroup.add(b.g);
+    birds.push(b);
+  }
+}
+function updateBirds(dt, t) {
+  if (jungleDark < 0.3 && levelGroup) {
+    birdTimer -= dt;
+    if (birdTimer <= 0) { spawnFlock(); birdTimer = 6 + Math.random() * 8; }
+  }
+  for (let i = birds.length - 1; i >= 0; i--) {
+    const b = birds[i];
+    b.life -= dt;
+    b.g.position.addScaledVector(b.vel, dt);
+    b.g.position.y += Math.sin(t * 3 + b.ph) * 0.01;
+    b.g.rotation.y = Math.atan2(b.vel.x, b.vel.z);
+    const f = Math.sin(t * 17 + b.ph);
+    b.wL.rotation.z = f * 0.9; b.wR.rotation.z = -f * 0.9;
+    if (b.life <= 0) { if (b.g.parent) b.g.parent.remove(b.g); birds.splice(i, 1); }
+  }
+}
+let BFLY_GEO = null, BFLY_MAT = null;
+function makeButterfly() {
+  if (!BFLY_GEO) {
+    BFLY_GEO = new THREE.PlaneGeometry(0.24, 0.18); BFLY_GEO.translate(0.12, 0, 0); BFLY_GEO.rotateX(-Math.PI / 2); BFLY_GEO.userData.shared = true;
+    BFLY_MAT = new THREE.MeshStandardMaterial({ color: 0x2f7bff, emissive: 0x1a4fd0, emissiveIntensity: 0.8, metalness: 0.3, roughness: 0.4, side: THREE.DoubleSide });
+    BFLY_MAT.userData.shared = true;
+  }
+  const g = new THREE.Group(), wL = new THREE.Group(), wR = new THREE.Group();
+  wR.scale.x = -1;
+  wL.add(new THREE.Mesh(BFLY_GEO, BFLY_MAT)); wR.add(new THREE.Mesh(BFLY_GEO, BFLY_MAT));
+  g.add(wL, wR, new THREE.Mesh(BIRD_GEO.tail, mat(0x1a1a22)));
+  g.children[2].scale.set(0.4, 1, 0.5);
+  g.visible = false;
+  levelGroup.add(g);
+  return { g, wL, wR, target: new V3(), ph: Math.random() * 6, placed: false };
+}
+function updateButterflies(dt, t) {
+  for (const b of butterflies) {
+    const p = b.g.position;
+    if (!b.placed || p.distanceTo(P.pos) > 22) {
+      const a = (Math.random() - 0.5) * 1.6;
+      p.set(P.pos.x + Math.sin(a) * 4, P.pos.y + 1 + Math.random() * 2, P.pos.z - 6 - Math.random() * 10);
+      b.target.copy(p);
+      b.placed = true;
+    }
+    b.g.visible = jungleDark < 0.5;
+    if (p.distanceTo(b.target) < 0.4) b.target.set(p.x + (Math.random() - 0.5) * 4, P.pos.y + 0.8 + Math.random() * 2.2, p.z + (Math.random() - 0.5) * 4);
+    _pv.subVectors(b.target, p).setLength(1.8 * dt);
+    p.add(_pv);
+    p.y += Math.sin(t * 6 + b.ph) * 0.01;
+    b.g.rotation.y = Math.atan2(_pv.x, _pv.z);
+    const f = 0.25 + Math.abs(Math.sin(t * 18 + b.ph)) * 1.1;
+    b.wL.rotation.z = f; b.wR.rotation.z = -f;
+  }
+}
+
+// ---------- Kamera darf nicht durch Tempelwände ----------
+function clipCamera() {
+  if (!camBoxes.length) return;
+  const t = cam.target, c = camera.position;
+  const d = [c.x - t.x, c.y - t.y, c.z - t.z], o = [t.x, t.y, t.z];
+  let best = 1;
+  for (const b of camBoxes) {
+    const mn = [b.minX, b.minY, b.minZ], mx = [b.maxX, b.maxY, b.maxZ];
+    let t0 = 0, t1 = 1, ok = true;
+    for (let a = 0; a < 3 && ok; a++) {
+      if (Math.abs(d[a]) < 1e-6) { if (o[a] < mn[a] || o[a] > mx[a]) ok = false; continue; }
+      let e0 = (mn[a] - o[a]) / d[a], e1 = (mx[a] - o[a]) / d[a];
+      if (e0 > e1) { const tmp = e0; e0 = e1; e1 = tmp; }
+      t0 = Math.max(t0, e0); t1 = Math.min(t1, e1);
+      if (t0 > t1) ok = false;
+    }
+    if (ok && t0 > 0 && t0 < best) best = t0;
+  }
+  if (best < 1) {
+    const k = Math.max(0.06, best - 0.05);
+    c.set(o[0] + d[0] * k, o[1] + d[1] * k, o[2] + d[2] * k);
+  }
+}
+
+// ---------- Aufbau eines Dschungel-Levels ----------
+function buildJungle(rng) {
+  const L = level, wy = L.waterY, T = L.temple;
+  const ctx = { b: new Batcher(), n: new Batcher(c => neon(c)), bg: new Batcher(), stone: [], glyph: [], group: levelGroup };
+  const centers = L.ground.map(g => [g[0], g[2]]);
+  let minZ = Infinity, maxZ = -Infinity, maxTop = -Infinity;
+  for (const [, top, z, , d] of L.ground) { minZ = Math.min(minZ, z - d / 2); maxZ = Math.max(maxZ, z + d / 2); maxTop = Math.max(maxTop, top); }
+  const canopyY = maxTop + 20;
+  const segAt = z => L.ground.find(g => z <= g[2] + g[4] / 2 && z >= g[2] - g[4] / 2);
+  const pathX = z => { const s = segAt(z); return s ? s[0] : 0; };
+  const groundAt = z => { const s = segAt(z); return s ? s[1] : wy; };
+  const inTemple = z => T && z < T.rooms[0].z0 + 1 && z > T.exitZ - 1;
+  const inPyramid = (x, z) => T && Math.abs(x) < T.pyramid.w / 2 + 6 && z < T.pyramid.z0 + 4 && z > T.pyramid.z1 - 6;
+
+  // Lücken im Blätterdach mit Lichtschächten
+  const shafts = [];
+  for (let zz = maxZ - 10; zz > minZ + 6; zz -= 13 + rng() * 9) if (!inTemple(zz) && segAt(zz)) shafts.push([pathX(zz) + (rng() - 0.5) * 5, zz]);
+
+  for (const seg of L.ground) jungleSegment(ctx, seg, rng, wy, canopyY);
+  for (const l of L.logs || []) buildLog(ctx, l, rng);
+  for (const s of L.spikes || []) buildSpikes(ctx, s);
+  for (const m of L.shrooms || []) buildShroom(ctx, m, rng);
+  for (const s of L.stones || []) buildStoneTrap(ctx, s, rng, canopyY);
+  for (const l of L.lianas || []) buildLiana(ctx, l, rng, wy, canopyY);
+  for (const f of L.falls || []) buildWaterfall(ctx, f, wy, rng);
+  if (T) { buildTemple(ctx, rng); buildPyramid(ctx, rng); buildIdolAndGate(ctx); }
+  buildRiver(levelGroup, wy, maxZ + 80, (T ? Math.min(minZ, T.exitZ) : minZ) - 80);
+
+  // Urwald in der Tiefe
+  for (let k = 0; k < 110; k++) {
+    const z = minZ - 25 + rng() * (maxZ - minZ + 50), s = rng() < 0.5 ? -1 : 1, x = pathX(z) + s * (14 + rng() * 34);
+    if (inPyramid(x, z)) continue;
+    const base = T && inTemple(z) ? T.y - 0.3 : groundAt(z) - (segAt(z) ? 0 : 1);
+    jTree(ctx.bg, ctx.bg, x, base, z, canopyY + rng() * 5, rng, rng() < 0.7);
+    if (rng() < 0.6) jBush(ctx.bg, x + (rng() - 0.5) * 4, base, z + (rng() - 0.5) * 4, 1.2 + rng() * 1.8, rng);
+  }
+  // Urwald rund um die Tempelgänge (von innen durch die eingestürzten Decken zu sehen)
+  if (T) for (let k = 0; k < 40; k++) {
+    const s = rng() < 0.5 ? -1 : 1, x = s * (9 + rng() * 30), z = T.pyramid.z1 - rng() * (T.pyramid.z1 - T.exitZ);
+    jTree(ctx.bg, ctx.bg, x, T.y - 0.3, z, canopyY + rng() * 4, rng, true);
+    jBush(ctx.bg, x + (rng() - 0.5) * 3, T.y - 0.3, z + (rng() - 0.5) * 3, 1.5 + rng() * 2, rng);
+  }
+  // Blätterdach: dichte Laubwolken, darunter hängende Blattbüschel
+  for (let zz = maxZ + 25; zz > (T ? T.exitZ - 30 : minZ - 25); zz -= 6.5) for (let xx = -54; xx <= 54; xx += 7.5) {
+    const cx = xx + (rng() - 0.5) * 5 + pathX(zz) * 0.5, cz = zz + (rng() - 0.5) * 5;
+    if (shafts.some(([sx, sz]) => Math.hypot(sx - cx, sz - cz) < 5.5) || inPyramid(cx, cz)) continue;
+    if (T && cz < T.rooms[1].z0 + 2 && cz > T.rooms[1].z1 - 2 && Math.abs(cx) < 9) continue;
+    const r = 4.5 + rng() * 4;
+    ctx.bg.add(new THREE.IcosahedronGeometry(r, 1), pick(JG.canopy, rng), M(cx, canopyY + 2 + rng() * 6, cz, rng() * 3, rng() * 3, 0, 1, 0.55, 1), false);
+    if (rng() < 0.35) ctx.bg.add(new THREE.IcosahedronGeometry(1.5 + rng() * 1.5, 0), pick(JG.leaf, rng), M(cx + (rng() - 0.5) * 4, canopyY - 1 - rng() * 2, cz, rng() * 3, rng() * 3, 0, 1, 0.6, 1), false);
+  }
+  // hängende Lianen (Deko), über dem Weg frei gehalten
+  for (let k = 0; k < 80; k++) {
+    const z = minZ + rng() * (maxZ - minZ), px = pathX(z);
+    let x = px + (rng() - 0.5) * 34;
+    if (Math.abs(x - px) < 3.5 && segAt(z)) x += Math.sign(x - px || 1) * 3.5;
+    if (inPyramid(x, z) || inTemple(z)) continue;
+    jVine(ctx.bg, x, canopyY + 1, z, 5 + rng() * 14, rng);
+  }
+  for (const [sx, sz] of shafts) addShaft(levelGroup, sx, groundAt(sz), sz, canopyY + 2);
+
+  ctx.b.build(levelGroup, true);
+  ctx.n.build(levelGroup, false);
+  ctx.bg.build(levelGroup, false);
+  if (ctx.stone.length) {
+    const m = new THREE.Mesh(mergeGeometries(ctx.stone), getStoneMat());
+    m.castShadow = m.receiveShadow = true;
+    levelGroup.add(m);
+    ctx.stone.forEach(g => g.dispose());
+  }
+  if (ctx.glyph.length) {
+    const m = new THREE.Mesh(mergeGeometries(ctx.glyph), getGlyphMat());
+    m.receiveShadow = true;
+    levelGroup.add(m);
+    ctx.glyph.forEach(g => g.dispose());
+  }
+  for (let k = 0; k < 4; k++) butterflies.push(makeButterfly());
+  // Fackellicht: drei Punktlichter wandern immer zu den nächsten Fackeln
+  if (torches.length) for (let k = 0; k < 3; k++) {
+    const pl = new THREE.PointLight(0xff9a40, 0, 16, 2);
+    levelGroup.add(pl);
+    torchLights.push(pl);
+  }
+  return centers;
+}
+
+// ---------- pro Frame ----------
+function updateJungle(dt, t) {
+  if (currentWorld !== 3 || !level || !levelGroup) return;
+  if (riverTex) riverTex.offset.x = (riverTex.offset.x + dt * 0.035) % 1;
+  if (fallTexJ) fallTexJ.offset.y = (fallTexJ.offset.y + dt * 0.9) % 1;
+  updateLianas(dt, t);
+  updateSpikes(dt, t);
+  updateShrooms(dt, t);
+  updateStones(dt, t);
+  updateTempleFinale(dt);
+  updateBirds(dt, t);
+  updateButterflies(dt, t);
+  // Im Tempel wird es dunkel und stickig
+  const T = level.temple;
+  const inside = T && P.pos.z < T.rooms[0].z0 - 0.5 && P.pos.z > T.exitZ - 0.3 ? 1 : 0;
+  jungleDark = damp(jungleDark, inside, 2.5, dt);
+  const E = WORLD;
+  hemi.intensity = E.hemi[2] * (1 - 0.62 * jungleDark);
+  scene.fog.color.setHex(E.fog[0]).lerp(_fogDark, jungleDark);
+  scene.fog.near = E.fog[1] * (1 - 0.4 * jungleDark);
+  scene.fog.far = E.fog[2] * (1 - 0.4 * jungleDark);
+  renderer.setClearColor(scene.fog.color);
+  // Glühwürmchen im Halbdunkel, Staub in den Lichtschächten, Gischt an Wasserfällen
+  if (Math.random() < dt * (inside ? 4 : 9)) {
+    _pp.set(P.pos.x + (Math.random() - 0.5) * 18, P.pos.y + 0.3 + Math.random() * 3.5, P.pos.z - 2 - Math.random() * 16);
+    spawn(_pp, _pv.set((Math.random() - 0.5) * 0.6, (Math.random() - 0.3) * 0.4, (Math.random() - 0.5) * 0.6), inside ? 0xffd890 : 0xd8ff6a, 2.6, 0.07, -0.05);
+  }
+  for (const s of jShafts) {
+    const cd = Math.hypot(camera.position.x - s.x, camera.position.z - s.z);
+    s.mt.opacity = 0.12 * clamp((cd - 1.4 * s.k) / (5 * s.k), 0.1, 1);
+    if (Math.abs(s.z - P.pos.z) > 25 || Math.random() > dt * 6) continue;
+    _pp.set(s.x + (Math.random() - 0.5) * 2, s.gy + 0.5 + Math.random() * Math.min(8, s.H), s.z + (Math.random() - 0.5) * 2);
+    spawn(_pp, _pv.set((Math.random() - 0.5) * 0.2, -0.15, (Math.random() - 0.5) * 0.2), 0xfff6d0, 3, 0.05, 0);
+  }
+  for (const f of jFalls) {
+    if (Math.abs(f.z - P.pos.z) > 50 || Math.random() > dt * 14) continue;
+    _pp.set(f.x + (Math.random() - 0.5) * 2, f.wy + 0.3, f.z + (Math.random() - 0.5) * 6);
+    spawn(_pp, _pv.set(-Math.sign(f.x) * Math.random() * 2, 1.5 + Math.random() * 2, (Math.random() - 0.5)), 0xe8fffc, 1.4, 0.22, 1);
+  }
+  // Fackeln flackern; die drei nächsten bekommen echtes Licht
+  for (const tc of torches) {
+    const fl = 0.85 + Math.sin(t * 13 + tc.ph) * 0.1 + Math.sin(t * 23 + tc.ph * 2) * 0.07;
+    tc.g.scale.set(1, fl * 1.1, 1);
+    if (Math.random() < dt * 3 && Math.abs(tc.z - P.pos.z) < 20) { _pp.set(tc.x, tc.y + 0.3, tc.z); spawn(_pp, _pv.set((Math.random() - 0.5) * 0.4, 1.2, (Math.random() - 0.5) * 0.4), 0xffb040, 0.8, 0.05, -0.5); }
+  }
+  if (torchLights.length) {
+    const near = torches.slice().sort((a, b) => (Math.abs(a.z - P.pos.z) + Math.abs(a.x - P.pos.x)) - (Math.abs(b.z - P.pos.z) + Math.abs(b.x - P.pos.x)));
+    torchLights.forEach((pl, i) => {
+      const tc = near[i];
+      if (!tc) { pl.intensity = 0; return; }
+      pl.position.set(tc.x, tc.y + 0.2, tc.z);
+      pl.intensity = 26 * (0.85 + Math.sin(t * 13 + tc.ph) * 0.1);
+    });
+  }
+}
+
 function buildLevel(i) {
   clearLevel();
   clearParticles();
@@ -3807,13 +5150,14 @@ function buildLevel(i) {
   colliders = []; checkpoints = []; clouds = []; movers = []; traffic = null; holoRings = []; searchlights = []; pickups = [];
   fountains = []; crumbles = []; vents = []; lavaSea = null; eruption = null; shake = 0;
   lavaTiers = []; lavaFalls = [];
+  resetJungleState();
   const rng = mulberry32(1234 + i * 777);
   const w = worldOf(i);
-  const centers = w === 0 ? buildSkyIslands(rng) : w === 1 ? buildCity(rng) : buildVolcano(rng);
+  const centers = w === 0 ? buildSkyIslands(rng) : w === 1 ? buildCity(rng) : w === 2 ? buildVolcano(rng) : buildJungle(rng);
 
   let minTop = Infinity;
   for (const c of colliders) minTop = Math.min(minTop, c.top);
-  killY = w === 2 ? level.lavaY + 0.3 : minTop - 12;
+  killY = w === 2 ? level.lavaY + 0.3 : w === 3 ? level.waterY + 0.3 : minTop - 12;
 
   for (const [x, y, z] of level.checkpoints) checkpoints.push(buildCheckpoint(x, y, z));
   goal = buildGoal(...level.goal, centers);
@@ -3883,7 +5227,7 @@ const P = {
   grounded: false, coyote: 0, jumpBuf: 0, jumping: false,
   dashT: 0, dashCD: 0, airDash: true, dashDir: new V3(),
   facing: Math.PI, runPhase: 0, squash: 0, dustT: 0,
-  ground: null, extVel: new V3()
+  ground: null, extVel: new V3(), swing: null
 };
 let time = 0, timerRunning = false, state = 'menu';
 
@@ -3907,6 +5251,7 @@ function respawn() {
   P.dashT = 0; P.airDash = true; P.jumpBuf = 0;
   P.ground = null; P.extVel.set(0, 0, 0);
   cam.target.set(P.pos.x, P.pos.y + 1.3, P.pos.z);
+  if (currentWorld === 3) jungleRespawn();
 }
 
 function collide() {
@@ -3989,6 +5334,11 @@ function updatePlayer(dt) {
   const jumpHeld = keys.has('Space') || touchJumpHeld;
 
   if (!timerRunning && (wishLen > 0.1 || input.jumpPressed || input.dashPressed)) timerRunning = true;
+  // An einer Liane: schwingen statt laufen (Springen/Dash = loslassen)
+  if (P.swing) {
+    if (input.jumpPressed || input.dashPressed) releaseSwing(input.jumpPressed);
+    else { swingStep(dt, wishLen); return; }
+  }
   if (input.jumpPressed) P.jumpBuf = 0.13;
   P.dashCD -= dt;
 
@@ -4044,6 +5394,8 @@ function updatePlayer(dt) {
     }
     const wasGrounded = P.grounded, vyBefore = P.vel.y, groundBefore = P.ground;
     collide();
+    // Pilz-Trampolin & Co: Landung löst direkt einen Sprung aus
+    if (P.grounded && P.ground && P.ground.bounce) P.ground.bounce();
     if (P.grounded) {
       P.coyote = 0.12;
       P.airDash = true;
@@ -4078,6 +5430,7 @@ function updatePlayer(dt) {
     P.dustT = 0.13;
     spawn(P.pos, _pv.set((Math.random() - 0.5), 0.8, (Math.random() - 0.5)), WORLD.dust, 0.4, 0.13, 1);
   }
+  tryGrab();
 
   $('btnDash').classList.toggle('cool', P.dashCD > 0 || (!P.grounded && !P.airDash));
 }
@@ -4085,6 +5438,7 @@ function updatePlayer(dt) {
 function checkTriggers() {
   if (P.pos.y < killY) {
     if (lavaSea) { _tmp.set(P.pos.x, killY, P.pos.z); burst(_tmp, 0xff7a1a, 30, 8, 0.9, 0.18, 8); }
+    if (currentWorld === 3) { _tmp.set(P.pos.x, killY, P.pos.z); burst(_tmp, 0xcff6ee, 30, 7, 0.9, 0.18, 8); }
     respawn();
     return;
   }
@@ -4115,13 +5469,25 @@ function checkTriggers() {
 function animatePlayer(dt, t) {
   PL.root.position.copy(P.pos);
   PL.root.rotation.y = P.facing;
+  // Körper neigt sich entlang des Seils (Füße hängen in Seilrichtung unter den Händen)
+  let tilt = 0;
+  if (P.swing && state === 'playing') {
+    _sw.subVectors(P.swing.H, P.swing.L.anchor).normalize();
+    tilt = Math.atan2(-(_sw.x * Math.sin(P.facing) + _sw.z * Math.cos(P.facing)), -_sw.y);
+  }
+  PL.root.rotation.x = damp(PL.root.rotation.x, tilt, 14, dt);
   // In den Einstellungen läuft die Figur als Vorschau auf der Stelle
   const preview = state === 'settings' || (state === 'menu' && (menuTab === 'options' || (menuTab === 'custom' && previewRun)));
   const hs = preview ? RUN : Math.hypot(P.vel.x, P.vel.z);
   const a = Math.min(1, hs / RUN);
   const tgt = { ...ZERO_POSE };
   let rate = 14;
-  if (!preview && P.dashT > 0) {
+  if (!preview && P.swing) {
+    // an der Liane: Arme nach oben, Beine pendeln mit
+    const k2 = clamp((P.vel.x * Math.sin(P.facing) + P.vel.z * Math.cos(P.facing)) / 8, -1, 1);
+    Object.assign(tgt, { hipL: -0.35 - k2 * 0.5, hipR: -0.15 - k2 * 0.6, kneeL: 0.5 + Math.max(0, k2) * 0.4, kneeR: 0.3 + Math.max(0, k2) * 0.5,
+      footL: 0.3, footR: 0.4, shL: -2.95, shR: -2.95, shZ: 0.12, elL: -0.1, elR: -0.1, nod: -0.2 });
+  } else if (!preview && P.dashT > 0) {
     Object.assign(tgt, { lean: 0.6, hipL: -1.0, kneeL: 0.7, hipR: 0.7, kneeR: 1.2, footL: 0.3, footR: 0.5, shL: 1.3, shR: 1.3, shZ: 0.3, elL: -0.2, elR: -0.2, bob: -0.05, nod: -0.4 });
   } else if (!preview && !P.grounded && P.coyote <= 0) {
     if (P.vel.y > 0) Object.assign(tgt, { lean: 0.15, hipL: -1.1, kneeL: 1.3, hipR: 0.3, kneeR: 0.6, footL: -0.2, footR: 0.4, shL: -2.5, shR: 0.6, shZ: 0.2, elL: -0.3, elR: -0.6, nod: 0.1 });
@@ -4184,7 +5550,7 @@ function animatePlayer(dt, t) {
 // =====================================================================
 //  Kamera
 // =====================================================================
-const cam = { yaw: 0, pitch: 0.32, dist: 6.5, target: new V3() };
+const cam = { yaw: 0, pitch: 0.32, dist: 6.5, target: new V3(), viewOff: 0 };
 
 // Podest für die Anpassung
 const pedestal = new THREE.Group();
@@ -4217,7 +5583,10 @@ function updateCamera(dt) {
   const portrait = window.innerWidth < window.innerHeight;
   const launch = state === 'launch';
   if (launch) cam.pitch = damp(cam.pitch, -0.05, 2, dt);
-  cam.dist = damp(cam.dist, menu ? 12 : show ? (portrait ? 4.6 : 3.4) : setup ? 4.6 : launch ? 11 : 6.5, show ? 6 : 3, dt);
+  const tight = currentWorld === 3 && jungleDark > 0.5; // enge Tempelgänge: Kamera näher
+  cam.dist = damp(cam.dist, menu ? 12 : show ? (portrait ? 4.6 : 3.4) : setup ? 4.6 : launch ? 11 : tight ? 5.4 : 6.5, show ? 6 : 3, dt);
+  // Felskugel-Start: Kamera schwenkt kurz nach vorn und zeigt, was hinter dir herrollt
+  cam.viewOff = damp(cam.viewOff, chaseIntro > 0.5 && state === 'playing' ? Math.PI : 0, 6, dt);
   cam.pitch = clamp(cam.pitch, -0.25, 1.25);
   let gx = P.pos.x, gz = P.pos.z, gy = P.pos.y + (setup ? 0.5 : 1.3);
   // Umkleide: Spielwelt ausblenden, Figur steht auf einem Podest
@@ -4237,12 +5606,13 @@ function updateCamera(dt) {
   cam.target.x = damp(cam.target.x, gx, kf, dt);
   cam.target.z = damp(cam.target.z, gz, kf, dt);
   cam.target.y = damp(cam.target.y, gy, show ? 10 : 7, dt);
-  const cp = Math.cos(cam.pitch);
+  const cp = Math.cos(cam.pitch), yawR = cam.yaw + cam.viewOff;
   camera.position.set(
-    cam.target.x + Math.sin(cam.yaw) * cp * cam.dist,
+    cam.target.x + Math.sin(yawR) * cp * cam.dist,
     cam.target.y + Math.sin(cam.pitch) * cam.dist,
-    cam.target.z + Math.cos(cam.yaw) * cp * cam.dist
+    cam.target.z + Math.cos(yawR) * cp * cam.dist
   );
+  if (!show) clipCamera();
   if (shake > 0) {
     // Erdbeben-Wackeln (Vulkanausbruch)
     camera.position.x += (Math.random() - 0.5) * shake;
@@ -4475,6 +5845,7 @@ function renderMenu() {
     const wBox = $('endWorld'), dBox = $('endDiff');
     wBox.innerHTML = ''; dBox.innerHTML = '';
     WORLDS.forEach((W, w) => {
+      if (W.noEndless) return; // Dschungel gibt es (noch) nicht als Endlos-Modus
       const c = document.createElement('button');
       c.className = 'chip' + (settings.endWorld === w ? ' on' : '');
       c.textContent = W.name;
@@ -4541,6 +5912,9 @@ function renderCustomize() {
     tabs.append(b);
   }
   const cur = settings.outfit[custSlot];
+  const slotInfo = SLOTS.find(s => s.id === custSlot);
+  $('slotHead').innerHTML = `<b>${slotInfo.icon} ${slotInfo.name}</b><small>${ITEMS[custSlot].length} Teile</small>
+    <span class="cur">Gewählt: ${findItem(custSlot, cur[0]).name}</span>`;
   const grid = $('itemGrid');
   grid.innerHTML = '';
   for (const it of ITEMS[custSlot]) {
@@ -4832,6 +6206,7 @@ function frame(now) {
     updateCrumbles(dt);
     updateVents(dt, worldT);
     updateEmbers(dt);
+    updateJungle(dt, worldT);
     updateParticles(dt);
     animatePlayer(dt, worldT);
   }
@@ -4857,6 +6232,110 @@ if (validHash && location.hash.includes('erupt') && LEVELS[hashLevel - 1].finale
   cam.target.set(P.pos.x, P.pos.y + 1.3, P.pos.z);
   time = 25;
   startEruption();
+}
+// Test: #level=12&play&pos=0,4,-100&yaw=0.5  bzw. &chase (Jaguar nehmen)
+{
+  const hp = new URLSearchParams(location.hash.slice(1));
+  if (hp.get('pos') && state === 'playing') {
+    const [x, y, z] = hp.get('pos').split(',').map(Number);
+    P.pos.set(x, y, z); P.respawn.copy(P.pos);
+    cam.target.set(x, y + 1.3, z);
+  }
+  if (hp.get('yaw')) cam.yaw = parseFloat(hp.get('yaw'));
+  if (hp.has('info')) setTimeout(() => {
+    renderer.info.autoReset = false; renderer.info.reset();
+    renderer.render(scene, camera);
+    const r = renderer.info.render;
+    console.log(`RENDERINFO calls=${r.calls} dreiecke=${r.triangles}`);
+    renderer.info.autoReset = true;
+  }, 300);
+  if (hp.get('pitch')) cam.pitch = parseFloat(hp.get('pitch'));
+  // Physik-Test der Lianen: anlaufen, greifen, schwingen, loslassen -> Landepunkt in die Konsole
+  if (hp.has('swingsim') && lianas.length) {
+    const lvl = levelIndex, n = lianas.length;
+    for (let li = 0; li < n; li++) for (const relAngle of [0.15, 0.3, 0.45]) {
+      buildLevel(lvl); state = 'playing'; worldT = 0;
+      const L = lianas[li], gy = L.anchor.y - L.len - 2, edge = L.anchor.z + 3.5;
+      if (li > 0 && Math.abs(lianas[li - 1].anchor.z - L.anchor.z) < 10) continue; // zweite Liane einer Kette
+      P.pos.set(L.anchor.x, gy, edge + 5); P.grounded = true; P.vel.set(0, 0, 0); cam.yaw = 0;
+      keys.clear(); keys.add('KeyW');
+      let jumped = false, grabs = 0, rel = 0, log = '', wasSwing = false;
+      for (let i = 0; i < 900; i++) {
+        const dt = 1 / 60;
+        if (!jumped && P.pos.z < edge + 0.5) { input.jumpPressed = true; jumped = true; }
+        if (P.swing) {
+          if (!wasSwing) grabs++;
+          _sw.subVectors(P.swing.H, P.swing.L.anchor);
+          const ang = Math.atan2(-_sw.z, -_sw.y);
+          if (ang > relAngle && P.swing.v.z < 0) { input.jumpPressed = true; rel++; log += ` los@${P.pos.z.toFixed(1)}`; }
+        }
+        wasSwing = !!P.swing;
+        updatePlayer(dt); updateLianas(dt, i * dt);
+        input.jumpPressed = false; input.dashPressed = false;
+        if (P.grounded && rel > 0) { log += ` LANDUNG z=${P.pos.z.toFixed(1)} y=${P.pos.y.toFixed(1)}`; break; }
+        if (P.pos.y < killY) { log += ' FLUSS'; break; }
+      }
+      keys.clear();
+      console.log(`SWINGSIM L${lvl + 1} Liane${li} winkel=${relAngle} griffe=${grabs}${log}`);
+    }
+    buildLevel(lvl); state = 'menu';
+  }
+  // Physik-Test der Felskugel-Flucht: Abstand Kugel <-> Spieler, mit und ohne Zögern
+  if (hp.has('chasesim') && idol) {
+    for (const hesitate of [0, 0.8, 1.6]) {
+      buildLevel(levelIndex); state = 'playing'; worldT = 0;
+      P.pos.set(0, level.temple.y, idol.z + 1.4); P.respawn.set(0, level.temple.y, -152); cam.yaw = 0;
+      keys.clear(); keys.add('KeyW');
+      let minGap = 99, minAt = 0, res = 'ZIEL', waited = 0, lastZ = P.pos.z, tZiel = 0;
+      for (let i = 0; i < 1500; i++) {
+        const dt = 1 / 60;
+        worldT += dt;
+        if (idol.taken && waited < hesitate) { waited += dt; keys.delete('KeyW'); } else keys.add('KeyW');
+        if (P.grounded) keys.delete('Space');
+        for (const oz of [-175.2, -188.6]) if (P.grounded && P.pos.z < oz + 1.6 && P.pos.z > oz) { input.jumpPressed = true; keys.add('Space'); }
+        updatePlayer(dt); updateTempleFinale(dt); updateSpikes(dt, worldT);
+        input.jumpPressed = false;
+        if (P.pos.z > lastZ + 3) { res = `ERWISCHT bei z=${lastZ.toFixed(1)}`; break; }
+        lastZ = P.pos.z;
+        if (boulder && !boulder.done) { const g = (boulder.z - boulder.R) - P.pos.z; if (g < minGap) { minGap = g; minAt = P.pos.z; } }
+        if (P.pos.z < level.temple.exitZ - 2) { tZiel = worldT; break; }
+        if (P.pos.y < killY) { res = 'GEFALLEN'; break; }
+      }
+      keys.clear();
+      console.log(`CHASESIM zögern=${hesitate}s minAbstand=${minGap.toFixed(1)}m bei z=${minAt.toFixed(1)} ergebnis=${res} t=${tZiel.toFixed(1)}`);
+    }
+    buildLevel(levelIndex); state = 'menu';
+  }
+  // Test: an die erste Liane springen und kurz schwingen (für Screenshots der Pose)
+  if (hp.has('swingpose') && lianas.length && state === 'playing') {
+    const L = lianas[0], edge = L.anchor.z + 3.5;
+    P.pos.set(L.anchor.x, L.anchor.y - L.len - 2, edge + 4); P.grounded = true; cam.yaw = 0; cam.pitch = 0.15;
+    keys.add('KeyW');
+    let t = 0;
+    const until = parseFloat(hp.get('swingpose')) || 0.5;
+    for (let i = 0; i < 400 && t < until; i++) {
+      if (P.pos.z < edge + 0.5 && P.grounded) { input.jumpPressed = true; keys.add('Space'); }
+      updatePlayer(1 / 60); updateLianas(1 / 60, i / 60); animatePlayer(1 / 60, i / 60); updateCamera(1 / 60);
+      input.jumpPressed = false;
+      if (P.swing) t += 1 / 60;
+    }
+    keys.clear();
+    cam.yaw = 1.2;
+    for (let i = 0; i < 40; i++) updateCamera(1 / 60);
+    console.log(`SWINGPOSE pos=${P.pos.x.toFixed(1)},${P.pos.y.toFixed(1)},${P.pos.z.toFixed(1)} swing=${!!P.swing} t=${t.toFixed(2)}`);
+  }
+  if (hp.has('chase') && idol) {
+    P.pos.set(0, level.temple.y, idol.z + 0.5); P.respawn.set(0, level.temple.y, -152);
+    cam.target.set(0, P.pos.y + 1.3, P.pos.z);
+    takeIdol();
+    // Test: Zeit vorspulen (Spieler läuft in z-Richtung weiter)
+    const adv = parseFloat(hp.get('adv')) || 0, run = parseFloat(hp.get('run')) || 0;
+    for (let i = 0; i < adv * 60; i++) {
+      worldT += 1 / 60;
+      if (i / 60 > 0.4) P.pos.z -= run / 60;
+      updateTempleFinale(1 / 60); updateCamera(1 / 60); updateParticles(1 / 60);
+    }
+  }
 }
 const hashFit = new URLSearchParams(location.hash.slice(1)).get('fit');
 if (hashFit) {
