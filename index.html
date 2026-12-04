@@ -281,6 +281,59 @@
   .swatches { display: flex; gap: 8px; flex-wrap: wrap; }
   .sw { width: 30px; height: 30px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.3); cursor: pointer; padding: 0; touch-action: manipulation; }
   .sw.on { box-shadow: 0 0 0 3px #ff5f6d; }
+  /* Online-Lobby */
+  .on-card { background: #f3f4f9; border-radius: 16px; padding: 12px; display: flex; flex-direction: column; gap: 9px; margin-bottom: 10px; text-align: left; }
+  .on-title { font-weight: 900; font-size: 16px; display: flex; align-items: center; gap: 8px; }
+  .on-title .tag { margin-left: auto; font-size: 11px; font-weight: 900; color: #fff; background: #2f7bff; border-radius: 999px; padding: 3px 9px; }
+  .on-field { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 13px; color: var(--muted); }
+  .on-field input, .on-code { flex: 1; min-width: 0; border: 2px solid #dfe2ec; border-radius: 10px; padding: 8px 10px; font: inherit; font-weight: 800; font-size: 15px; color: var(--ink); background: #fff; }
+  .on-field input:focus, .on-code:focus { outline: none; border-color: #ff5f6d; }
+  .on-code { flex: 0 0 104px; text-align: center; letter-spacing: 2px; text-transform: uppercase; }
+  .on-row { display: flex; gap: 8px; }
+  .on-row .btn { flex: 1; padding: 10px 8px; font-size: 14px; }
+  .on-card .btn:disabled { opacity: .45; cursor: default; }
+  .on-err { color: #e23b3b; font-weight: 800; font-size: 13px; }
+  .on-hint { color: var(--muted); font-size: 12px; font-weight: 700; }
+  .on-codebox { display: flex; align-items: center; gap: 10px; background: #fff; border-radius: 12px; padding: 8px 12px; }
+  .on-codebox small { font-size: 11px; font-weight: 900; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; }
+  .on-codebox b { font-size: 28px; font-weight: 900; letter-spacing: 5px; flex: 1; }
+  .on-codebox button { border: 0; border-radius: 10px; padding: 7px 10px; font: inherit; font-weight: 900; font-size: 12px; cursor: pointer; background: #eceef5; color: var(--ink); }
+  .on-status { font-size: 13px; font-weight: 800; }
+  .on-status.ok { color: #2a9d55; } .on-status.bad { color: #e23b3b; } .on-status.wait { color: var(--muted); }
+  .on-players { display: flex; flex-direction: column; gap: 4px; }
+  .on-p { display: flex; align-items: center; gap: 8px; background: #fff; border-radius: 10px; padding: 7px 10px; font-weight: 800; font-size: 14px; }
+  .on-p.me { box-shadow: inset 0 0 0 2px #ffd23f; }
+  .on-p .nm { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .on-p .nm small { color: var(--muted); font-size: 11px; margin-left: 5px; }
+  .on-p .rd { font-size: 12px; color: var(--muted); white-space: nowrap; }
+  .on-p .rd.ok { color: #2a9d55; }
+  .on-p .pg { font-size: 12px; color: var(--muted); width: 70px; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .on-p .pg.bad { color: #e23b3b; }
+  .on-p.free { background: transparent; box-shadow: inset 0 0 0 2px #dfe2ec; color: #a4aac0; font-size: 13px; }
+  .on-sum { font-size: 13px; font-weight: 700; color: var(--ink); background: #fff; border-radius: 10px; padding: 8px 10px; line-height: 1.4; }
+  .on-sum b { display: block; font-size: 11px; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; }
+  /* Gespeicherte Outfits */
+  .ofit-row { flex: none; display: flex; flex-direction: column; gap: 6px; }
+  .ofit-head { display: flex; align-items: center; justify-content: space-between; }
+  .ofit-save { border: 0; border-radius: 999px; padding: 5px 12px; font: inherit; font-weight: 900; font-size: 12px; cursor: pointer; touch-action: manipulation;
+    background: linear-gradient(135deg, #ff9a4a, #ff5f6d); color: #fff; box-shadow: 0 3px 10px rgba(255,95,109,.3); }
+  .ofits { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
+  .ofit { position: relative; height: 58px; border: 0; border-radius: 12px; background: #fff; padding: 0; font: inherit; cursor: pointer; touch-action: manipulation;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: var(--ink);
+    box-shadow: 0 1px 0 #dfe2ec, 0 3px 8px rgba(30,40,80,.08); }
+  .ofit .ic { font-size: 22px; line-height: 1; }
+  .ofit .dots { display: flex; gap: 2px; }
+  .ofit .dots i { width: 8px; height: 8px; border-radius: 50%; box-shadow: 0 0 0 1px rgba(0,0,0,.15); }
+  .ofit .num { position: absolute; left: 5px; top: 3px; font-size: 10px; font-weight: 900; color: var(--muted); }
+  .ofit.empty { background: transparent; box-shadow: inset 0 0 0 2px #cfd3e2; color: #a4aac0; font-size: 22px; font-weight: 900; border: 0; }
+  .ofit.empty:hover { box-shadow: inset 0 0 0 2px #ff5f6d; color: #ff5f6d; }
+  .ofit.on { box-shadow: inset 0 0 0 3px #ff5f6d, 0 4px 12px rgba(255,95,109,.25); }
+  .ofit .del { position: absolute; top: -6px; right: -6px; width: 20px; height: 20px; border-radius: 50%; border: 0; padding: 0; cursor: pointer;
+    background: #262b45; color: #fff; font-size: 11px; font-weight: 900; display: grid; place-items: center; touch-action: manipulation; }
+  .ofit.ask { box-shadow: inset 0 0 0 3px #e23b3b; }
+  .ofit.ask::before { content: 'Löschen?'; position: absolute; inset: 0; border-radius: 12px; background: rgba(226,59,59,.9); color: #fff;
+    font-size: 10px; font-weight: 900; display: grid; place-items: center; }
+  .ofit.ask .del { background: #e23b3b; }
   .crow { display: flex; gap: 8px; flex-wrap: wrap; flex: none; }
   .crow .btn { flex: 1; padding: 10px 8px; font-size: 14px; }
   .crow .btn.on { background: linear-gradient(135deg, #ff9a4a, #ff5f6d); color: #fff; }
@@ -336,6 +389,7 @@
   #btnDash.cool { opacity: .4; }
   /* Layout-Editor: Elemente ziehbar, gestrichelter Rahmen */
   #touchUI.editing { z-index: 30; }
+  body.arena #touchUI:not(.editing) { z-index: 11; } /* Buttons über dem Arena-HUD (Zielfernrohr-Schwarz, Treffer-Rand) */
   #touchUI.editing #joyBase, #touchUI.editing .tbtn { pointer-events: auto; cursor: grab; opacity: 1; outline: 3px dashed rgba(255,255,255,.7); outline-offset: 6px; touch-action: none; }
   #touchUI.editing .sel { outline: 3px solid #ff5f6d; background: rgba(255,95,109,.35); }
   #touchUI.editing #joyBase::after { content: 'Joystick'; position: absolute; left: 50%; top: 100%; transform: translate(-50%, 10px); color: #fff; font-weight: 900; font-size: 13px; text-shadow: 0 1px 4px rgba(0,0,0,.5); white-space: nowrap; }
@@ -626,7 +680,8 @@
   <section class="page" id="page-arena" hidden>
     <div class="panel arena-panel">
       <h2>🎯 Arena</h2>
-      <p class="sub">Kämpfe auf einer sonnigen Wiese gegen Bots</p>
+      <p class="sub">Kämpfe auf einer sonnigen Wiese gegen Bots oder Freunde</p>
+      <div id="onlineBox"></div>
       <div class="osec" id="arenaSetup"></div>
       <button class="btn primary big" id="btnArenaStart" style="width:100%;margin-top:12px">⚔ Match starten</button>
       <div class="controls" id="arenaHelp">
@@ -642,6 +697,10 @@
       <div class="slot-head" id="slotHead"></div>
       <div class="item-grid" id="itemGrid"></div>
       <div class="swatch-row" id="swatchRow"><span class="slabel">Farbe</span><div class="swatches" id="swatches"></div></div>
+      <div class="ofit-row">
+        <div class="ofit-head"><span class="slabel">Meine Outfits</span><button class="ofit-save" id="btnSaveOutfit">💾 Speichern</button></div>
+        <div class="ofits" id="ofits"></div>
+      </div>
       <div class="crow">
         <button class="btn" id="btnRandomOutfit">🎲 Zufällig</button>
         <button class="btn" id="btnResetOutfit">↺ Standard</button>
@@ -720,6 +779,8 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 //  Hilfsfunktionen
 // =====================================================================
 const $ = id => document.getElementById(id);
+// Text sicher in HTML einsetzen (Spielernamen kommen später auch von anderen Geräten)
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const V3 = THREE.Vector3;
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const damp = (a, b, l, dt) => a + (b - a) * (1 - Math.exp(-l * dt));
@@ -2952,16 +3013,7 @@ const settings = (() => {
   for (const k of Object.keys(TOUCH_DEF_A)) s.touchArena[k] = pos(TA[k], TOUCH_DEF_A[k]);
   // Arena: Match-Einstellungen
   const A = s.arena && typeof s.arena === 'object' ? s.arena : {};
-  s.arena = {
-    mode: A.mode === 'tdm' ? 'tdm' : 'ffa',
-    bots: Number.isInteger(A.bots) && A.bots >= 1 && A.bots <= 9 ? A.bots : 5,
-    diff: ['easy', 'medium', 'hard'].includes(A.diff) ? A.diff : 'medium',
-    weapons: ['all', 'chests', 'ground'].includes(A.weapons) ? A.weapons : 'all',
-    health: A.health === 'medkit' ? 'medkit' : 'regen',
-    length: ['short', 'normal', 'long'].includes(A.length) ? A.length : 'normal',
-    sprint: A.sprint !== false, dash: A.dash !== false, slide: A.slide !== false,
-    assist: A.assist !== false, dmgNums: A.dmgNums !== false
-  };
+  s.arena = { ...validArenaSettings(A), assist: A.assist !== false, dmgNums: A.dmgNums !== false };
   if (!(s.vol >= 0 && s.vol <= 1)) s.vol = 0.6;
   return s;
 })();
@@ -3724,6 +3776,12 @@ function validOutfit(o) {
   return out;
 }
 settings.outfit = validOutfit(settings.outfit);
+// Gespeicherte Outfit-Kombinationen (6 Plätze, leer = null)
+const OUTFIT_SLOTS = 6;
+settings.savedOutfits = Array.from({ length: OUTFIT_SLOTS }, (_, i) => {
+  const o = Array.isArray(settings.savedOutfits) ? settings.savedOutfits[i] : null;
+  return o && typeof o === 'object' ? validOutfit(o) : null;
+});
 
 // Outfit neu an eine Figur bauen (Spieler oder Bot)
 function dressRig(rig, outfit) {
@@ -4284,7 +4342,21 @@ function endRun() {
   updateTouchUI();
   setTimeout(() => { if (state === 'finished') showScreen('finishScreen'); }, 500);
 }
+// Match-Regeln prüfen (eigene Einstellungen und vom Host empfangene)
+function validArenaSettings(A) {
+  A = A && typeof A === 'object' ? A : {};
+  return {
+    mode: A.mode === 'tdm' ? 'tdm' : 'ffa',
+    bots: Number.isInteger(A.bots) && A.bots >= 0 && A.bots <= 9 ? A.bots : 5,
+    diff: ['easy', 'medium', 'hard'].includes(A.diff) ? A.diff : 'medium',
+    weapons: ['all', 'chests', 'ground'].includes(A.weapons) ? A.weapons : 'all',
+    health: A.health === 'medkit' ? 'medkit' : 'regen',
+    length: ['short', 'normal', 'long'].includes(A.length) ? A.length : 'normal',
+    sprint: A.sprint !== false, dash: A.dash !== false, slide: A.slide !== false
+  };
+}
 function restartCurrent() {
+  if (arena && arena.online) return; // online gibt es keinen Neustart – der Host startet neue Runden aus der Lobby
   if (arena) startArena();
   else if (endless) startEndless(endless.world, endless.diffKey);
   else startLevel(levelIndex);
@@ -6991,7 +7063,7 @@ window.addEventListener('keydown', e => {
   if (e.code === 'KeyO' && (state === 'playing' || state === 'paused')) { openSettings(); return; }
   if (arena && e.code === 'Tab') e.preventDefault();
   if (arena && state === 'playing') { arenaKey(e); return; }
-  if (arena && state === 'finished' && e.code === 'Enter') { startArena(); return; }
+  if (arena && state === 'finished' && e.code === 'Enter') { if (arena.online) netBackToLobby(); else startArena(); return; }
   if (state === 'playing') {
     if (e.code === 'Space') input.jumpPressed = true;
     if (e.code === 'ShiftLeft' || e.code === 'ShiftRight') input.dashPressed = true;
@@ -7239,9 +7311,9 @@ const MATCH_LEN = {
   long: { name: 'Lang', t: 480, ffa: 25, tdm: 50 }
 };
 // Kill-Ziel: im Team-Modus wächst es mit der Zahl der Kämpfer (mehr Leute = mehr Kills pro Minute)
-function arenaGoal(S) {
+function arenaGoal(S, fighters = S.bots + 1) {
   const L = MATCH_LEN[S.length];
-  return S.mode === 'tdm' ? Math.round(L.tdm * clamp((S.bots + 1) / 6, 0.6, 1.7) / 5) * 5 : L.ffa;
+  return S.mode === 'tdm' ? Math.round(L.tdm * clamp(fighters / 6, 0.6, 1.7) / 5) * 5 : L.ffa;
 }
 // Schaden, Feuerrate (s), Magazin, Reserve, Nachladen (s), Streuung (rad), Rückstoß, Reichweite, Schadensabfall [ab, bis, Faktor]
 const WEAPONS = {
@@ -7798,7 +7870,7 @@ function arenaFighter(o) {
       const band = new THREE.Mesh(new THREE.BoxGeometry(0.165, 0.08, 0.165), bm);
       band.position.y = -0.1; arm.sh.add(band); attach.push(band);
     }
-    if (o.team === 0 && o.isBot) {
+    if (o.team === 0 && own) {
       marker = new THREE.Mesh(MARK_GEO, MARK_MAT);
       marker.position.y = 2.6; marker.renderOrder = 5;
       R.root.add(marker); attach.push(marker);
@@ -7934,17 +8006,18 @@ function arenaCollide(f, prevY) {
   else if (wasG && f.vel.y <= 0.5 && p.y - ground < 0.5) { p.y = ground; f.vel.y = 0; f.grounded = true; }
   else f.grounded = false;
 }
-// Kämpfer schieben sich gegenseitig weg
+// Kämpfer schieben sich gegenseitig weg (Figuren anderer Geräte werden nicht verschoben – die steuert ihr Gerät)
 function arenaSeparate() {
   const F = arena.fighters;
   for (let i = 0; i < F.length; i++) for (let j = i + 1; j < F.length; j++) {
     const a = F[i], b = F[j];
-    if (!a.alive || !b.alive) continue;
+    if (!a.alive || !b.alive || (a.remote && b.remote)) continue;
     const dx = b.pos.x - a.pos.x, dz = b.pos.z - a.pos.z, d = Math.hypot(dx, dz);
     if (d >= 0.7 || Math.abs(a.pos.y - b.pos.y) > 1.6) continue;
     const push = (0.7 - d) / 2, nx = d > 1e-4 ? dx / d : 1, nz = d > 1e-4 ? dz / d : 0;
-    a.pos.x -= nx * push; a.pos.z -= nz * push;
-    b.pos.x += nx * push; b.pos.z += nz * push;
+    const ka = a.remote ? 0 : b.remote ? 2 : 1, kb = b.remote ? 0 : a.remote ? 2 : 1;
+    a.pos.x -= nx * push * ka; a.pos.z -= nz * push * ka;
+    b.pos.x += nx * push * kb; b.pos.z += nz * push * kb;
   }
 }
 
@@ -8019,7 +8092,8 @@ function arenaShoot(f) {
   // Startpunkt der Leuchtspur: Mündung (bzw. knapp unter dem Zielfernrohr)
   if (local && A.scoped) { _sM.copy(camera.position).addScaledVector(A.camFwd, 0.6); _sM.y -= 0.12; }
   else f.mflash.getWorldPosition(_sM);
-  const spread = arenaSpread(f, W);
+  const spread = arenaSpread(f, W), O = A.online, claim = O && !O.host && local ? new Map() : null;
+  const ends = O ? [] : null;
   let hits = 0, kill = false, head = false;
   for (let k = 0; k < W.pellets; k++) {
     _sP.copy(_sD);
@@ -8038,20 +8112,26 @@ function arenaShoot(f) {
       }
     }
     arenaTracer(_sM, r.point, W.scope ? 0.05 : 0.035, W.scope ? 0.16 : 0.08);
+    const kind = r.f ? 'fighter' : r.kind;
+    arenaImpact(r.point, kind);
+    if (ends && ends.length < 16) ends.push([r.point.x, r.point.y, r.point.z, SHOT_KINDS.indexOf(kind)]);
     if (r.f) {
       const fk = r.t <= W.fall[0] ? 1 : r.t >= W.fall[1] ? W.fall[2] : 1 + (W.fall[2] - 1) * (r.t - W.fall[0]) / (W.fall[1] - W.fall[0]);
       const dmg = W.dmg * (r.head ? W.head : 1) * fk * (f.isBot ? f.brain.D.dmgK : 1);
-      burst(r.point, 0xff3b2e, 5, 3, 0.28, 0.08, 4);
-      burst(r.point, 0xfff0e0, 2, 2, 0.18, 0.06, 2);
       const victim = r.f;
-      if (arenaDamage(victim, dmg, f, r.head, _sP)) kill = true;
+      if (claim) {
+        // Online-Mitspieler: Treffer nur melden – der Host prüft ihn und verteilt den Schaden
+        const c = claim.get(victim) || { dmg: 0, head: false, dx: _sP.x, dz: _sP.z };
+        c.dmg += dmg; c.head = c.head || r.head;
+        claim.set(victim, c);
+        if (victim.alive && victim.protect <= 0 && victim.hp - c.dmg <= 0) kill = true;
+      } else if (arenaDamage(victim, dmg, f, r.head, _sP)) kill = true;
       hits++; A.stats.hits++;
       if (r.head) head = true;
-    } else if (r.kind !== 'air') {
-      const col = r.kind === 'ground' ? 0x8a6a42 : r.kind === 'rock' ? 0xb8b2a8 : r.kind === 'wood' ? 0x8b5a3c : 0x5cae46;
-      burst(r.point, col, 4, 2.6, 0.35, 0.08, 7);
     }
   }
+  if (claim && claim.size) netClaimHits(f, claim);
+  if (ends) netShotOut(f, ends);
   if (local && hits) { A.hitT = 0.2; A.hitCls = kill ? 'kill' : head ? 'head' : ''; sfx(head ? 'head' : 'hit', 0.6); }
   if (local) sfx(W.snd, 0.85); else sfxAt(W.snd, f.pos, 0.85);
   if (local) {
@@ -8060,6 +8140,14 @@ function arenaShoot(f) {
     cam.yaw += (Math.random() - 0.5) * k * 0.6;
   }
   f.bloom = Math.min(0.045, f.bloom + W.kick * 0.22);
+}
+// Einschlag: Funken/Splitter je nach getroffenem Material
+const SHOT_KINDS = ['air', 'ground', 'rock', 'wood', 'leaf', 'fighter'];
+function arenaImpact(p, kind) {
+  if (kind === 'air') return;
+  if (kind === 'fighter') { burst(p, 0xff3b2e, 5, 3, 0.28, 0.08, 4); burst(p, 0xfff0e0, 2, 2, 0.18, 0.06, 2); return; }
+  const col = kind === 'ground' ? 0x8a6a42 : kind === 'rock' ? 0xb8b2a8 : kind === 'wood' ? 0x8b5a3c : 0x5cae46;
+  burst(p, col, 4, 2.6, 0.35, 0.08, 7);
 }
 // Leuchtspur: kurzer heller Streifen, der vom Lauf zum Ziel fliegt
 function arenaTracer(from, to, w, life) {
@@ -8083,7 +8171,10 @@ function arenaTracer(from, to, w, life) {
 function arenaDamage(t, amt, a, head, dir) {
   const A = arena;
   if (!t.alive || t.protect > 0) return false;
+  // Online entscheidet allein der Host über Schaden – Mitspieler bekommen das Ergebnis als Ereignis
+  if (A.online && !A.online.host) return false;
   t.hp -= amt; t.lastHurt = A.time; t.flash = 0.12; t.flinch = 0.18;
+  if (A.online) netEvent(['d', t.netId, a ? a.netId : -1, Math.round(amt * 10) / 10, head ? 1 : 0, Math.max(0, Math.ceil(t.hp))]);
   if (t.isBot) { t.brain.hurtBy = a; t.brain.hurtT = A.time; t.brain.justHurt = true; t.brain.ex += (Math.random() - 0.5) * 0.08; }
   if (t === A.me) { arenaDmgIndicator(a); sfx('hurt', 0.7); shake = Math.min(0.2, shake + 0.05); A.hurtFlash = 1; }
   else if (a === A.me) arenaDmgNum(t, amt, head, t.hp <= 0);
@@ -8091,7 +8182,8 @@ function arenaDamage(t, amt, a, head, dir) {
   return false;
 }
 function arenaKill(t, a, head, dir) {
-  const A = arena;
+  const A = arena, O = A.online;
+  if (O && O.host) netEvent(['k', t.netId, a ? a.netId : -1, head ? 1 : 0, dir ? Math.round(dir.x * 100) / 100 : 0, dir ? Math.round(dir.z * 100) / 100 : 0]);
   t.alive = false; t.hp = 0; t.deaths++; t.streak = 0;
   t.deadT = 0; t.respawnT = AR.RESPAWN;
   t.ads = 0; t.reloadT = 0; t.sliding = 0; t.dashT = 0; t.vel.set(0, 0, 0);
@@ -8106,7 +8198,8 @@ function arenaKill(t, a, head, dir) {
   arenaFeed(a, t, head);
   if (a === A.me) sfx('kill', 0.7);
   if (t === A.me) { A.killedBy = a; arenaClearInput(); AIN.adsToggle = false; AIN.crouchToggle = false; }
-  if (A.tdm ? A.teamScore.some(s => s >= A.goal) : A.fighters.some(f => f.kills >= A.goal)) arenaEnd();
+  if (O && !O.host) return; // das Match-Ende meldet online der Host
+  if (A.tdm ?A.teamScore.some(s => s >= A.goal) : A.fighters.some(f => f.kills >= A.goal)) arenaEnd();
 }
 function arenaSpawnPoint(f) {
   const A = arena;
@@ -8156,11 +8249,12 @@ function updateFighter(f, dt) {
   f.flashT -= dt;
   if (!f.alive) {
     f.deadT += dt;
-    if (state === 'playing') { f.respawnT -= dt; if (f.respawnT <= 0) arenaRespawn(f); }
+    if (state === 'playing' || A.online) { f.respawnT -= dt; if (f.respawnT <= 0) arenaRespawn(f); }
     return;
   }
   f.protect = Math.max(0, f.protect - dt);
-  if (A.opts.health === 'regen' && f.hp < AR.HP && A.time - f.lastHurt > 4) f.hp = Math.min(AR.HP, f.hp + 22 * dt);
+  // Leben regenerieren – online nur beim Host (Mitspieler bekommen ihr Leben mit jedem Paket)
+  if (A.opts.health === 'regen' && (!A.online || A.online.host) && f.hp < AR.HP && A.time - f.lastHurt > 4) f.hp = Math.min(AR.HP, f.hp + 22 * dt);
   const canAds = I.ads && !f.sprinting && f.switchT <= 0 && f.sliding <= 0;
   f.ads = clamp(f.ads + (canAds ? 1 : -1) * dt / 0.18, 0, 1);
   arenaMove(f, dt);
@@ -8169,32 +8263,51 @@ function updateFighter(f, dt) {
 }
 // Truhe öffnen
 function arenaUse(f) {
-  const A = arena;
+  const A = arena, O = A.online, ask = O && !O.host;
   for (const p of A.pickups) {
     if (p.kind !== 'chest' || !p.ready) continue;
     if (Math.hypot(f.pos.x - p.x, f.pos.z - p.z) > 2.3 || Math.abs(f.pos.y - p.y) > 1.8) continue;
+    if (ask && performance.now() - (p.pend || 0) < 1000) return false;
     // lieber eine Waffe, die man noch nicht hat
     const opts = ['rifle', 'rifle', 'shotgun', 'sniper'].filter(id => !f.has[id]);
     const id = opts.length ? pick(opts, Math.random) : pick(['rifle', 'shotgun', 'sniper'], Math.random);
+    // Online-Mitspieler: beim Host anfragen – der entscheidet, wer die Truhe zuerst geöffnet hat
+    if (ask) { p.pend = performance.now(); netToHost({ t: 'take', i: A.pickups.indexOf(p), w: id }); return true; }
     arenaGive(f, id);
-    p.ready = false; p.t = 25; p.glow.visible = false;
-    if (p.item) p.g.remove(p.item);
-    p.item = new THREE.Mesh(gunDef(id).geo, GUN_MAT);
-    p.item.scale.setScalar(1.6); p.item.position.y = 0.6; p.itemT = 1.6;
-    p.g.add(p.item);
-    _aT.set(p.x, p.y + 0.8, p.z);
-    burst(_aT, 0xffd23f, 18, 4, 0.8, 0.12, 3);
-    sfxAt('chest', _aT, 0.8);
+    arenaChestOpen(p, id);
     return true;
   }
   return false;
 }
-function updateArenaPickups(dt) {
+function arenaChestOpen(p, id) {
   const A = arena;
+  p.ready = false; p.t = 25; p.glow.visible = false; p.pend = 0;
+  if (p.item) p.g.remove(p.item);
+  p.item = new THREE.Mesh(gunDef(id).geo, GUN_MAT);
+  p.item.scale.setScalar(1.6); p.item.position.y = 0.6; p.itemT = 1.6;
+  p.g.add(p.item);
+  _aT.set(p.x, p.y + 0.8, p.z);
+  burst(_aT, 0xffd23f, 18, 4, 0.8, 0.12, 3);
+  sfxAt('chest', _aT, 0.8);
+  if (A.online && A.online.host) netEvent(['p', A.pickups.indexOf(p), 0, id]);
+}
+// Waffe/Medikit am Boden wurde genommen
+function arenaPickupGone(p) {
+  const A = arena;
+  p.ready = false; p.t = p.kind === 'med' ? 18 : 20; p.pend = 0;
+  p.item.visible = false; p.glow.visible = false;
+  if (A.online && A.online.host) netEvent(['p', A.pickups.indexOf(p), 0]);
+}
+function arenaPickupReady(p) {
+  p.ready = true; p.glow.visible = true; p.pend = 0;
+  if (p.kind !== 'chest') p.item.visible = true;
+}
+function updateArenaPickups(dt) {
+  const A = arena, O = A.online, ask = O && !O.host;
   for (const p of A.pickups) {
-    if (!p.ready) {
+    if (!p.ready && !ask) {
       p.t -= dt;
-      if (p.t <= 0) { p.ready = true; p.glow.visible = true; if (p.kind !== 'chest') p.item.visible = true; }
+      if (p.t <= 0) { arenaPickupReady(p); if (O) netEvent(['p', A.pickups.indexOf(p), 1]); }
     }
     if (p.kind === 'chest') {
       p.open = damp(p.open, p.ready ? 0 : 1, 6, dt);
@@ -8215,14 +8328,20 @@ function updateArenaPickups(dt) {
     p.item.rotation.y += dt * 1.6;
     if (!p.ready) continue;
     for (const f of A.fighters) {
-      if (!f.alive || Math.hypot(f.pos.x - p.x, f.pos.z - p.z) > 1.3 || Math.abs(f.pos.y - p.y) > 1.8) continue;
+      if (!f.alive || f.remote || Math.hypot(f.pos.x - p.x, f.pos.z - p.z) > 1.3 || Math.abs(f.pos.y - p.y) > 1.8) continue;
+      if (ask) {
+        // Mitspieler: nur fragen, wenn man das Teil auch brauchen kann – der Host entscheidet
+        const W = WEAPONS[p.wid];
+        const want = p.kind === 'med' ? f.hp < AR.HP : !f.has[p.wid] || f.ammo[p.wid].res < W.res;
+        if (want && performance.now() - (p.pend || 0) > 1000) { p.pend = performance.now(); netToHost({ t: 'take', i: A.pickups.indexOf(p) }); }
+        continue;
+      }
       if (p.kind === 'med') {
         if (f.hp >= AR.HP) continue;
         f.hp = Math.min(AR.HP, f.hp + 50);
         if (f === A.me) arenaNote('+50 Leben');
       } else if (!arenaGive(f, p.wid)) continue;
-      p.ready = false; p.t = p.kind === 'med' ? 18 : 20;
-      p.item.visible = false; p.glow.visible = false;
+      arenaPickupGone(p);
       if (f === A.me) sfx('pickup', 0.7);
       break;
     }
@@ -8843,7 +8962,7 @@ function arenaSfxFor(f, kind) { if (f === arena.me) sfx(kind, 0.6); else sfxAt(k
 // ---------- HUD ----------
 function arenaFeed(a, t, head) {
   const A = arena, el = document.createElement('div');
-  const nm = f => `<span class="${A.tdm ? 't' + f.team : 'tn'}">${f.name}</span>`;
+  const nm = f => `<span class="${A.tdm ? 't' + f.team : 'tn'}">${esc(f.name)}</span>`;
   el.innerHTML = a && a !== t ? `${nm(a)}${W_SVG[a.cur]}${head ? '<span class="hs">◎</span>' : ''}${nm(t)}` : `${nm(t)}<span>ist gefallen</span>`;
   if (a === A.me || t === A.me) el.className = 'me';
   $('aFeed').append(el);
@@ -8863,7 +8982,7 @@ function arenaTable(rank) {
   let h = '<table class="atable"><tr><th>#</th><th>Name</th><th class="n">Kills</th><th class="n">Tode</th></tr>';
   rank.forEach((f, i) => {
     const col = hexCss(A.tdm ? TEAM_COL[f.team] : f.color);
-    h += `<tr class="${f === A.me ? 'me' : ''}"><td>${i + 1}</td><td><span class="dot" style="background:${col}"></span>${f.name}${f.isBot ? '<span class="bot">BOT</span>' : ''}</td><td class="n">${f.kills}</td><td class="n">${f.deaths}</td></tr>`;
+    h += `<tr class="${f === A.me ? 'me' : ''}"><td>${i + 1}</td><td><span class="dot" style="background:${col}"></span>${esc(f.name)}${f.isBot ? '<span class="bot">BOT</span>' : ''}</td><td class="n">${f.kills}</td><td class="n">${f.deaths}</td></tr>`;
   });
   return h + '</table>';
 }
@@ -8914,7 +9033,7 @@ function updateArenaHud(dt) {
     const tk = A.aimAt.name + '|' + Math.ceil(A.aimAt.hp);
     if (H.tg !== tk) {
       H.tg = tk;
-      tgt.innerHTML = `${A.aimAt.name}<div class="tb"><i style="width:${Math.max(0, A.aimAt.hp)}%"></i></div>`;
+      tgt.innerHTML = `${esc(A.aimAt.name)}<div class="tb"><i style="width:${Math.max(0, A.aimAt.hp)}%"></i></div>`;
       tgt.classList.toggle('mate', !enemy);
     }
     tgt.style.opacity = 1;
@@ -8956,7 +9075,7 @@ function updateArenaHud(dt) {
     H.sk = sk;
     $('aScore').innerHTML = A.tdm
       ? `<div class="sb blue">Blau<b>${A.teamScore[0]}</b></div><div class="sb time">Ziel ${A.goal}<b>${tm}</b></div><div class="sb red">Rot<b>${A.teamScore[1]}</b></div>`
-      : `<div class="sb">Du<b>${me.kills}</b></div><div class="sb time">Ziel ${A.goal}<b>${tm}</b></div>${H.lead ? `<div class="sb">${H.lead.name}<b>${H.lead.kills}</b></div>` : ''}`;
+      : `<div class="sb">Du<b>${me.kills}</b></div><div class="sb time">Ziel ${A.goal}<b>${tm}</b></div>${H.lead ? `<div class="sb">${esc(H.lead.name)}<b>${H.lead.kills}</b></div>` : ''}`;
   }
   // Tod
   if (!me.alive && state === 'playing') {
@@ -9103,14 +9222,16 @@ function updateDmgNums(dt) {
 
 // ---------- Ablauf ----------
 function updateArena(dt) {
-  const A = arena;
-  if (state === 'playing') {
-    A.time += dt;
-    if (A.time >= A.timeLimit) arenaEnd();
-    arenaPlayerInput();
-    for (const f of A.fighters) if (f.isBot) botUpdate(f, dt);
+  const A = arena, O = A.online;
+  if (state === 'playing' || (O && !A.over)) {
+    // Online entscheidet der Host über Zeit und Ende, Mitspieler laufen nur mit
+    if (!O || O.host) { A.time += dt; if (A.time >= A.timeLimit) arenaEnd(); }
+    else A.time = Math.min(A.timeLimit, A.time + dt);
+    if (state === 'playing') arenaPlayerInput(); else arenaIdleInput(A.me);
+    for (const f of A.fighters) if (f.isBot && !f.remote) botUpdate(f, dt);
   } else for (const f of A.fighters) arenaIdleInput(f);
-  for (const f of A.fighters) updateFighter(f, dt);
+  for (const f of A.fighters) if (f.remote) netRemoteUpdate(f, dt); else updateFighter(f, dt);
+  if (O) netArenaTick(dt);
   arenaSeparate();
   updateArenaPickups(dt);
   updateArenaFx(dt);
@@ -9120,12 +9241,14 @@ function updateArena(dt) {
   AIN.switchTo = null;
   AIN.adsSnapT = Math.max(0, AIN.adsSnapT - dt);
 }
-function startArena() {
+// on = null: Offline gegen Bots · on = { host, myId, settings, roster, seed }: Online-Match
+function startArena(on = null) {
+  if (arena && on) arena.keepRoom = true; // neue Online-Runde: Raum nicht verlassen
   audioInit();
   clearLevel();
   clearParticles();
   applyWorld(5);
-  const S = settings.arena, L = MATCH_LEN[S.length];
+  const S = on ? on.settings : { ...settings.arena, bots: Math.max(1, settings.arena.bots) }, L = MATCH_LEN[S.length];
   level = { name: 'Arena', start: [0, 0, 0], checkpoints: [] };
   levelGroup = new THREE.Group();
   scene.add(levelGroup);
@@ -9135,21 +9258,38 @@ function startArena() {
   resetJungleState();
   goal = null; worldT = 0;
   arena = {
-    opts: { ...S }, tdm: S.mode === 'tdm', time: 0, timeLimit: L.t, goal: arenaGoal(S),
+    opts: { ...S }, tdm: S.mode === 'tdm', time: 0, timeLimit: L.t, goal: arenaGoal(S, on ? on.roster.length : S.bots + 1),
     teamScore: [0, 0], fighters: [], me: null, over: false,
     cols: [], solids: [], bushes: [], spawns: [], pickups: [], tracers: [], clouds: [], feed: [], dmgInd: [],
     camDist: 3.2, camReach: 3, camFwd: new V3(0, 0, -1), eyeH: 1.58, scoped: false, aimAt: null,
     hitT: 0, hitCls: '', hurtFlash: 0, noteT: 0, killedBy: null, boardToggle: false, photo: null, hud: {},
-    stats: { shots: 0, hits: 0, stuck: 0 }
+    stats: { shots: 0, hits: 0, stuck: 0 },
+    online: on ? { host: on.host, myId: on.myId, byId: {}, byUid: {}, sendT: 0, evQ: [], swap: !!on.swap } : null, keepRoom: false
   };
   buildArenaMap(mulberry32(20261203)); // feste Karte: man lernt sie mit der Zeit kennen
   // Kämpfer: Spieler + Bots
-  const rng = Math.random, names = [...BOT_NAMES].sort(() => rng() - 0.5), cols = [...FIGHTER_COLS].sort(() => rng() - 0.5);
-  arena.me = arenaFighter({ rig: PL, name: 'Du', team: 0, isBot: false, color: 0xffd23f });
-  for (let i = 0; i < S.bots; i++) {
-    const team = arena.tdm ? (i < Math.floor(S.bots / 2) ? 0 : 1) : i + 1;
-    const f = arenaFighter({ name: names[i], team, isBot: true, outfit: randomOutfit(rng), color: cols[i % cols.length] });
-    botReset(f);
+  const rng = on ? mulberry32(on.seed) : Math.random; // online: gleicher Zufall auf allen Geräten (Startplätze)
+  if (on) {
+    // Reihenfolge und Daten kommen vom Host – auf allen Geräten identisch
+    for (const r of on.roster) {
+      const mine = r.id === on.myId;
+      const f = arenaFighter(mine ? { rig: PL, name: 'Du', team: r.team, isBot: false, color: r.color }
+        : { name: r.name, team: r.team, isBot: r.bot, outfit: r.outfit, color: r.color });
+      f.netId = r.id; f.uid = r.uid; f.netBuf = []; f.netLast = -1;
+      f.remote = !mine && !(on.host && r.bot); // Bots rechnet der Host, jeden Menschen sein eigenes Gerät
+      arena.online.byId[r.id] = f;
+      if (r.uid) arena.online.byUid[r.uid] = f;
+      if (mine) arena.me = f;
+      if (r.bot) botReset(f);
+    }
+  } else {
+    const names = [...BOT_NAMES].sort(() => rng() - 0.5), cols = [...FIGHTER_COLS].sort(() => rng() - 0.5);
+    arena.me = arenaFighter({ rig: PL, name: 'Du', team: 0, isBot: false, color: 0xffd23f });
+    for (let i = 0; i < S.bots; i++) {
+      const team = arena.tdm ? (i < Math.floor(S.bots / 2) ? 0 : 1) : i + 1;
+      const f = arenaFighter({ name: names[i], team, isBot: true, outfit: randomOutfit(rng), color: cols[i % cols.length] });
+      botReset(f);
+    }
   }
   // Startplätze: im Team-Modus Blau im Westen, Rot im Osten
   const sp = [...arena.spawns];
@@ -9157,7 +9297,9 @@ function startArena() {
     sp.sort((a, b) => a.x - b.x);
     const half = Math.ceil(sp.length / 2), west = sp.slice(0, half), east = sp.slice(half).reverse();
     let wi = 0, ei = 0;
-    for (const f of arena.fighters) arenaPlace(f, f.team === 0 ? west[wi++ % west.length] : east[ei++ % east.length]);
+    // online gilt die Seite aus Sicht des Hosts (auf diesem Gerät sind die Teams evtl. getauscht)
+    const sw = arena.online && arena.online.swap;
+    for (const f of arena.fighters) arenaPlace(f, (f.team === 0) !== sw ? west[wi++ % west.length] : east[ei++ % east.length]);
   } else {
     sp.sort(() => rng() - 0.5);
     arena.fighters.forEach((f, i) => arenaPlace(f, sp[i % sp.length]));
@@ -9174,13 +9316,16 @@ function startArena() {
   document.body.classList.add('arena');
   $('ahud').hidden = false;
   updateTouchUI();
-  toast(arena.tdm ? 'Team-Deathmatch' : 'Jeder gegen jeden', `${arena.goal} Kills gewinnen · ${Math.round(L.t / 60)} Minuten`, 2600);
+  toast((on ? '🌐 ' : '') + (arena.tdm ? 'Team-Deathmatch' : 'Jeder gegen jeden'), `${arena.goal} Kills gewinnen · ${Math.round(L.t / 60)} Minuten`, 2600);
+  $('btnAeAgain').textContent = on ? 'Zur Lobby' : 'Nochmal';
+  $('btnAeMenu').textContent = on ? 'Raum verlassen' : 'Menü';
   lockPointer();
 }
 function arenaEnd() {
   const A = arena;
   if (!A || A.over) return;
   A.over = true;
+  if (A.online && A.online.host) { netFlush(); netBroadcast({ t: 'end', s: A.teamScore, k: A.fighters.map(f => [f.netId, f.kills, f.deaths]) }); }
   state = 'finished';
   arenaClearInput();
   if (document.pointerLockElement) document.exitPointerLock();
@@ -9205,6 +9350,7 @@ function arenaEnd() {
 function arenaTeardown() {
   const A = arena;
   arena = null;
+  if (A.online && !A.keepRoom) netLeave(); // Online-Match über „Menü“ verlassen = Raum verlassen
   for (const f of A.fighters) if (!f.own) for (const o of f.attach) {
     if (o.parent) o.parent.remove(o);
     if (o.geometry && !o.geometry.userData.shared) o.geometry.dispose();
@@ -9231,7 +9377,8 @@ function renderArenaSetup() {
   const root = $('arenaSetup'), S = settings.arena, L = MATCH_LEN[S.length];
   root.innerHTML = '';
   const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html !== undefined) e.innerHTML = html; return e; };
-  const save = () => { saveSettings(); renderArenaSetup(); };
+  const save = () => { saveSettings(); renderArenaSetup(); netPushSettings(); };
+  renderOnline();
   const row = (label, hint, val) => {
     const r = el('div', 'orow'), l = el('div', 'ol', `<span>${label}</span>`);
     if (val) l.append(val);
@@ -9249,12 +9396,15 @@ function renderArenaSetup() {
     }
     r.append(s);
   };
-  const half = Math.floor(S.bots / 2), bots = n => `${n} Bot${n === 1 ? '' : 's'}`;
-  seg('Modus', S.mode === 'tdm' ? `Team Blau: Du + ${bots(half)} · Team Rot: ${bots(S.bots - half)}` : 'Jeder kämpft für sich allein.',
+  const online = !!net, minBots = online ? 0 : 1;
+  if (S.bots < minBots) S.bots = minBots;
+  const half = Math.floor(S.bots / 2), bots = n => n === 0 ? 'Keine Bots' : `${n} Bot${n === 1 ? '' : 's'}`;
+  seg('Modus', online ? (S.mode === 'tdm' ? 'Zwei Teams – Spieler und Bots werden gleichmäßig verteilt.' : 'Jeder kämpft für sich allein.')
+    : S.mode === 'tdm' ? `Team Blau: Du + ${bots(half)} · Team Rot: ${bots(S.bots - half)}` : 'Jeder kämpft für sich allein.',
     [['ffa', 'Jeder gegen jeden'], ['tdm', 'Team-Deathmatch']], 'mode');
   const v = el('small', '', bots(S.bots));
-  const r = row('Gegner', '', v), inp = el('input');
-  Object.assign(inp, { type: 'range', min: 1, max: 9, step: 1, value: S.bots });
+  const r = row(online ? 'Zusätzliche Bots' : 'Gegner', '', v), inp = el('input');
+  Object.assign(inp, { type: 'range', min: minBots, max: 9, step: 1, value: S.bots });
   inp.addEventListener('input', () => { S.bots = parseInt(inp.value, 10); v.textContent = bots(S.bots); });
   inp.addEventListener('change', save);
   r.append(inp);
@@ -9276,7 +9426,866 @@ function renderArenaSetup() {
 $('btnArenaStart').addEventListener('click', startArena);
 $('btnQuickArena').addEventListener('click', () => setTab('arena'));
 $('btnAeMenu').addEventListener('click', toMenu);
-$('btnAeAgain').addEventListener('click', startArena);
+$('btnAeAgain').addEventListener('click', () => { if (arena && arena.online) netBackToLobby(); else startArena(); });
+
+// =====================================================================
+//  Online-Modus – Schritt 1: Räume & Lobby
+//  Firebase (Realtime Database) dient nur zum Finden der Mitspieler; danach
+//  sind die Geräte direkt per WebRTC verbunden (Host ↔ jeder Mitspieler).
+//  Sicherheit: Die Firebase-Konfiguration ist bei Web-Apps immer öffentlich –
+//  geschützt wird über die Datenbank-Regeln (nur angemeldete Spieler, nur
+//  /rooms/<CODE>). Alles, was von anderen Geräten kommt, wird geprüft und nur
+//  als Text angezeigt, nie als HTML.
+// =====================================================================
+const FIREBASE_CONFIG = {
+  apiKey: 'AIzaSyDqpbSq-jw0TgXQmEG1GjINyE9pXrJbfZA',
+  authDomain: 'poly-parkour.firebaseapp.com',
+  databaseURL: 'https://poly-parkour-default-rtdb.europe-west1.firebasedatabase.app',
+  projectId: 'poly-parkour',
+  appId: '1:12299321935:web:6f84561ccd38bd2365603a'
+};
+const FB_SDK = 'https://www.gstatic.com/firebasejs/10.12.2/';
+const NET_VER = 2, NET_MAX = 6, CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+const ICE = [{ urls: ['stun:stun.l.google.com:19302', 'stun:stun1.l.google.com:19302'] }];
+let fb = null, fbLoading = null, net = null, netErr = '', netBusy = false, netPrefill = '';
+
+// Firebase erst laden, wenn jemand online spielen will
+function fbInit() {
+  if (fb) return Promise.resolve(fb);
+  if (!fbLoading) fbLoading = (async () => {
+    const [A, U, D] = await Promise.all(['firebase-app.js', 'firebase-auth.js', 'firebase-database.js'].map(f => import(FB_SDK + f)));
+    const app = A.initializeApp(FIREBASE_CONFIG);
+    const cred = await U.signInAnonymously(U.getAuth(app));
+    fb = { ...D, db: D.getDatabase(app), uid: cred.user.uid };
+    return fb;
+  })().catch(e => { fbLoading = null; throw e; });
+  return fbLoading;
+}
+const fbRef = p => fb.ref(fb.db, p);
+function netErrorText(e) {
+  const c = String((e && (e.code || e.message)) || e);
+  if (c.includes('operation-not-allowed') || c.includes('admin-restricted')) return 'Anonyme Anmeldung ist in Firebase nicht aktiviert.';
+  if (/permission/i.test(c)) return 'Keine Berechtigung – bitte die Datenbank-Regeln prüfen.';
+  if (c.includes('network') || c.includes('Failed to fetch') || c.includes('import')) return 'Keine Verbindung zum Server – bist du online?';
+  return 'Verbindung fehlgeschlagen. Bitte nochmal versuchen.';
+}
+// Spielernamen bereinigen: keine Steuerzeichen, keine spitzen Klammern, max. 16 Zeichen
+const cleanName = s => String(s || '').replace(/[\u0000-\u001f\u007f<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, 16);
+settings.playerName = cleanName(settings.playerName);
+function randCode() {
+  const r = crypto.getRandomValues(new Uint32Array(6));
+  return Array.from(r, v => CODE_CHARS[v % CODE_CHARS.length]).join('');
+}
+function netSettings() {
+  const S = settings.arena;
+  return { mode: S.mode, bots: S.bots, diff: S.diff, weapons: S.weapons, health: S.health, length: S.length, sprint: S.sprint, dash: S.dash, slide: S.slide };
+}
+function netPushSettings() {
+  if (net && net.host) fb.set(fbRef(`rooms/${net.code}/meta/settings`), netSettings()).catch(() => {});
+}
+// Warten, bis alle Verbindungswege gesammelt sind (dann reicht ein einziger Austausch über Firebase)
+function iceDone(pc, ms = 3000) {
+  return new Promise(res => {
+    if (pc.iceGatheringState === 'complete') return res();
+    const t = setTimeout(res, ms);
+    pc.addEventListener('icegatheringstatechange', () => { if (pc.iceGatheringState === 'complete') { clearTimeout(t); res(); } });
+  });
+}
+function needName() {
+  if (settings.playerName) return true;
+  netErr = 'Gib zuerst deinen Namen ein.';
+  renderOnline();
+  return false;
+}
+function newNet(code, host, hostUid) {
+  return { code, host, hostUid, players: {}, meta: null, peers: new Map(), pings: {}, unsubs: [], joinedOnce: false, t0: performance.now() };
+}
+
+// ---------- Raum erstellen (Host) ----------
+async function netCreate(forceCode) {
+  if (netBusy || net || !needName()) return;
+  netBusy = true; netErr = ''; renderOnline();
+  try {
+    const F = await fbInit();
+    let code = forceCode;
+    for (let i = 0; !code && i < 6; i++) {
+      const c = randCode();
+      if (!(await F.get(fbRef(`rooms/${c}/meta`))).exists()) code = c;
+    }
+    if (!code) throw new Error('kein Code');
+    const room = fbRef(`rooms/${code}`);
+    await F.onDisconnect(room).remove(); // Host weg = Raum weg
+    await F.set(room, {
+      meta: { host: F.uid, created: F.serverTimestamp(), state: 'lobby', v: NET_VER, settings: netSettings() },
+      players: { [F.uid]: { name: settings.playerName, ready: true, joined: F.serverTimestamp() } }
+    });
+    net = newNet(code, true, F.uid);
+    netListen();
+    net.unsubs.push(F.onChildAdded(fbRef(`rooms/${code}/signal`), s => netHostAccept(s.key, s.val())));
+  } catch (e) {
+    console.warn('Raum erstellen fehlgeschlagen', e);
+    netErr = netErrorText(e);
+  }
+  netBusy = false; renderOnline();
+}
+
+// ---------- Raum beitreten ----------
+async function netJoin(codeIn) {
+  if (netBusy || net || !needName()) return;
+  const code = String(codeIn || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+  if (!/^[A-Z0-9]{6}$/.test(code)) { netErr = 'Der Raum-Code hat 6 Zeichen.'; renderOnline(); return; }
+  netBusy = true; netErr = ''; renderOnline();
+  try {
+    const F = await fbInit();
+    const meta = (await F.get(fbRef(`rooms/${code}/meta`))).val();
+    if (!meta || typeof meta.host !== 'string') throw { msg: 'Raum nicht gefunden – stimmt der Code?' };
+    if (meta.v !== NET_VER) throw { msg: 'Ihr habt verschiedene Spielversionen – bitte beide die Seite neu laden.' };
+    if (meta.state !== 'lobby') throw { msg: 'In diesem Raum läuft gerade ein Match.' };
+    const ps = (await F.get(fbRef(`rooms/${code}/players`))).val() || {};
+    if (!ps[F.uid] && Object.keys(ps).length >= NET_MAX) throw { msg: `Der Raum ist voll (max. ${NET_MAX} Spieler).` };
+    const meRef = fbRef(`rooms/${code}/players/${F.uid}`), sig = `rooms/${code}/signal/${F.uid}`;
+    await F.onDisconnect(meRef).remove();
+    await F.onDisconnect(fbRef(sig)).remove();
+    await F.remove(fbRef(sig));
+    await F.set(meRef, { name: settings.playerName, ready: false, joined: F.serverTimestamp() });
+    const N = net = newNet(code, false, meta.host);
+    N.meta = meta;
+    netListen();
+    // Direkte Verbindung zum Host aufbauen: ein zuverlässiger Kanal (Ereignisse) + ein schneller (Positionen)
+    const peer = netPeer(meta.host);
+    netWire(peer, peer.pc.createDataChannel('rel'));
+    netWire(peer, peer.pc.createDataChannel('fast', { ordered: false, maxRetransmits: 0 }));
+    await peer.pc.setLocalDescription(await peer.pc.createOffer());
+    await iceDone(peer.pc);
+    if (net !== N) return;
+    await F.set(fbRef(sig), { offer: JSON.stringify(peer.pc.localDescription) });
+    N.unsubs.push(F.onValue(fbRef(sig), async s => {
+      const v = s.val();
+      if (!v || net !== N) return;
+      if (v.reject) return netGone('Der Raum ist voll.');
+      if (typeof v.answer === 'string' && v.answer.length < 20000 && !peer.pc.currentRemoteDescription) {
+        try {
+          const a = JSON.parse(v.answer);
+          if (a && a.type === 'answer' && typeof a.sdp === 'string') await peer.pc.setRemoteDescription(a);
+        } catch (e) { peer.failed = true; renderOnline(); }
+      }
+    }));
+  } catch (e) {
+    if (!e.msg) console.warn('Beitreten fehlgeschlagen', e);
+    netErr = e.msg || netErrorText(e);
+    if (net) await netLeave();
+  }
+  netBusy = false; renderOnline();
+}
+
+// Spielerliste und Raum-Infos aus Firebase verfolgen
+function netListen() {
+  const N = net;
+  N.unsubs.push(fb.onValue(fbRef(`rooms/${N.code}/players`), s => {
+    if (net !== N) return;
+    const raw = s.val() || {}, ps = {};
+    for (const [uid, p] of Object.entries(raw)) {
+      if (!p || typeof p !== 'object') continue;
+      ps[uid] = { name: cleanName(p.name) || 'Spieler', ready: p.ready === true, joined: Number(p.joined) || 0 };
+    }
+    N.players = ps;
+    if (N.host) for (const uid of [...N.peers.keys()]) if (!ps[uid]) netDropPeer(uid);
+    if (!N.host && N.joinedOnce && !ps[fb.uid]) return netGone('Du bist nicht mehr im Raum.');
+    if (ps[fb.uid]) N.joinedOnce = true;
+    renderOnline();
+  }));
+  N.unsubs.push(fb.onValue(fbRef(`rooms/${N.code}/meta`), s => {
+    if (net !== N) return;
+    const m = s.val();
+    if (!m) { if (!N.host) netGone('Der Host hat den Raum geschlossen.'); return; }
+    N.meta = m;
+    renderOnline();
+  }));
+}
+
+// ---------- Host: Mitspieler annehmen ----------
+async function netHostAccept(uid, v) {
+  const N = net;
+  if (!N || !N.host || uid === fb.uid || !v || typeof v.offer !== 'string' || v.offer.length > 20000) return;
+  let offer;
+  try { offer = JSON.parse(v.offer); } catch (e) { return; }
+  if (!offer || offer.type !== 'offer' || typeof offer.sdp !== 'string') return;
+  if (N.peers.has(uid)) netDropPeer(uid, true);
+  if (N.peers.size >= NET_MAX - 1) { fb.set(fbRef(`rooms/${N.code}/signal/${uid}/reject`), 'voll').catch(() => {}); return; }
+  const peer = netPeer(uid);
+  peer.pc.ondatachannel = e => netWire(peer, e.channel);
+  try {
+    await peer.pc.setRemoteDescription(offer);
+    await peer.pc.setLocalDescription(await peer.pc.createAnswer());
+    await iceDone(peer.pc);
+    if (net !== N || N.peers.get(uid) !== peer) return;
+    await fb.set(fbRef(`rooms/${N.code}/signal/${uid}/answer`), JSON.stringify(peer.pc.localDescription));
+  } catch (e) {
+    console.warn('Verbindung zu Mitspieler fehlgeschlagen', e);
+    peer.failed = true; renderOnline();
+  }
+}
+function netPeer(uid) {
+  const pc = new RTCPeerConnection({ iceServers: ICE });
+  const peer = { uid, pc, rel: null, fast: null, open: false, ping: null, failed: false, t0: performance.now() };
+  pc.onconnectionstatechange = () => {
+    if (pc.connectionState === 'failed') { peer.open = false; peer.failed = true; renderOnline(); }
+  };
+  net.peers.set(uid, peer);
+  return peer;
+}
+function netDropPeer(uid, keepSignal) {
+  const N = net, p = N && N.peers.get(uid);
+  if (!p) return;
+  try { p.pc.close(); } catch (e) {}
+  N.peers.delete(uid);
+  delete N.pings[uid];
+  if (arena && arena.online && arena.online.host && !keepSignal) netRemoveFighter(arena.online.byUid[uid]);
+  if (N.host && !keepSignal) fb.remove(fbRef(`rooms/${N.code}/signal/${uid}`)).catch(() => {});
+}
+function netWire(peer, ch) {
+  if (ch.label === 'rel') peer.rel = ch;
+  else if (ch.label === 'fast') peer.fast = ch;
+  else { ch.close(); return; }
+  ch.binaryType = 'arraybuffer';
+  const onOpen = () => {
+    if (ch.label !== 'rel' || !net) return;
+    peer.open = true; peer.failed = false;
+    netSend(peer, { t: 'ping', ts: performance.now() });
+    // Verbindung steht: die Verbindungsdaten in Firebase werden nicht mehr gebraucht → sofort löschen
+    const sigUid = net.host ? peer.uid : fb.uid;
+    fb.remove(fbRef(`rooms/${net.code}/signal/${sigUid}`)).catch(() => {});
+    if (!net.host) netSend(peer, { t: 'hello', outfit: settings.outfit });
+    renderOnline();
+  };
+  ch.onopen = onOpen;
+  if (ch.readyState === 'open') onOpen();
+  ch.onclose = () => {
+    if (ch.label !== 'rel') return;
+    peer.open = false;
+    // Verbindung zum Host weg → Raum ist für uns vorbei
+    if (net && !net.host && peer.uid === net.hostUid) return netGone('Die Verbindung zum Host ist abgebrochen.');
+    renderOnline();
+  };
+  ch.onmessage = e => netOnMsg(peer, e.data);
+}
+function netBroadcast(msg) {
+  if (net && net.host) for (const p of net.peers.values()) netSend(p, msg);
+}
+function netSendBin(peer, buf) {
+  const ch = peer.fast;
+  // Läuft der Puffer voll (schlechte Verbindung), lieber ein Paket auslassen als Verzögerung aufstauen
+  if (ch && ch.readyState === 'open' && ch.bufferedAmount < 32768) ch.send(buf);
+}
+function netSend(peer, msg, fast) {
+  const ch = fast ? peer.fast : peer.rel;
+  if (ch && ch.readyState === 'open') ch.send(JSON.stringify(msg));
+}
+// Nachrichten anderer Geräte: Größe, Format und Werte prüfen, bevor irgendetwas damit passiert
+function netOnMsg(peer, data) {
+  if (!net) return;
+  if (data instanceof ArrayBuffer) return netOnBin(peer, data);
+  if (typeof data !== 'string' || data.length > 65536) return;
+  let m;
+  try { m = JSON.parse(data); } catch (e) { return; }
+  if (!m || typeof m !== 'object' || typeof m.t !== 'string') return;
+  const fromHost = !net.host && peer.uid === net.hostUid;
+  if (m.t === 'ping' && Number.isFinite(m.ts)) netSend(peer, { t: 'pong', ts: m.ts });
+  else if (m.t === 'pong' && Number.isFinite(m.ts)) peer.ping = clamp(Math.round(performance.now() - m.ts), 0, 9999);
+  else if (m.t === 'pings' && fromHost && m.p && typeof m.p === 'object') {
+    net.pings = {};
+    for (const [k, v] of Object.entries(m.p)) if (Number.isFinite(v)) net.pings[k] = clamp(Math.round(v), 0, 9999);
+  }
+  else if (m.t === 'hello' && net.host) peer.outfit = validOutfit(m.outfit);
+  else if (m.t === 'start' && fromHost) { const on = netCheckStart(m); if (on) netBeginMatch(on); }
+  else if (m.t === 'end' && fromHost) { if (arena && arena.online && !arena.over) { netApplyFinal(m); arenaEnd(); } }
+  else if (m.t === 'leave' && fromHost && Number.isInteger(m.id)) netRemoveFighter(arena && arena.online && arena.online.byId[m.id]);
+  else if (m.t === 'ev' && fromHost) netOnEvents(m.e);
+  else if (m.t === 'give' && fromHost) netOnGive(m.w);
+  else if (m.t === 'hit' && net.host) netOnHit(peer, m);
+  else if (m.t === 'take' && net.host) netOnTake(peer, m);
+}
+
+// =====================================================================
+//  Online – Schritt 2: gemeinsames Match
+//  Jedes Gerät rechnet die eigene Figur (keine Eingabeverzögerung), der Host die Bots.
+//  Zustände laufen 20× pro Sekunde als kompakte Binärpakete über den schnellen,
+//  unzuverlässigen Kanal (verlorene Pakete werden nicht nachgeschickt – das nächste kommt ja gleich).
+//  Pro Figur 18 Byte: Position (3×int16, 3 mm genau), Tempo (3×int16), Blickrichtung
+//  (uint16 + int16), Zustands-Bits und Waffe. Seltene Ereignisse (Start, Ende, …) als JSON über den zuverlässigen Kanal.
+// =====================================================================
+const NET_HZ = 20, NET_DELAY = 110, FS_BYTES = 18, TAU = Math.PI * 2;
+const i16 = v => clamp(Math.round(v), -32767, 32767);
+// Zustand einer lokal berechneten Figur
+function fsOf(f) {
+  let fl = 0;
+  if (f.crouch) fl |= 1; if (f.sliding > 0) fl |= 2; if (f.grounded) fl |= 4; if (f.sprinting) fl |= 8;
+  if (f.dashT > 0) fl |= 16; if (f.ads > 0.5) fl |= 32; if (f.reloadT > 0) fl |= 64; if (f.alive) fl |= 128;
+  return { x: f.pos.x, y: f.pos.y, z: f.pos.z, vx: f.vel.x, vy: f.vel.y, vz: f.vel.z, yaw: f.aimYaw, pitch: f.aimPitch, fl, w: Math.max(0, W_ORDER.indexOf(f.cur)) };
+}
+function fsWrite(dv, o, s) {
+  dv.setInt16(o, i16(s.x * 300), true); dv.setInt16(o + 2, i16(s.y * 300), true); dv.setInt16(o + 4, i16(s.z * 300), true);
+  dv.setInt16(o + 6, i16(s.vx * 100), true); dv.setInt16(o + 8, i16(s.vy * 100), true); dv.setInt16(o + 10, i16(s.vz * 100), true);
+  dv.setUint16(o + 12, Math.round((((s.yaw % TAU) + TAU) % TAU) / TAU * 65535), true);
+  dv.setInt16(o + 14, i16(s.pitch * 10000), true);
+  dv.setUint8(o + 16, s.fl & 255); dv.setUint8(o + 17, s.w & 255);
+}
+function fsRead(dv, o) {
+  return {
+    x: dv.getInt16(o, true) / 300, y: dv.getInt16(o + 2, true) / 300, z: dv.getInt16(o + 4, true) / 300,
+    vx: dv.getInt16(o + 6, true) / 100, vy: dv.getInt16(o + 8, true) / 100, vz: dv.getInt16(o + 10, true) / 100,
+    yaw: dv.getUint16(o + 12, true) / 65535 * TAU, pitch: clamp(dv.getInt16(o + 14, true) / 10000, -1.3, 1.3),
+    fl: dv.getUint8(o + 16), w: dv.getUint8(o + 17)
+  };
+}
+// Senden (aus updateArena): Mitspieler → Host: eigene Figur · Host → jeder Mitspieler: alle anderen Figuren + Matchzeit
+function netArenaTick(dt) {
+  const A = arena, O = A.online;
+  if (!net) return;
+  netFlush();
+  if (A.over) return;
+  O.sendT -= dt;
+  if (O.sendT > 0) return;
+  O.sendT = Math.max(0, O.sendT + 1 / NET_HZ);
+  const now = performance.now() >>> 0;
+  if (!O.host) {
+    const peer = net.peers.get(net.hostUid);
+    if (!peer || !peer.open) return;
+    const buf = new ArrayBuffer(5 + FS_BYTES), dv = new DataView(buf);
+    dv.setUint8(0, 1); dv.setUint32(1, now, true);
+    fsWrite(dv, 5, fsOf(A.me));
+    netSendBin(peer, buf);
+    return;
+  }
+  // Host: für Figuren anderer Geräte den zuletzt empfangenen Stand weitergeben (nicht den verzögerten).
+  // Ob jemand lebt, entscheidet dabei der Host. Leben: 0–100, 255 = tot.
+  const hpb = f => f.alive ? clamp(Math.ceil(f.hp), 0, AR.HP) : 255;
+  const states = [];
+  for (const f of A.fighters) {
+    const s = f.remote ? f.netBuf[f.netBuf.length - 1] : fsOf(f);
+    if (s) states.push([f, { ...s, fl: (s.fl & 127) | (f.alive ? 128 : 0) }]);
+  }
+  for (const peer of net.peers.values()) {
+    if (!peer.open) continue;
+    const list = states.filter(e => e[0].uid !== peer.uid), mine = O.byUid[peer.uid];
+    const buf = new ArrayBuffer(SN_HEAD + list.length * SN_ENTRY), dv = new DataView(buf);
+    dv.setUint8(0, 2); dv.setUint32(1, now, true); dv.setFloat32(5, A.time, true);
+    dv.setUint8(9, mine ? hpb(mine) : 255); dv.setUint8(10, list.length);
+    list.forEach(([f, s], i) => { const o = SN_HEAD + i * SN_ENTRY; dv.setUint8(o, f.netId); dv.setUint8(o + 1, hpb(f)); fsWrite(dv, o + 2, s); });
+    netSendBin(peer, buf);
+  }
+}
+const SN_HEAD = 11, SN_ENTRY = 2 + FS_BYTES;
+// Leben vom Host übernehmen – außer direkt nach einem Treffer (das Treffer-Ereignis ist neuer als das Paket)
+function netSetHp(f, v) {
+  if (v <= AR.HP && f.alive && performance.now() - (f.netHurtT || 0) > 400) f.hp = v;
+}
+// Empfangen: Größe und Aufbau genau prüfen, Werte begrenzen
+function netOnBin(peer, buf) {
+  const A = arena, O = A && A.online;
+  if (!O || A.over || buf.byteLength < 4 || buf.byteLength > 2048) return;
+  try {
+    const dv = new DataView(buf), type = dv.getUint8(0);
+    if (type === 3) return netOnShot(peer, buf, dv);
+    if (buf.byteLength < 5) return;
+    const sendT = dv.getUint32(1, true);
+    if (type === 1 && O.host && buf.byteLength === 5 + FS_BYTES) {
+      const f = O.byUid[peer.uid];
+      if (f) netPush(f, sendT, netSane(fsRead(dv, 5)));
+    } else if (type === 2 && !O.host && peer.uid === net.hostUid && buf.byteLength >= SN_HEAD) {
+      const n = dv.getUint8(10);
+      if (buf.byteLength !== SN_HEAD + n * SN_ENTRY) return;
+      // Matchzeit vom Host übernehmen (+ halbe Laufzeit), kleine Abweichungen weich ausgleichen
+      const ht = clamp(dv.getFloat32(5, true) + (peer.ping || 0) / 2000, 0, A.timeLimit);
+      if (Number.isFinite(ht)) A.time = Math.abs(ht - A.time) > 0.5 ? ht : A.time + (ht - A.time) * 0.1;
+      netSetHp(A.me, dv.getUint8(9));
+      for (let i = 0; i < n; i++) {
+        const o = SN_HEAD + i * SN_ENTRY, f = O.byId[dv.getUint8(o)];
+        if (!f || f === A.me) continue;
+        netSetHp(f, dv.getUint8(o + 1));
+        netPush(f, sendT, netSane(fsRead(dv, o + 2)));
+      }
+    }
+  } catch (e) { /* kaputtes Paket – ignorieren */ }
+}
+
+// =====================================================================
+//  Online – Schritt 3: Schüsse, Treffer, Kills, Aufsammeln
+//  Wer schießt, prüft den Treffer auf dem eigenen Gerät (so trifft man, was man sieht) und meldet ihn dem Host.
+//  Der Host prüft die Meldung (lebt das Ziel? Reichweite? Feuerrate? Schaden möglich?) und entscheidet allein
+//  über Leben, Kills, Punkte und Truhen. Ergebnisse gehen gesammelt einmal pro Bild an alle (zuverlässiger Kanal).
+//  Schussbilder (Leuchtspur, Einschlag, Mündungsfeuer) laufen als winzige Binärpakete über den schnellen Kanal.
+// =====================================================================
+const _hd = new V3(), _shotP = new V3();
+function netEvent(e) {
+  const O = arena && arena.online;
+  if (O && O.host && O.evQ.length < 400) O.evQ.push(e);
+}
+function netFlush() {
+  const O = arena && arena.online;
+  if (!O || !O.host || !O.evQ.length) return;
+  netBroadcast({ t: 'ev', e: O.evQ });
+  O.evQ = [];
+}
+function netToHost(msg) {
+  const p = net && net.peers.get(net.hostUid);
+  if (p) netSend(p, msg);
+}
+// Mitspieler → Host: „ich habe getroffen“ (pro Ziel zusammengefasst, Schrotkugeln eines Schusses = eine Meldung)
+function netClaimHits(f, claim) {
+  const h = [];
+  for (const [t, c] of claim) h.push([t.netId, Math.round(c.dmg * 10) / 10, c.head ? 1 : 0, Math.round(c.dx * 100) / 100, Math.round(c.dz * 100) / 100]);
+  netToHost({ t: 'hit', w: W_ORDER.indexOf(f.cur), h });
+}
+// Host: Treffermeldung prüfen, dann wie einen eigenen Treffer behandeln
+function netOnHit(peer, m) {
+  const A = arena, O = A && A.online;
+  if (!O || !O.host || A.over || !Array.isArray(m.h) || m.h.length > 8) return;
+  const f = O.byUid[peer.uid], W = Number.isInteger(m.w) ? WEAPONS[W_ORDER[m.w]] : null;
+  if (!f || !f.alive || !W) return;
+  // Feuerrate: kleiner Vorrat an Schüssen, der sich mit der Schussfrequenz der Waffe auffüllt
+  const now = performance.now();
+  f.netTok = Math.min(3, (f.netTok ?? 3) + (now - (f.netTokT || now)) / 1000 / W.rate);
+  f.netTokT = now;
+  if (f.netTok < 1) return;
+  f.netTok -= 1;
+  f.protect = 0;
+  const max = W.dmg * W.head * W.pellets + 0.5;
+  for (const e of m.h) {
+    if (!Array.isArray(e) || e.length < 5) continue;
+    const t = Number.isInteger(e[0]) ? O.byId[e[0]] : null, dmg = Number(e[1]);
+    if (!t || t === f || !t.alive || (A.tdm && t.team === f.team) || !(dmg > 0)) continue;
+    if (f.pos.distanceTo(t.pos) > W.range + 10) continue;
+    arenaDamage(t, Math.min(dmg, max), f, e[2] === 1, _hd.set(clamp(Number(e[3]) || 0, -1, 1), 0, clamp(Number(e[4]) || 0, -1, 1)));
+  }
+}
+// Mitspieler: Ergebnisse vom Host anwenden
+function netOnEvents(list) {
+  const A = arena, O = A && A.online;
+  if (!O || O.host || A.over || !Array.isArray(list) || list.length > 400) return;
+  const F = id => Number.isInteger(id) ? O.byId[id] : undefined;
+  for (const e of list) {
+    if (!Array.isArray(e)) continue;
+    if (e[0] === 'd') {
+      const t = F(e[1]), a = F(e[2]) || null, amt = Number(e[3]), hp = Number(e[5]);
+      if (!t || !t.alive || !Number.isFinite(amt) || !Number.isFinite(hp)) continue;
+      t.hp = clamp(hp, 0, AR.HP); t.lastHurt = A.time; t.flash = 0.12; t.flinch = 0.18; t.netHurtT = performance.now();
+      if (t === A.me) { arenaDmgIndicator(a); sfx('hurt', 0.7); shake = Math.min(0.2, shake + 0.05); A.hurtFlash = 1; }
+      else if (a === A.me) arenaDmgNum(t, clamp(amt, 0, 999), e[4] === 1, hp <= 0);
+    } else if (e[0] === 'k') {
+      const t = F(e[1]), a = F(e[2]) || null;
+      if (!t) continue;
+      if (!t.alive) netRevive(t); // Wiederbelebung war hier noch nicht angekommen
+      arenaKill(t, a, e[3] === 1, _hd.set(clamp(Number(e[4]) || 0, -1, 1), 0, clamp(Number(e[5]) || 0, -1, 1)));
+    } else if (e[0] === 'p') {
+      const p = Number.isInteger(e[1]) ? A.pickups[e[1]] : null;
+      if (!p) continue;
+      if (e[2] === 1) arenaPickupReady(p);
+      else if (p.kind === 'chest') arenaChestOpen(p, CHEST_W.includes(e[3]) ? e[3] : 'rifle');
+      else arenaPickupGone(p);
+    }
+  }
+}
+const CHEST_W = ['rifle', 'shotgun', 'sniper'];
+// Host: Mitspieler möchte etwas aufheben bzw. eine Truhe öffnen – wer zuerst kommt, bekommt es
+function netOnTake(peer, m) {
+  const A = arena, O = A && A.online;
+  if (!O || !O.host || A.over || !Number.isInteger(m.i)) return;
+  const f = O.byUid[peer.uid], p = A.pickups[m.i];
+  if (!f || !f.alive || !p || !p.ready) return;
+  // großzügig, weil der Host die Figur leicht verzögert sieht
+  if (Math.hypot(f.pos.x - p.x, f.pos.z - p.z) > 4 || Math.abs(f.pos.y - p.y) > 3) return;
+  let w;
+  if (p.kind === 'chest') {
+    if (!CHEST_W.includes(m.w)) return;
+    w = m.w; arenaChestOpen(p, w);
+  } else if (p.kind === 'med') {
+    if (f.hp >= AR.HP) return;
+    f.hp = Math.min(AR.HP, f.hp + 50); w = 'med';
+    arenaPickupGone(p);
+  } else { w = p.wid; arenaPickupGone(p); }
+  if (w !== 'med') f.has[w] = true;
+  netSend(peer, { t: 'give', w });
+}
+// Mitspieler: Host hat das Aufheben bestätigt
+function netOnGive(w) {
+  const A = arena, f = A && A.online && A.me;
+  if (!f || !f.alive || A.over) return;
+  if (w === 'med') { f.hp = Math.min(AR.HP, f.hp + 50); f.netHurtT = performance.now(); arenaNote('+50 Leben'); sfx('pickup', 0.7); }
+  else if (W_ORDER.includes(w) && w !== 'pistol') { arenaGive(f, w); sfx('pickup', 0.7); }
+}
+// Schussbild senden: u8 Typ 3 · u8 Schütze · u8 Waffe · u8 Anzahl · je Kugel 3×int16 Endpunkt (cm) + u8 Material
+function netShotOut(f, ends) {
+  const A = arena, O = A.online;
+  if (!net) return;
+  const buf = new ArrayBuffer(4 + ends.length * 7), dv = new DataView(buf);
+  dv.setUint8(0, 3); dv.setUint8(1, f.netId); dv.setUint8(2, Math.max(0, W_ORDER.indexOf(f.cur))); dv.setUint8(3, ends.length);
+  ends.forEach((e, i) => {
+    const o = 4 + i * 7;
+    dv.setInt16(o, i16(e[0] * 100), true); dv.setInt16(o + 2, i16(e[1] * 100), true); dv.setInt16(o + 4, i16(e[2] * 100), true);
+    dv.setUint8(o + 6, e[3] < 0 ? 4 : e[3]);
+  });
+  if (O.host) { for (const p of net.peers.values()) if (p.open) netSendBin(p, buf); }
+  else if (f === A.me) { const p = net.peers.get(net.hostUid); if (p && p.open) netSendBin(p, buf); }
+}
+function netOnShot(peer, buf, dv) {
+  const A = arena, O = A.online, n = dv.getUint8(3);
+  if (n < 1 || n > 16 || buf.byteLength !== 4 + n * 7) return;
+  let f;
+  if (O.host) {
+    f = O.byUid[peer.uid];
+    if (!f || !f.alive) return;
+    // höchstens ~12 Schüsse pro Sekunde annehmen (schnellste Waffe ≈ 10,5) – Spam wird nicht vervielfacht
+    const now = performance.now();
+    f.netShotTok = Math.min(6, (f.netShotTok ?? 6) + (now - (f.netShotTokT || now)) * 0.012);
+    f.netShotTokT = now;
+    if (f.netShotTok < 1) return;
+    f.netShotTok -= 1;
+    // an alle anderen weiterreichen – mit der Nummer, die der Host dem Absender zugeteilt hat
+    dv.setUint8(1, f.netId);
+    for (const p of net.peers.values()) if (p !== peer && p.open) netSendBin(p, buf);
+  } else {
+    if (peer.uid !== net.hostUid) return;
+    f = O.byId[dv.getUint8(1)];
+    if (!f || f === A.me) return;
+  }
+  const W = WEAPONS[W_ORDER[dv.getUint8(2)]] || WEAPONS[f.cur];
+  f.kick = 1; f.flashT = 0.05; f.lastShotT = A.time; f.protect = 0;
+  f.mflash.getWorldPosition(_sM);
+  for (let i = 0; i < n; i++) {
+    const o = 4 + i * 7;
+    _shotP.set(dv.getInt16(o, true) / 100, dv.getInt16(o + 2, true) / 100, dv.getInt16(o + 4, true) / 100);
+    arenaTracer(_sM, _shotP, W.scope ? 0.05 : 0.035, W.scope ? 0.16 : 0.08);
+    arenaImpact(_shotP, SHOT_KINDS[dv.getUint8(o + 6)] || 'leaf');
+  }
+  sfxAt(W.snd, f.pos, 0.85);
+}
+// Figur eines anderen Geräts wieder ins Spiel holen
+function netRevive(f) {
+  const A = arena;
+  f.alive = true; f.hp = AR.HP; f.protect = AR.PROTECT; f.deadT = 0; f.lastHurt = -99; f.flash = 0; f.netHurtT = 0;
+  if (A.opts.weapons !== 'all') for (const id of W_ORDER) if (id !== 'pistol') f.has[id] = false;
+  f.rig.root.rotation.set(0, f.aimYaw + Math.PI, 0);
+  f.rig.root.visible = true; f.pivot.visible = true;
+}
+// Endstand vom Host übernehmen, damit die Tabelle auf allen Geräten gleich ist
+function netApplyFinal(m) {
+  const A = arena, O = A.online, n = v => Number.isInteger(v) && v >= 0 && v < 100000;
+  if (Array.isArray(m.k)) for (const e of m.k) {
+    const f = Array.isArray(e) && Number.isInteger(e[0]) ? O.byId[e[0]] : null;
+    if (f && n(e[1]) && n(e[2])) { f.kills = e[1]; f.deaths = e[2]; }
+  }
+  if (A.tdm && Array.isArray(m.s) && m.s.length === 2 && n(m.s[0]) && n(m.s[1])) A.teamScore = O.swap ? [m.s[1], m.s[0]] : [m.s[0], m.s[1]];
+}
+// Positionen nur innerhalb der Arena zulassen
+function netSane(s) {
+  const e = arEdge(s.x, s.z);
+  if (e > AR.HALF + 0.5) { const k = (AR.HALF + 0.5) / e; s.x *= k; s.z *= k; }
+  s.y = clamp(s.y, -5, 60);
+  return s;
+}
+function netPush(f, sendT, s) {
+  // ungeordneter Kanal: ältere oder doppelte Pakete verwerfen
+  if (f.netLast >= 0 && ((sendT - f.netLast) | 0) <= 0) return;
+  f.netLast = sendT;
+  // Uhr des Senders auf die eigene umrechnen (kleinster gemessener Abstand = schnellstes Paket)
+  const off = performance.now() - sendT;
+  if (f.netOff == null || off < f.netOff || Math.abs(off - f.netOff) > 2000) f.netOff = off;
+  else f.netOff += (off - f.netOff) * 0.01;
+  s.t = sendT + f.netOff;
+  f.netBuf.push(s);
+  if (f.netBuf.length > 24) f.netBuf.shift();
+}
+// Figur eines anderen Geräts: zwischen zwei empfangenen Ständen überblenden (≈110 ms in der Vergangenheit)
+function netRemoteUpdate(f, dt) {
+  const A = arena;
+  f.flash = Math.max(0, f.flash - dt); f.flinch = Math.max(0, f.flinch - dt); f.flashT -= dt;
+  f.kick = damp(f.kick, 0, 14, dt);
+  f.protect = Math.max(0, f.protect - dt);
+  if (!f.alive) f.deadT += dt;
+  else if (A.online.host && A.opts.health === 'regen' && f.hp < AR.HP && A.time - f.lastHurt > 4) f.hp = Math.min(AR.HP, f.hp + 22 * dt);
+  const B = f.netBuf;
+  if (!B.length) return;
+  const rt = performance.now() - NET_DELAY;
+  while (B.length > 2 && B[1].t <= rt) B.shift();
+  const a = B[0], b = B.length > 1 ? B[1] : B[0];
+  let x, y, z, yaw, pitch, cur;
+  const k = b !== a ? (rt - a.t) / Math.max(1, b.t - a.t) : 1;
+  if (k <= 1) {
+    let q = Math.max(0, k);
+    if ((a.fl ^ b.fl) & 128) q = q < 0.5 ? 0 : 1; // Tod/Wiederbelebung: nicht quer über die Karte gleiten
+    x = a.x + (b.x - a.x) * q; y = a.y + (b.y - a.y) * q; z = a.z + (b.z - a.z) * q;
+    yaw = a.yaw + Math.atan2(Math.sin(b.yaw - a.yaw), Math.cos(b.yaw - a.yaw)) * q;
+    pitch = a.pitch + (b.pitch - a.pitch) * q;
+    cur = q < 0.5 ? a : b;
+  } else {
+    // Paket fehlt: kurz mit dem letzten Tempo weiterrechnen (max. 0,2 s)
+    const ex = Math.min(0.2, Math.max(0, rt - b.t) / 1000);
+    x = b.x + b.vx * ex; y = b.y + Math.max(0, b.vy) * ex; z = b.z + b.vz * ex;
+    yaw = b.yaw; pitch = b.pitch; cur = b;
+  }
+  if (!f.alive) {
+    // Die Figur bleibt liegen, bis ihr Gerät (bzw. der Host) sie wieder lebend meldet
+    if (!(cur.fl & 128) || f.deadT < 1) return;
+    f.aimYaw = yaw;
+    netRevive(f);
+  }
+  f.pos.set(x, Math.max(y, arenaH(x, z) - 0.05), z);
+  f.vel.set(cur.vx, cur.vy, cur.vz);
+  f.aimYaw = yaw; f.aimPitch = pitch;
+  const fl = cur.fl;
+  f.crouch = fl & 1 ? 1 : 0; f.sliding = fl & 2 ? 1 : 0; f.grounded = !!(fl & 4); f.sprinting = !!(fl & 8); f.dashT = fl & 16 ? 0.1 : 0;
+  f.crouchVis = damp(f.crouchVis, f.crouch, 12, dt);
+  f.ads = damp(f.ads, fl & 32 ? 1 : 0, 12, dt);
+  if (fl & 64) { if (f.reloadT <= 0) f.reloadT = f.reloadMax = WEAPONS[f.cur].reload; f.reloadT = Math.max(0.01, f.reloadT - dt); } else f.reloadT = 0;
+  const wid = W_ORDER[cur.w];
+  if (wid && wid !== f.cur) { f.cur = wid; f.has[wid] = true; arenaShowGun(f); }
+}
+// Spieler hat das Match/den Raum verlassen
+function netRemoveFighter(f) {
+  const A = arena;
+  if (!f || !A || f === A.me) return;
+  const i = A.fighters.indexOf(f);
+  if (i < 0) return;
+  A.fighters.splice(i, 1);
+  f.rig.root.visible = false;
+  if (f.rig.root.parent) f.rig.root.parent.remove(f.rig.root);
+  if (f.tag) f.tag.remove();
+  delete A.online.byId[f.netId];
+  if (f.uid) delete A.online.byUid[f.uid];
+  if (A.online.host) netBroadcast({ t: 'leave', id: f.netId });
+  toast(`${esc(f.name)} hat das Match verlassen`, '', 1600);
+}
+
+// ---------- Matchstart ----------
+function netStartMatch() {
+  const N = net;
+  if (!N || !N.host) return;
+  const S = validArenaSettings(netSettings());
+  const uids = Object.keys(N.players).filter(u => u === fb.uid || (N.peers.get(u) && N.peers.get(u).open))
+    .sort((a, b) => (a === fb.uid ? -1 : b === fb.uid ? 1 : N.players[a].joined - N.players[b].joined));
+  const roster = [], cols = [...FIGHTER_COLS].sort(() => Math.random() - 0.5);
+  uids.forEach(uid => roster.push({
+    id: roster.length, uid, name: N.players[uid].name, bot: false, color: cols[roster.length % cols.length],
+    outfit: uid === fb.uid ? settings.outfit : (N.peers.get(uid).outfit || DEFAULT_OUTFIT)
+  }));
+  const taken = new Set(roster.map(r => r.name)), bn = BOT_NAMES.filter(n => !taken.has(n)).sort(() => Math.random() - 0.5);
+  for (let i = 0; i < S.bots; i++) roster.push({ id: roster.length, uid: null, name: bn[i % bn.length], bot: true, color: cols[roster.length % cols.length], outfit: randomOutfit(Math.random) });
+  // Teams: Menschen abwechselnd, Bots füllen das kleinere Team auf · Jeder gegen jeden: jeder sein eigenes „Team“
+  if (S.mode === 'tdm') {
+    const cnt = [0, 0];
+    roster.forEach((r, i) => { r.team = !r.bot ? (i % 2) : (cnt[0] <= cnt[1] ? 0 : 1); cnt[r.team]++; });
+  } else roster.forEach(r => { r.team = r.id; });
+  const seed = (Math.random() * 2147483647) | 0;
+  fb.set(fbRef(`rooms/${N.code}/meta/state`), 'playing').catch(() => {});
+  for (const p of N.peers.values()) {
+    const me = roster.find(r => r.uid === p.uid);
+    if (p.open && me) netSend(p, { t: 'start', v: NET_VER, settings: S, roster, seed, you: me.id });
+  }
+  netBeginMatch({ host: true, myId: 0, settings: S, roster, seed });
+}
+// Startnachricht des Hosts prüfen – nichts davon wird ungeprüft übernommen
+function netCheckStart(m) {
+  if (m.v !== NET_VER || !Array.isArray(m.roster) || m.roster.length < 1 || m.roster.length > 16) return null;
+  const ids = new Set(), roster = [];
+  for (const r of m.roster) {
+    if (!r || typeof r !== 'object' || !Number.isInteger(r.id) || r.id < 0 || r.id > 31 || ids.has(r.id)) return null;
+    ids.add(r.id);
+    roster.push({
+      id: r.id, uid: typeof r.uid === 'string' ? r.uid.slice(0, 64) : null, name: cleanName(r.name) || 'Spieler', bot: r.bot === true,
+      outfit: validOutfit(r.outfit), color: (Number(r.color) >>> 0) & 0xffffff, team: Number.isInteger(r.team) ? clamp(r.team, 0, 31) : 0
+    });
+  }
+  if (!Number.isInteger(m.you) || !ids.has(m.you)) return null;
+  const S = validArenaSettings(m.settings);
+  // Eigenes Team ist immer Blau (0): bei Bedarf die Teams auf diesem Gerät tauschen
+  const swap = S.mode === 'tdm' && roster.find(r => r.id === m.you).team === 1;
+  if (swap) for (const r of roster) r.team = r.team === 1 ? 0 : r.team === 0 ? 1 : r.team;
+  return { host: false, myId: m.you, settings: S, roster, seed: Number.isInteger(m.seed) ? m.seed : 1, swap };
+}
+function netBeginMatch(on) {
+  if (!net) return;
+  if (!net.host) netSetReady(false); // nach der Runde muss man sich neu bereit melden
+  startArena(on);
+}
+// Nach dem Match zurück in die Lobby (Raum bleibt bestehen)
+function netBackToLobby() {
+  if (arena) arena.keepRoom = true;
+  toMenu();
+  setTab('arena');
+  if (net && net.host) fb.set(fbRef(`rooms/${net.code}/meta/state`), 'lobby').catch(() => {});
+}
+// Jede Sekunde: Ping messen, Host verteilt die Werte, hängende Verbindungen erkennen
+setInterval(() => {
+  if (!net) return;
+  const now = performance.now();
+  for (const p of net.peers.values()) {
+    if (p.open) netSend(p, { t: 'ping', ts: now });
+    else if (!p.failed && now - p.t0 > 20000) p.failed = true;
+  }
+  if (net.host) {
+    const pm = {};
+    for (const p of net.peers.values()) if (p.open && p.ping != null) pm[p.uid] = p.ping;
+    for (const p of net.peers.values()) netSend(p, { t: 'pings', p: pm });
+  }
+  if (!$('page-arena').hidden) renderOnline();
+}, 1000);
+
+async function netLeave() {
+  const N = net;
+  if (!N) return;
+  net = null;
+  for (const u of N.unsubs) try { u(); } catch (e) {}
+  for (const p of N.peers.values()) try { p.pc.close(); } catch (e) {}
+  renderOnline();
+  try {
+    if (N.host) {
+      await fb.onDisconnect(fbRef(`rooms/${N.code}`)).cancel();
+      await fb.remove(fbRef(`rooms/${N.code}`));
+    } else {
+      const meRef = fbRef(`rooms/${N.code}/players/${fb.uid}`), sig = fbRef(`rooms/${N.code}/signal/${fb.uid}`);
+      await fb.onDisconnect(meRef).cancel(); await fb.onDisconnect(sig).cancel();
+      await fb.remove(meRef); await fb.remove(sig);
+    }
+  } catch (e) {}
+}
+function netGone(msg) {
+  if (!net) return;
+  netLeave();
+  netErr = msg;
+  // mitten im Match: zurück in den Arena-Reiter
+  if (arena && arena.online) { arena.keepRoom = true; toMenu(); setTab('arena'); toast('Online-Match beendet', msg, 3000); }
+  renderOnline();
+}
+// Läuft der Tab im Hintergrund, pausiert der Browser die Bildschleife – online muss das Match aber weiterlaufen
+let arenaTickAt = 0;
+setInterval(() => {
+  const now = performance.now();
+  if (arena && arena.online && now - arenaTickAt > 250) { updateArena(Math.min(0.1, (now - arenaTickAt) / 1000)); arenaTickAt = now; }
+}, 100);
+function netSetReady(v) {
+  if (net && !net.host) fb.set(fbRef(`rooms/${net.code}/players/${fb.uid}/ready`), !!v).catch(() => {});
+}
+function netSettingsText(s) {
+  if (!s || typeof s !== 'object') return '…';
+  const M = { ffa: 'Jeder gegen jeden', tdm: 'Team-Deathmatch' }, D = { easy: 'Leicht', medium: 'Mittel', hard: 'Schwer' };
+  const W = { all: 'Alle Waffen von Anfang an', chests: 'Waffen aus Truhen', ground: 'Waffen vom Boden' }, L = { short: 'Kurz', normal: 'Normal', long: 'Lang' };
+  const moves = [s.sprint !== false && 'Sprinten', s.dash !== false && 'Dash', s.slide !== false && 'Rutschen'].filter(Boolean).join(', ') || 'nur Laufen';
+  return `${M[s.mode] || '?'} · ${clamp(s.bots | 0, 0, 9)} Bots (${D[s.diff] || '?'}) · ${W[s.weapons] || '?'} · ${s.health === 'medkit' ? 'Medkits' : 'Regeneration'} · Länge ${L[s.length] || '?'} · ${moves}`;
+}
+
+// ---------- Anzeige im Arena-Reiter ----------
+function renderOnline() {
+  const box = $('onlineBox');
+  if (!box) return;
+  const N = net;
+  // Bots-Regler hängt davon ab, ob man in einem Raum ist (online sind 0 Bots erlaubt)
+  if (box.dataset.inRoom !== String(!!N)) { box.dataset.inRoom = String(!!N); if (!$('page-arena').hidden) { renderArenaSetup(); return; } }
+  $('arenaSetup').hidden = !!(N && !N.host);
+  $('btnArenaStart').hidden = !!N;
+  box.innerHTML = '';
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  const card = el('div', 'on-card');
+  box.append(card);
+  if (!N) {
+    card.append(el('div', 'on-title', '🌐 Online mit Freunden'));
+    const f = el('label', 'on-field');
+    const ni = el('input');
+    Object.assign(ni, { maxLength: 16, placeholder: 'Dein Spielername', value: settings.playerName, autocomplete: 'off', spellcheck: false });
+    const keepName = () => { settings.playerName = cleanName(ni.value); ni.value = settings.playerName; saveSettings(); };
+    ni.addEventListener('change', keepName);
+    f.append(el('span', null, 'Name'), ni);
+    card.append(f);
+    const row = el('div', 'on-row');
+    const bc = el('button', 'btn primary', netBusy ? 'Bitte warten …' : '＋ Raum erstellen');
+    bc.disabled = netBusy;
+    bc.addEventListener('click', () => { keepName(); netCreate(); });
+    const ci = el('input', 'on-code');
+    Object.assign(ci, { maxLength: 6, placeholder: 'CODE', value: netPrefill, autocomplete: 'off', spellcheck: false });
+    ci.setAttribute('autocapitalize', 'characters');
+    ci.addEventListener('input', () => { ci.value = ci.value.toUpperCase().replace(/[^A-Z0-9]/g, ''); netPrefill = ci.value; });
+    const bj = el('button', 'btn', 'Beitreten');
+    bj.disabled = netBusy;
+    bj.addEventListener('click', () => { keepName(); netJoin(ci.value); });
+    ci.addEventListener('keydown', e => { if (e.key === 'Enter') bj.click(); });
+    row.append(bc, ci, bj);
+    card.append(row);
+    if (netErr) card.append(el('div', 'on-err', netErr));
+    card.append(el('div', 'on-hint', `Bis zu ${NET_MAX} Spieler · Raum erstellen und den Code an deine Freunde schicken`));
+    return;
+  }
+  // Lobby
+  const t = el('div', 'on-title', '🌐 Online-Lobby');
+  t.append(el('span', 'tag', N.host ? 'Du bist Host' : 'Mitspieler'));
+  card.append(t);
+  const cb = el('div', 'on-codebox');
+  cb.append(el('small', null, 'Code'), el('b', null, N.code));
+  const cp = el('button', null, '📋 Link kopieren');
+  cp.addEventListener('click', () => {
+    const link = `${location.origin}${location.pathname}#join=${N.code}`;
+    (navigator.clipboard ? navigator.clipboard.writeText(link) : Promise.reject()).then(() => toast('Link kopiert', 'Schick ihn deinen Freunden', 1500), () => toast('Code: ' + N.code, '', 2000));
+  });
+  cb.append(cp);
+  card.append(cb);
+  // Verbindungszustand
+  const peerState = p => !p ? 'wait' : p.open ? 'ok' : p.failed ? 'bad' : 'wait';
+  if (!N.host) {
+    const hp = N.peers.get(N.hostUid), st = peerState(hp);
+    card.append(el('div', 'on-status ' + st, st === 'ok' ? `✓ Direkt mit dem Host verbunden${hp.ping != null ? ` · ${hp.ping} ms` : ''}`
+      : st === 'bad' ? '✗ Keine direkte Verbindung zum Host möglich – versucht es im selben WLAN oder ohne Hotspot.' : 'Verbinde mit dem Host …'));
+  }
+  // Spielerliste
+  const list = el('div', 'on-players');
+  const ids = Object.keys(N.players).sort((a, b) => (a === N.hostUid ? -1 : b === N.hostUid ? 1 : N.players[a].joined - N.players[b].joined));
+  let allReady = true, allConn = true;
+  for (const uid of ids) {
+    const p = N.players[uid], isHost = uid === N.hostUid, isMe = uid === fb.uid;
+    const row = el('div', 'on-p' + (isMe ? ' me' : ''));
+    const nm = el('span', 'nm', (isHost ? '👑 ' : '') + p.name);
+    if (isMe) nm.append(el('small', null, '(Du)'));
+    // Ping/Verbindung je Spieler
+    let pg = '', bad = false;
+    if (isHost) pg = 'Host';
+    else if (N.host) {
+      const pr = N.peers.get(uid), st = peerState(pr);
+      pg = st === 'ok' ? (pr.ping != null ? `${pr.ping} ms` : '✓') : st === 'bad' ? '✗ getrennt' : 'verbindet …';
+      bad = st === 'bad';
+      if (st !== 'ok') allConn = false;
+    } else {
+      const v = isMe ? (N.peers.get(N.hostUid) || {}).ping : N.pings[uid];
+      pg = v != null ? `${v} ms` : '…';
+    }
+    if (!p.ready && !isHost) allReady = false;
+    row.append(nm, el('span', 'rd' + (p.ready || isHost ? ' ok' : ''), isHost ? '' : p.ready ? '✓ Bereit' : 'wartet …'), el('span', 'pg' + (bad ? ' bad' : ''), pg));
+    list.append(row);
+  }
+  for (let i = ids.length; i < NET_MAX; i++) list.append(el('div', 'on-p free', 'Freier Platz'));
+  card.append(list);
+  if (!N.host) {
+    const s = el('div', 'on-sum');
+    s.append(el('b', null, 'Einstellungen vom Host'), document.createTextNode(netSettingsText(N.meta && N.meta.settings)));
+    card.append(s);
+  }
+  const row = el('div', 'on-row');
+  if (N.host) {
+    const others = ids.length - 1;
+    const bs = el('button', 'btn primary', '⚔ Match starten');
+    bs.disabled = !(allReady && allConn);
+    bs.addEventListener('click', netStartMatch);
+    row.append(bs);
+    card.append(el('div', 'on-hint', others === 0 ? 'Warte auf Mitspieler – schick ihnen den Code.' : !allConn ? 'Warte, bis alle verbunden sind …' : !allReady ? 'Warte, bis alle bereit sind …' : 'Alle bereit!'));
+    card.append(el('div', 'on-hint', 'Du stellst unten die Arena-Regeln für alle ein.'));
+  } else {
+    const me = N.players[fb.uid], ready = !!(me && me.ready);
+    const br = el('button', 'btn' + (ready ? '' : ' primary'), ready ? '✓ Bereit – zurücknehmen' : 'Ich bin bereit');
+    br.addEventListener('click', () => netSetReady(!ready));
+    row.append(br);
+  }
+  const bl = el('button', 'btn', N.host ? 'Raum schließen' : 'Verlassen');
+  bl.addEventListener('click', () => { netErr = ''; netLeave(); });
+  row.append(bl);
+  card.append(row);
+}
 
 // =====================================================================
 //  Spielzustände & Menüs
@@ -9423,7 +10432,72 @@ function renderCustomize() {
     b.addEventListener('click', () => setOutfit(custSlot, it.id, i));
     sw.append(b);
   });
+  renderSavedOutfits();
 }
+// Meine Outfits: leeren Platz antippen = aktuelles Outfit speichern, vollen Platz antippen = anziehen
+let ofitAsk = -1, ofitAskTimer = 0;
+const sameOutfit = (a, b) => SLOTS.every(s => a[s.id][0] === b[s.id][0] && a[s.id][1] === b[s.id][1]);
+function renderSavedOutfits() {
+  const box = $('ofits');
+  box.innerHTML = '';
+  settings.savedOutfits.forEach((o, i) => {
+    const b = document.createElement('button');
+    if (!o) {
+      b.className = 'ofit empty';
+      b.textContent = '+';
+      b.title = 'Aktuelles Outfit hier speichern';
+      b.addEventListener('click', () => saveOutfitTo(i));
+    } else {
+      const head = findItem('head', o.head[0]), top = findItem('top', o.top[0]);
+      const col = s => { const it = findItem(s, o[s][0]); return hexCss(it.colors[o[s][1]] ?? it.colors[0]); };
+      b.className = 'ofit' + (sameOutfit(o, settings.outfit) ? ' on' : '') + (ofitAsk === i ? ' ask' : '');
+      b.innerHTML = `<span class="num">${i + 1}</span><span class="ic">${head.id !== 'none' ? head.icon : top.icon}</span>
+        <span class="dots"><i style="background:${col('top')}"></i><i style="background:${col('legs')}"></i><i style="background:${col('hair')}"></i></span>`;
+      b.title = `Outfit ${i + 1} anziehen`;
+      b.addEventListener('click', () => {
+        if (ofitAsk === i) return deleteOutfit(i);
+        ofitAsk = -1;
+        settings.outfit = validOutfit(o);
+        saveSettings(); applyOutfit(); renderCustomize();
+      });
+      const del = document.createElement('span');
+      del.className = 'del'; del.textContent = '✕'; del.title = 'Outfit löschen';
+      del.addEventListener('click', e => {
+        e.stopPropagation();
+        if (ofitAsk === i) return deleteOutfit(i);
+        // Erst nachfragen: nochmal tippen löscht wirklich
+        ofitAsk = i; clearTimeout(ofitAskTimer);
+        ofitAskTimer = setTimeout(() => { ofitAsk = -1; renderSavedOutfits(); }, 3000);
+        renderSavedOutfits();
+      });
+      b.append(del);
+    }
+    box.append(b);
+  });
+  const full = settings.savedOutfits.every(Boolean), saved = settings.savedOutfits.some(o => o && sameOutfit(o, settings.outfit));
+  const sb = $('btnSaveOutfit');
+  sb.textContent = saved ? '✓ Gespeichert' : '💾 Speichern';
+  sb.style.opacity = saved || full ? 0.5 : 1;
+}
+function saveOutfitTo(i) {
+  ofitAsk = -1;
+  settings.savedOutfits[i] = validOutfit(settings.outfit);
+  saveSettings(); renderSavedOutfits();
+  toast('Outfit gespeichert', `Platz ${i + 1}`, 1300);
+}
+function deleteOutfit(i) {
+  ofitAsk = -1; clearTimeout(ofitAskTimer);
+  settings.savedOutfits[i] = null;
+  saveSettings(); renderSavedOutfits();
+}
+$('btnSaveOutfit').addEventListener('click', () => {
+  const list = settings.savedOutfits;
+  const have = list.findIndex(o => o && sameOutfit(o, settings.outfit));
+  if (have >= 0) return toast('Schon gespeichert', `Dieses Outfit liegt auf Platz ${have + 1}`, 1600);
+  const free = list.indexOf(null);
+  if (free < 0) return toast('Alle Plätze belegt', 'Lösche zuerst ein Outfit mit ✕', 1800);
+  saveOutfitTo(free);
+});
 function setOutfit(slot, id, ci) {
   settings.outfit[slot] = [id, ci];
   saveSettings();
@@ -9758,7 +10832,8 @@ function frame(now) {
 
   if (arena) {
     // Waffen-Modus: eigene Schleife (Kämpfer, Bots, Kamera, HUD)
-    if (state === 'playing' || state === 'finished') updateArena(dt);
+    // online läuft das Match auch im Pausen-/Einstellungsmenü weiter (die anderen spielen ja weiter)
+    if (state === 'playing' || state === 'finished' || arena.online) { updateArena(dt); arenaTickAt = now; }
     if (state !== 'paused') { updateArenaView(dt); updateParticles(dt); }
     if (useBloom) composer.render(dt);
     else renderer.render(scene, camera);
@@ -9813,7 +10888,108 @@ showScreen('menu');
 if (validHash && location.hash.includes('play')) startLevel(hashLevel - 1);
 if (location.hash.includes('settings')) openSettings();
 const hashTab = new URLSearchParams(location.hash.slice(1)).get('tab');
+// Test: gespeicherte Outfits vorbelegen (#tab=custom&ofittest)
+if (location.hash.includes('ofittest')) {
+  settings.savedOutfits[0] = validOutfit(settings.outfit);
+  settings.savedOutfits[1] = randomOutfit(Math.random); settings.savedOutfits[3] = randomOutfit(Math.random);
+  ofitAsk = 3;
+  renderCustomize();
+}
+// Einladungs-Link (#join=CODE): Arena-Reiter öffnen und Code eintragen – beitreten muss man selbst
+{
+  const jc = String(new URLSearchParams(location.hash.slice(1)).get('join') || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6);
+  if (jc) { netPrefill = jc; setTab('arena'); }
+}
 if (['start', 'maps', 'arena', 'custom', 'shop', 'options'].includes(hashTab)) setTab(hashTab);
+// Online-Test: #tab=arena&netauto=create&netcode=TESTAB bzw. netauto=join
+{
+  const hp = new URLSearchParams(location.hash.slice(1)), na = hp.get('netauto'), nc = hp.get('netcode');
+  // Test-Helfer nur lokal (Datei vom PC geöffnet) – auf der Website sind sie aus
+  if (na && location.protocol === 'file:') {
+    if (!settings.playerName) settings.playerName = na === 'create' ? 'Testhost' : 'Testgast';
+    if (hp.has('netbots')) settings.arena.bots = clamp(parseInt(hp.get('netbots')) || 0, 0, 9);
+    if (hp.has('netmode')) settings.arena.mode = hp.get('netmode') === 'tdm' ? 'tdm' : 'ffa';
+    if (hp.has('netweap')) settings.arena.weapons = hp.get('netweap');
+    let fbState = 'lädt';
+    const errs = [];
+    addEventListener('error', e => { if (errs.length < 5) errs.push(String(e.message).slice(0, 200)); });
+    fbInit().then(() => { fbState = 'ok ' + fb.uid.slice(0, 6); }, e => { fbState = 'FEHLER ' + (e.code || e.message); });
+    window.__netdbg = () => ({ errs, fb: fbState, busy: netBusy, err: netErr, code: net && net.code, host: net && net.host,
+      players: net ? Object.values(net.players).map(p => `${p.name}${p.ready ? '✓' : ''}`) : [],
+      peers: net ? [...net.peers.values()].map(p => `${p.open ? 'open' : p.failed ? 'failed' : 'wait'}/${p.pc.connectionState}/${p.ping}ms`) : [],
+      match: arena && arena.online ? { state, t: +arena.time.toFixed(1), score: arena.teamScore.join(':'),
+        taken: arena.pickups.map((p, i) => p.ready ? '' : i + p.kind).filter(Boolean).join(','), fighters: arena.fighters.map(f => `${f.netId}:${f.name}${f === arena.me ? '*' : ''}${f.remote ? 'R' : ''}@${f.pos.x.toFixed(1)},${f.pos.z.toFixed(1)} hp${Math.round(f.hp)}${f.alive ? '' : '†'} ${f.kills}/${f.deaths}`) } : null });
+    // Aufsammel-Test: Gast springt zur nächsten Truhe/Waffe und nimmt sie
+    window.__pickTest = () => new Promise(res => {
+      const A = arena;
+      window.__stopWalk = true; keys.delete('KeyW');
+      const taken = () => 'genommen=[' + A.pickups.map((p, i) => p.ready ? '' : i + p.kind).filter(Boolean).join(',') + ']';
+      if (!A || !A.online) return res('kein Match');
+      if (A.online.host) return setTimeout(() => res('host ' + taken()), 3000);
+      const i = A.pickups.findIndex(p => p.ready && p.kind !== 'med'), p = A.pickups[i];
+      if (!p) return res('nichts da');
+      A.me.pos.set(p.x + 0.6, p.y + 0.05, p.z);
+      if (p.kind === 'chest') setTimeout(() => arenaUse(A.me), 300);
+      setTimeout(() => res(`gast nimmt ${i} ${p.kind} → waffen=${W_ORDER.filter(w => A.me.has[w]).join(',')} ${taken()}`), 2500);
+    });
+    // Schuss-Test: Gast stellt sich vor den Host und schießt n-mal auf dessen Oberkörper
+    window.__shootTest = (n = 10) => new Promise(res => {
+      const A = arena;
+      if (!A || !A.online || (A.online.host ? !hp.has('hostshoots') : hp.has('hostshoots'))) return res('schießt nicht');
+      window.__stopWalk = true; keys.delete('KeyW');
+      const h = A.fighters.find(f => f !== A.me && !f.isBot);
+      A.me.pos.set(h.pos.x - Math.sin(h.aimYaw) * 7, 0, h.pos.z - Math.cos(h.aimYaw) * 7);
+      A.me.pos.y = arenaH(A.me.pos.x, A.me.pos.z) + 0.3;
+      let i = 0, hits0 = A.stats.hits;
+      setTimeout(() => {
+        const iv = setInterval(() => {
+          if (i++ >= n) { clearInterval(iv); setTimeout(() => res(`schüsse=${n} treffer=${A.stats.hits - hits0}`), 1200); return; }
+          if (!h.alive || !A.me.alive) return;
+          const st = A.me.ammo[A.me.cur]; st.mag = Math.max(st.mag, 1); A.me.reloadT = 0;
+          _aT.set(h.pos.x, h.pos.y + 1.15, h.pos.z);
+          A.camFwd.copy(_aT).sub(camera.position).normalize();
+          arenaShoot(A.me);
+        }, 220);
+      }, 800);
+    });
+    // Host startet automatisch, sobald alle verbunden & bereit sind; Gast läuft vorwärts
+    if (hp.has('autostart')) {
+      const iv = setInterval(() => {
+        if (!net || !net.host || arena) return;
+        const ps = Object.keys(net.players);
+        if (ps.length >= 2 && ps.every(u => u === fb.uid || (net.players[u].ready && net.peers.get(u) && net.peers.get(u).open))) { clearInterval(iv); netStartMatch(); }
+      }, 500);
+    }
+    if (hp.has('walk')) setInterval(() => { if (arena && arena.online && !window.__stopWalk) { keys.add('KeyW'); cam.yaw += 0.02; } }, 100);
+    // Match-Ende testen: Host setzt die Zeit kurz vors Ende, danach gehen beide zurück in die Lobby
+    window.__endTest = () => new Promise(res => {
+      if (arena && arena.online && arena.online.host) arena.time = arena.timeLimit - 0.5;
+      setTimeout(() => {
+        const s1 = state;
+        if (arena && arena.online) netBackToLobby();
+        setTimeout(() => res(`nachEnde=${s1} jetzt=${state} raum=${net ? net.code : '-'} lobbyKarte=${!!document.querySelector('#onlineBox .on-codebox')}`), 1500);
+      }, 3500);
+    });
+    window.__room = () => net ? fb.get(fbRef(`rooms/${net.code}`)).then(s => JSON.stringify(s.val())) : Promise.resolve('kein Raum');
+    // Kamera auf den anderen Menschen richten (für Test-Screenshots)
+    window.__look = () => new Promise(res => {
+      window.__stopWalk = true; keys.delete('KeyW');
+      // Gast stellt sich 6 m vor den Host
+      if (hp.has('near') && arena && arena.online && !arena.online.host) {
+        const h = arena.online.byId[0];
+        arena.me.pos.set(h.pos.x - Math.sin(h.aimYaw) * 6, 0, h.pos.z - Math.cos(h.aimYaw) * 6);
+        arena.me.pos.y = arenaH(arena.me.pos.x, arena.me.pos.z) + 0.5;
+      }
+      const iv = setInterval(() => {
+        const o = arena && arena.fighters.find(f => f !== arena.me && !f.isBot);
+        if (o) { cam.yaw = Math.atan2(-(o.pos.x - arena.me.pos.x), -(o.pos.z - arena.me.pos.z)); cam.pitch = 0.08; }
+      }, 30);
+      setTimeout(() => { clearInterval(iv); res('ok'); }, 2500);
+    });
+    if (na === 'create') netCreate(nc && /^[A-Z0-9]{6}$/.test(nc) ? nc : undefined);
+    else if (na === 'join') netJoin(nc).then(() => { if (hp.has('ready')) setTimeout(() => netSetReady(true), 1500); });
+  }
+}
 const hashFinish = parseFloat(new URLSearchParams(location.hash.slice(1)).get('finish'));
 if (validHash && hashFinish > 0) { startLevel(hashLevel - 1); time = hashFinish; finishLevel(); }
 if (validHash && location.hash.includes('erupt') && LEVELS[hashLevel - 1].finale) {
