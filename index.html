@@ -517,8 +517,8 @@
   .os-btns { display: flex; gap: calc(.8 * var(--u)); margin-top: calc(.4 * var(--u)); }
   .os-btns .os-go { flex: 1; font-size: calc(2.2 * var(--u)); padding: calc(.8 * var(--u)) calc(1.4 * var(--u)); border-radius: calc(1.3 * var(--u)); box-shadow: 0 calc(.55 * var(--u)) 0 var(--navy); background: var(--yel); }
   .os-btns .os-go svg { font-size: calc(1.9 * var(--u)); }
-  .os-btns .os-go.rd { background: var(--grn); color: #fff; }
-  .os-btns .os-go.rd svg { stroke-width: 3.4; }
+  .os-btns .os-go.isready { background: var(--grn); color: #fff; }
+  .os-btns .os-go.isready svg { stroke-width: 3.4; }
   .os-go .pl { fill: currentColor; stroke: none; }
   .os-btns .os-leave { padding: calc(.6 * var(--u)) var(--u); }
   .os-btns .os-leave svg { font-size: calc(2 * var(--u)); }
@@ -1212,7 +1212,7 @@
   </div>
   <div class="hud-btns">
     <div class="wallet small" id="walletHud"></div>
-    <button id="btnSettings" class="icon-btn" aria-label="Einstellungen" title="Einstellungen (O)"><svg class="i"><use href="#i-gear"/></svg></button>
+    <button id="btnSettings" class="icon-btn" aria-label="Einstellungen" title="Einstellungen"><svg class="i"><use href="#i-gear"/></svg></button>
     <button id="btnPause" class="icon-btn" aria-label="Pause" title="Pause (Esc)"><svg class="i"><use href="#i-pause"/></svg></button>
   </div>
 </div>
@@ -1545,7 +1545,6 @@
               <li><kbd>Leertaste</kbd><span>Springen</span></li>
               <li><kbd>Shift</kbd><span>Dash</span></li>
               <li><kbd>R</kbd><span>Zurück zum Checkpoint</span></li>
-              <li><kbd>O</kbd><span>Einstellungen</span></li>
               <li><kbd>Esc</kbd><kbd>P</kbd><span>Pause</span></li>
             </ul>
           </div>
@@ -12330,6 +12329,9 @@ const input = { jumpPressed: false, dashPressed: false };
 let touchJumpHeld = false, touchDashHeld = false, usingTouch = false;
 
 window.addEventListener('keydown', e => {
+  // beim Tippen in ein Textfeld (Name, Raum-Code, Geheimcode) keine Spiel-Tasten auslösen
+  const tg = e.target;
+  if (tg && (tg.tagName === 'TEXTAREA' || (tg.tagName === 'INPUT' && tg.type !== 'range'))) return;
   if (['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.code)) e.preventDefault();
   if (e.repeat) return;
   if (layoutEdit) {
@@ -12337,12 +12339,10 @@ window.addEventListener('keydown', e => {
     return;
   }
   if (state === 'settings') {
-    if (['Escape', 'Enter', 'KeyO'].includes(e.code)) closeSettings();
+    if (['Escape', 'Enter'].includes(e.code)) closeSettings();
     return;
   }
   keys.add(e.code);
-  if (e.code === 'KeyO' && state === 'menu') { setTab('options'); return; }
-  if (e.code === 'KeyO' && (state === 'playing' || state === 'paused')) { openSettings(); return; }
   if (arena && e.code === 'Tab') e.preventDefault();
   if (arena && state === 'playing') { arenaKey(e); return; }
   if (arena && state === 'finished' && e.code === 'Enter') { if (arena.online) netBackToLobby(); else startArena(); return; }
@@ -12441,7 +12441,31 @@ function setTouchMode() {
 }
 document.addEventListener('touchstart', setTouchMode, { passive: true });
 document.addEventListener('touchmove', e => { if (state === 'playing') e.preventDefault(); }, { passive: false });
-document.addEventListener('gesturestart', e => e.preventDefault());
+// Safari (iPad) zoomt trotz „user-scalable=no“ beim Doppeltippen heran – und weil das Spiel das Zwei-Finger-Zoomen
+// blockiert, kam man dann nicht mehr heraus. Darum: 1) Doppeltippen abfangen (ein schneller zweiter Tipp auf einen Knopf zählt trotzdem),
+// 2) Zwei-Finger-Zoom nur blockieren, solange nicht gezoomt ist (herauszoomen geht immer), 3) Zoom automatisch zurücksetzen.
+let lastTapT = 0, lastTapX = 0, lastTapY = 0;
+document.addEventListener('touchend', e => {
+  const t = e.changedTouches[0], now = performance.now(), tg = e.target;
+  if (!t || e.touches.length) return;
+  const dbl = now - lastTapT < 350 && Math.hypot(t.clientX - lastTapX, t.clientY - lastTapY) < 40;
+  lastTapT = now; lastTapX = t.clientX; lastTapY = t.clientY;
+  if (!dbl || (tg.closest && tg.closest('input, textarea, select'))) return;
+  e.preventDefault();
+  const b = tg.closest && tg.closest('button');
+  if (b && !b.disabled && !b.closest('#touchUI')) b.click(); // der zweite Tipp ist ein normaler Klick, nur ohne Zoom
+}, { passive: false });
+document.addEventListener('gesturestart', e => { if (!window.visualViewport || visualViewport.scale <= 1.01) e.preventDefault(); });
+function unzoom() {
+  if (!window.visualViewport || visualViewport.scale <= 1.01) return;
+  // die Viewport-Angabe kurz ändern und wieder setzen: Safari springt dann auf Zoom 1 zurück
+  const m = document.querySelector('meta[name="viewport"]'), c = m.getAttribute('content');
+  m.setAttribute('content', c.replace('maximum-scale=1', 'maximum-scale=1.01'));
+  setTimeout(() => m.setAttribute('content', c), 50);
+}
+if (window.visualViewport) visualViewport.addEventListener('resize', () => setTimeout(unzoom, 400));
+unzoom();
+setTimeout(unzoom, 600);
 
 canvas.addEventListener('touchstart', e => {
   if (state !== 'playing') return;
@@ -15824,12 +15848,13 @@ function netListen() {
     const raw = s.val() || {}, ps = {};
     for (const [uid, p] of Object.entries(raw)) {
       if (!p || typeof p !== 'object') continue;
-      ps[uid] = { name: cleanName(p.name) || 'Spieler', ready: p.ready === true, joined: Number(p.joined) || 0 };
+      ps[uid] = { name: cleanName(p.name) || 'Spieler', ready: p.ready === true, joined: Number(p.joined) || 0, outfit: outfitUnpack(p.o) };
     }
     N.players = ps;
     if (N.host) for (const uid of [...N.peers.keys()]) if (!ps[uid]) netDropPeer(uid);
     if (!N.host && N.joinedOnce && !ps[fb.uid]) return netGone('Du bist nicht mehr im Raum.');
     if (ps[fb.uid]) N.joinedOnce = true;
+    if (ps[fb.uid] && raw[fb.uid].o !== outfitPack(settings.outfit)) netWriteOutfit();
     renderOnline();
   }));
   N.unsubs.push(fb.onValue(fbRef(`rooms/${N.code}/meta`), s => {
@@ -16343,7 +16368,7 @@ function netStartMatch() {
   const roster = [], cols = [...FIGHTER_COLS].sort(() => Math.random() - 0.5);
   uids.forEach(uid => roster.push({
     id: roster.length, uid, name: N.players[uid].name, bot: false, color: cols[roster.length % cols.length],
-    outfit: uid === fb.uid ? settings.outfit : (N.peers.get(uid).outfit || DEFAULT_OUTFIT)
+    outfit: netOutfitOf(uid)
   }));
   const taken = new Set(roster.map(r => r.name)), bn = BOT_NAMES.filter(n => !taken.has(n)).sort(() => Math.random() - 0.5);
   for (let i = 0; i < S.bots; i++) roster.push({ id: roster.length, uid: null, name: bn[i % bn.length], bot: true, color: cols[roster.length % cols.length], outfit: randomOutfit(Math.random) });
@@ -16460,8 +16485,29 @@ function netOnOutfits(o) {
 // Eigenes Outfit geändert → im Raum weitergeben
 function netShareOutfit() {
   if (!net) return;
+  netWriteOutfit();
   if (net.host) netSendOutfits();
   else netToHost({ t: 'hello', outfit: settings.outfit });
+}
+// Zusätzlich steht das Outfit kurz als Text im eigenen Spieler-Eintrag des Raums (z. B. „cap.1,none.0,…“).
+// So sehen es alle auch dann, wenn die direkte Verbindung (WebRTC) im Schul-/Firmen-WLAN nicht klappt.
+// Der Eintrag verschwindet wie immer beim Verlassen; geschrieben wird nur, solange er noch existiert (nie ein Rest auf dem Server).
+const outfitPack = o => SLOTS.map(s => `${o[s.id][0]}.${o[s.id][1]}`).join(',');
+function outfitUnpack(t) {
+  if (typeof t !== 'string' || t.length > 300) return null;
+  const parts = t.split(','), o = {};
+  SLOTS.forEach((s, i) => { const [id, c] = String(parts[i] || '').split('.'); o[s.id] = [id, parseInt(c) || 0]; });
+  return validOutfit(o);
+}
+// (wird aus der Spielerliste aufgerufen, sobald der eigene Eintrag da ist; pro Outfit nur ein Versuch)
+function netWriteOutfit() {
+  const N = net;
+  if (!N || !fb || !N.players[fb.uid]) return;
+  const pack = outfitPack(settings.outfit);
+  if (N.ofSent === pack) return;
+  N.ofSent = pack;
+  fb.runTransaction(fbRef(`rooms/${N.code}/players/${fb.uid}`), cur => (cur && typeof cur === 'object' ? { ...cur, o: pack } : undefined))
+    .catch(() => {}); // z. B. wenn die Datenbank-Regeln das Feld nicht erlauben – dann bleibt es bei der direkten Verbindung
 }
 
 // ---------- Online-Reiter ----------
@@ -16486,8 +16532,9 @@ function netPlayerIds(N = net) {
 function netOutfitOf(uid) {
   if (!net) return DEFAULT_OUTFIT;
   if (uid === fb.uid) return settings.outfit;
-  if (net.host) { const p = net.peers.get(uid); return (p && p.outfit) || DEFAULT_OUTFIT; }
-  return net.outfits[uid] || DEFAULT_OUTFIT;
+  // zuerst über die direkte Verbindung, sonst aus dem Spieler-Eintrag im Raum
+  const peer = net.host ? net.peers.get(uid) : null, direct = net.host ? peer && peer.outfit : net.outfits[uid];
+  return direct || (net.players[uid] && net.players[uid].outfit) || DEFAULT_OUTFIT;
 }
 function netSettingsChips(s) {
   if (!s || typeof s !== 'object') return ['…'];
@@ -16629,7 +16676,7 @@ function renderOnline() {
     go.disabled = !(allReady && allConn);
     go.addEventListener('click', netStartMatch);
   } else {
-    go = btn('on-btn os-go' + (meReady ? ' rd' : ''), 'check', meReady ? 'Bereit' : 'Bereit!');
+    go = btn('on-btn os-go' + (meReady ? ' isready' : ''), 'check', meReady ? 'Bereit' : 'Bereit!');
     go.title = meReady ? 'Antippen zum Zurücknehmen' : '';
     go.addEventListener('click', () => netSetReady(!meReady));
   }
@@ -17092,12 +17139,37 @@ function redeemCode() {
   toast(a, b, 2000);
 }
 $('codeOk').addEventListener('click', redeemCode);
-// Tasten im Eingabefeld nicht ans Spiel weitergeben (sonst öffnet z. B. „O“ die Einstellungen)
+// Tasten im Eingabefeld nicht ans Spiel weitergeben
 $('codeIn').addEventListener('keydown', e => {
   e.stopPropagation();
   if (e.key === 'Enter') redeemCode();
   if (e.key === 'Escape') $('codeDlg').hidden = true;
 });
+// iPad/Handy: die Bildschirm-Tastatur liegt in Safari über dem festen Menü und verdeckt das Eingabefeld
+// → Menü genau so weit hochschieben, dass das Feld (beim Raum-Code: die sechs Kästchen) über der Tastatur sichtbar bleibt
+{
+  let kbShift = 0;
+  const kbFit = () => {
+    const a = document.activeElement, vv = window.visualViewport, menu = $('menu');
+    let want = 0;
+    if (vv && a && a.tagName === 'INPUT' && a.type !== 'range' && menu.contains(a)) {
+      const r = (a.closest('.on-boxes') || a).getBoundingClientRect();
+      const bottom = r.bottom + kbShift, top = r.top + kbShift; // Lage ohne die aktuelle Verschiebung
+      const visTop = vv.offsetTop + 8, visBottom = vv.offsetTop + vv.height - 16;
+      if (bottom > visBottom) want = Math.max(0, Math.min(bottom - visBottom, top - visTop));
+    }
+    if (Math.abs(want - kbShift) < 1) return;
+    kbShift = want;
+    menu.style.transform = want ? `translateY(${-want}px)` : '';
+  };
+  const kbLater = () => { kbFit(); setTimeout(kbFit, 120); setTimeout(kbFit, 400); };
+  if (window.visualViewport) {
+    visualViewport.addEventListener('resize', kbFit);
+    visualViewport.addEventListener('scroll', kbFit);
+  }
+  document.addEventListener('focusin', kbLater);
+  document.addEventListener('focusout', () => setTimeout(kbFit, 60));
+}
 
 // ---------- Admin-Menü (aus dem Pause-Menü) ----------
 const ADM_TOGGLES = [
